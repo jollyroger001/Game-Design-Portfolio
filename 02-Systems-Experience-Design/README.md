@@ -13,10 +13,13 @@ This module focuses on the transition from general design principles to the tech
 ## 📂 Project Index
 
 - [x] **01. Atomic Game Breakdown:** [Slay the Spire: A Systems Analysis](./01-Atomic-Game-Breakdown/Atomic-Breakdown-slay-the-spire.pdf) - *Status: Completed*
+
 ![Slay the Spire Breakdown](./01-Atomic-Game-Breakdown/Assets/sts_combat.png)
     > Scomposizione del sistema rogue-like in grafi diretti, configurazioni iniziali e logica deterministica.
-- [ ] **02. Experience Design Analysis:** [Title/Game Name] - *Status: Pending*
-...
+- [x] **02. Experience Design Analysis:** [Emotional Response Mapping](./02-Experience-Design-Analysis/Experience-Design-Analysis-ThreeGames.pdf) - *Status: Completed*
+    > Analisi delle risposte emotive viscerali attraverso il design: la tensione dell'inventario in Resident Evil e il "flow" in Hades.
+
+![Experience Mapping](./02-Experience-Design-Analysis/Assets/re_inventory.png)
 
 ---
 
