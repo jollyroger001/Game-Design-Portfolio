@@ -22,6 +22,11 @@ This module focuses on the transition from general design principles to the tech
 
 ![Experience Mapping](./02-Experience-Design-Analysis/Assets/re_inventory.png)
 
+- [x] **03. Mechanical Analysis (Deep Dive):** [Sekiro: The Deflect System](./03-Core-Mechanical-Analysis/Mechanical-Analysis-Sekiro-Deflect.pdf) - *Status: Completed*
+    > Deconstruction of the frame-perfect parry system: analysis of temporal windows, spam penalties, and posture-based win conditions.
+
+![Sekiro Deflect Feedback](./03-Core-Mechanical-Analysis/Assets/sekiro_feedback.png)
+
 ---
 
 ## 🛠 Engineering Insights
