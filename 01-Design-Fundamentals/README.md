@@ -30,7 +30,8 @@ Leveraging my background in **Safety Engineering**, I approached the analysis by
 
 - [**Good vs Bad Design**](./03-Good-Bad-Design/Case-Study-Ergonomics-vs-Touch.pdf): A comparative analysis between ergonomic medical prevention (Vertical Mouse) and safety hazards in minimalist interfaces (Touch-control stovetops).
 
----
+![Design Comparison](./03-Good-Bad-Design/Assets/vertical_mouse.png)
+
 ---
 ### 🎯 Final Module Takeaway
 Through these three assignments, I have integrated the psychological principles of design with engineering rigor. Understanding that a "beautiful" interface (like a glass stovetop) can be a failure if it lacks tactile feedback is the foundation of my approach to Game Design: **Functionality and Player Safety/Clarity must always precede pure aesthetics.**
