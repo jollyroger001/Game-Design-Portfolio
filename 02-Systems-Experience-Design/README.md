@@ -12,9 +12,8 @@ This module focuses on the transition from general design principles to the tech
 
 ## 📂 Project Index
 
-- [x] **01. Atomic Game Breakdown:** [Slay the Spire: A Systems Analysis](./01-Atomic-Game-Breakdown/Atomic-Breakdown-slay-the-spire.pdf) 
+- [x] **01. Atomic Game Breakdown:** [Slay the Spire: A Systems Analysis](./01-Atomic-Game-Breakdown/Atomic-Breakdown-slay-the-spire.pdf) - *Status: Completed*
 ![Slay the Spire Breakdown](./01-Atomic-Game-Breakdown/Assets/sts_combat.png)
-- *Status: Completed*
     > Scomposizione del sistema rogue-like in grafi diretti, configurazioni iniziali e logica deterministica.
 - [ ] **02. Experience Design Analysis:** [Title/Game Name] - *Status: Pending*
 ...
