@@ -30,7 +30,7 @@ This repository showcases my:
 ## 📂 Project Index
 *(Questa sezione la riempiremo man mano che creiamo le cartelle)*
 - [x] **Module 01:** [Design Fundamentals](./01-Design-Fundamentals) - *Status: Completed*
-- [ ] **Module 02:** [Titolo Progetto] - *Status: Pending*
+- [x] **Module 02:** [Systems & Experience Design](./02-Systems-Experience-Design) - *Status: Completed*
 
 ---
 **Candidate:** Alessandro Paparo / Alep91 / jollyroger001
