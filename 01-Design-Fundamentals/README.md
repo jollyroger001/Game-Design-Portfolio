@@ -22,5 +22,5 @@ Leveraging my background in **Safety Engineering**, I approached the analysis by
 ---
 ## 📂 Contents
 - [**Everyday Object Analysis**](./01-Everyday-Object-Analysis/Everyday-Object-Analysis-SmartLock.pdf): A deep dive into the HMI and feedback loops of a Smart Lock system.
-- *Principles of Design (Coming Soon):* Analysis of innovation and aesthetics in game mechanics.
+- [**Principles of Design**](./02-Principles-of-Design/Design-Principles-Analysis-Rams.pdf): Analysis of Dieter Rams' legacy applied to modern game systems (Innovation, Aesthetics, and Understandability).
 - *Good vs Bad Design (Coming Soon):* Comparative study of user-centric design failures and successes.
