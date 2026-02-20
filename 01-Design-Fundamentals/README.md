@@ -2,7 +2,10 @@
 
 This module explores the core principles of design, transitioning from physical objects to digital systems. The focus is on deconstructing existing solutions to understand their **affordances**, **signifiers**, and **feedback loops**.
 
-## 🛠 Featured Project: Smart Lock System Analysis
+## 🛠️ Featured Project: Smart Lock System Analysis
+
+![Smart Lock Layout](./01-Everyday-Object-Analysis/Assets/smart_lock_layout.png)
+
 In this assignment, I analyzed an **August / Yale Smart Lock** not just as a consumer product, but as an electromechanical bridge between physical security and IoT ecosystems.
 
 ### 🔍 Engineering Perspective
