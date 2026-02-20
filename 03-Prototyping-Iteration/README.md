@@ -1,21 +1,22 @@
 # Module 03: Prototyping & Iteration
 
-This module explores the iterative nature of game design, focusing on rapid prototyping, playtesting, and the refinement of mechanics through ideation sessions.
+This module focuses on the creative process of game design: from initial brainstorming and ideation to the creation of a formal Pitch Document for a paper prototype.
 
 ## 🎯 Learning Objectives
-- **Rapid Prototyping:** Creating physical or simple digital prototypes to test core mechanics early.
-- **Ideation & Convergence:** Mastering the flow from "Divergent Thinking" (generating ideas) to "Convergent Thinking" (selecting and refining the best solutions).
-- **Iteration Cycle:** Using playtest feedback to identify friction points and improve game balance.
+- **Ideation & Brainstorming:** Generating and filtering mechanics for a dice-based tactical game.
+- **Pitching:** Communicating a game's Unique Selling Points (USPs) and core loop through professional documentation.
+- **System Balancing:** Designing modifier systems to balance RNG (Luck) with tactical choice.
 
 ---
 
 ## 📂 Project Index
 
-- [ ] **01. Yahtzee Iteration:** [Title] - *Status: Pending*
-- [ ] **02. Ideation & Convergence Report:** Group Session Analysis - *Status: Pending*
-- [ ] **03. Original Paper Prototype Pitch:** [Game Title] - *Status: Pending*
+- [ ] **01. Yahtzee Iteration:** Rapid Prototyping - *Status: Not Uploaded*
+- [ ] **02. Ideation & Convergence:** Process Report - *Status: Not Uploaded*
+- [x] **03. Original Paper Prototype Pitch:** [DICE'S WAR: Tactical Dice-Battler](./03-Original-Paper-Prototype/Pitch-Dices-War-Tactical-Battler.pdf) - *Status: Completed*
 
 ---
 
-## 🛠 Prototyping Mindset
-Prototyping is about failing fast and learning faster. In this module, I apply a "Minimum Viable Product" (MVP) approach to game mechanics, ensuring that the core loop is functional and engaging before moving to complex documentation.
+## 🛠 Project Spotlight: DICE'S WAR
+In this project, I designed a PvE system where dice outcomes act as a gateway to strategic card resources. 
+**Key Feature:** The "Modifier Deck" allows players to manipulate the game state, ensuring that strategy always has a way to overcome unfavorable luck.
