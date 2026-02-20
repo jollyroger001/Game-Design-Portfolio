@@ -29,7 +29,7 @@ This repository showcases my:
 
 ## 📂 Project Index
 *(Questa sezione la riempiremo man mano che creiamo le cartelle)*
-- [ ] **Module 01:** [Titolo Progetto] - *Status: In Progress*
+- [x] **Module 01:** [Design Fundamentals](./01-Design-Fundamentals) - *Status: Completed*
 - [ ] **Module 02:** [Titolo Progetto] - *Status: Pending*
 
 ---
