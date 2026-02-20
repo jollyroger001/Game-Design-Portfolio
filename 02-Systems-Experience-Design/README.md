@@ -27,6 +27,13 @@ This module focuses on the transition from general design principles to the tech
 
 ![Sekiro Deflect Feedback](./03-Core-Mechanical-Analysis/Assets/sekiro_feedback.png)
 
+- [x] **04. Player Psychology:** [Bartle Type Critique](./04-Player-Psychology-Bartle/Bartle-Types-Psychological-Analysis.pdf) - *Status: Completed*
+    > Critica al modello di Bartle: analisi del profilo Explorer/Achiever e proposte per una profilazione dinamica tramite telemetria.
+
+---
+### 🎯 Module 02 Takeaway
+In this module, I transitioned from identifying design atoms to analyzing the **Human-System interaction**. By deconstructing Sekiro's mechanics and mapping emotional responses in Resident Evil, I've established a workflow that treats game design as a balance between technical precision and psychological impact.
+
 ---
 
 ## 🛠 Engineering Insights
