@@ -1,38 +1,38 @@
-# Module 04: Unity Prototyping - Ball Maze
+# Module 04: Unity Prototyping - Dodge the Hole
 
-This module marks the transition from theoretical and paper-based design to **technical implementation**. Using the **Unity Engine**, I developed a physics-based puzzle game titled **"Dodge the Hole"**, focusing on environmental hazards, momentum-based gameplay, and clean systems architecture.
+This module marks the transition from theoretical design to **technical engine implementation**. Using **Unity 2022.3 LTS**, I developed a physics-based puzzle game titled **"Dodge the Hole"**, focusing on environmental hazards, momentum management, and the "Hazard-as-Tool" design philosophy.
 
 ## 🎯 Learning Objectives
-* **Physics Manipulation:** Implementing `Trigger` events to modify `Rigidbody` properties (Gravity, Scale, and Velocity).
-* **Level Design:** Architecting a maze layout that balances risk (Void Holes) and reward (Magic Holes/Shortcuts).
-* **Technical UX/UI:** Designing intuitive feedback loops for power-up states and fail-states.
-* **Architecture:** Maintaining a clean and scalable project structure within the engine.
+* **Technical Implementation:** Translating paper-based mechanics into functional C# scripts and Unity components.
+* **Physics Systems:** Utilizing `Rigidbody` and `Trigger` systems to manipulate gravity, velocity, and spatial positioning.
+* **Iterative Development:** Refining gameplay through playtesting feedback and technical balancing (e.g., friction and response tuning).
+* **Systemic Design:** Creating interactive environmental elements (Magic Holes) that subvert traditional game fail-states.
 
 ---
 
-## 📂 Project Index
+## 📂 Module Structure
 
-- [ ] **01. Concept Ideation:** [Hazard-as-Tool Mechanics](./01-Concept-Ideation/)
-    > Preliminary brainstorming notes and technical logic for "Dodge the Hole".
+- [x] **01. Concept Ideation:** [Dodge the Hole Initial Notes](./01-Concept-Ideation/Dodge-the-Hole-Initial-Notes.pdf)
+    > Technical brainstorming focusing on the subversion of classic maze hazards.
 
 - [ ] **02. Unity Base Project:** [Foundational Build](./02-Unity-Base-Project/)
-    > The foundational setup of the Ball Maze system, focusing on Clean Architecture and core movement.
+    > *Work in Progress:* Core architecture, player controller, and physics setup.
 
-- [ ] **03. Formal One-Pager:** [The "Dodge the Hole" Pitch](./03-Formal-One-Pager/)
-    > A professional pitch document outlining the Core Concept, Pillars, and Target Audience.
+- [x] **03. Formal One-Pager:** [The "Dodge the Hole" Pitch](./03-Formal-One-Pager/Dodge-the-Hole-Formal-One-Pager.pdf)
+    > High-level pitch document defining design pillars (Momentum Mastery, Risk vs. Reward) and target audience.
 
-- [ ] **04. Pitch Video:** [Visual Presentation](./04-Pitch-Video/)
-    > A showcase of the game's Unique Selling Points (USPs) and core gameplay loop.
+- [ ] **04. Pitch Video:** [Gameplay Showcase](./04-Pitch-Video/)
+    > *Upcoming:* Visual demonstration of the unique selling points (USPs) and core loops.
 
-- [ ] **05. Final Prototype & Report:** [Published Build](./05-Final-Prototype-Report/)
-    > The final Unity build accompanied by a comprehensive playtesting and iteration report.
+- [x] **05. Final Prototype & Report:** [Prototyping Report](./05-Final-Prototype-Report/Prototyping_Report.pdf)
+    > Final technical analysis, including the "Magic Hole Script" logic and playtesting iteration log.
 
 ---
 
 ## 🛠 Technical Stack
 * **Engine:** Unity
 * **Language:** C#
-* **Mechanics:** Rigidbody Physics, Trigger Systems, Momentum Management.
+* **Core Systems:** Rigidbody Physics, Trigger-based Event Systems, Dynamic Friction, and Scale Modifiers.
 
 ---
 *Developed as part of the Game Design Portfolio - February 2026*
