@@ -9,7 +9,7 @@ The module is organized into three progressive stages of development:
 - [x] **01. Yahtzee System Iteration:** [Tactical Yahtzee](./01-Yahtzee-System-Iteration/Yahtzee-System-Iteration.pdf) - *Status: Completed*
     > Evoluzione del sistema classico in un tactical battler. Introduzione di variabili di stato (HP), effetti di stato (Poison) e gestione delle risorse (Lifesteal).
 
-- [ ] **02. Ideation & Convergence:** [Concept Selection Report](./02-Ideation-Convergence/Ideation-Convergence-Report.pdf) - *Status: Pending*
+- [x] **02. Ideation & Convergence:** [Concept Selection Report](./02-Ideation-Convergence/Ideation-Convergence-Report.pdf) - *Status: Completed*
     > Report sul processo di brainstorming di gruppo. Valutazione della fattibilità e selezione della meccanica core ("Dodge the Hole").
 
 - [ ] **03. Original Paper Prototype:** [Dice's War Pitch](./03-Original-Paper-Prototype/Pitch-Dices-War-Tactical-Battler.pdf) - *Status: Pending*
