@@ -1,29 +1,29 @@
 # Original Paper Prototype: DICE'S WAR
 
-> **"Dice on the assault!"** - Un tactical dice-battler dove la strategia mitiga il caso.
+> **"Dice on the assault!"** – A tactical dice-battler where strategy effectively mitigates luck.
 
 ## 🎲 Project Overview
-**DICE'S WAR** è il culmine del processo di iterazione e ideazione del Modulo 03. È un prototipo cartaceo di un sistema **PvE a turni** progettato per risolvere uno dei problemi classici dei giochi basati sui dadi: la frustrazione derivante dal puro RNG. 
+**DICE'S WAR** is the culmination of the iteration and ideation process from Module 03. It is a paper prototype for a **turn-based PvE system** designed to solve a classic dice-game pitfall: player frustration caused by pure RNG.
 
-In questo sistema, il lancio dei dadi non è il fine ultimo, ma il "gateway" per ottenere risorse tattiche che permettono di manipolare attivamente lo stato della partita.
+In this system, dice outcomes are not the end goal but a "gateway" to strategic resources, allowing players to actively manipulate the game state.
 
 ## 🛠️ Core Design Systems
 
 ### 1. The Conflict Loop
-A differenza dei classici giochi di scontro, ogni esito (Vittoria, Sconfitta o Pareggio) garantisce una progressione. Questo assicura che il giocatore non si senta mai "bloccato" da un lancio sfortunato, mantenendo alto il coinvolgimento.
+Unlike traditional clash systems, every outcome (Victory, Defeat, or Tie) triggers a card draw. This ensures constant progression, keeping player engagement high even during "unlucky" rolls.
 
 ### 2. The Modifier Deck (RNG Mitigation)
-Il cuore strategico risiede nel mazzo dei modificatori, suddiviso in tre pilastri:
-* **REPEAT:** Strumenti di ricalibrazione per forzare il re-roll.
-* **EXTRA LIFE:** Gestione della sostenibilità (HP Recovery).
-* **DAMAGE:** Aggressione diretta che scavalca la variabilità dei dadi.
+The strategic depth lies in the Modifier Deck, built upon three pillars:
+* **REPEAT:** RNG mitigation tools used to force re-rolls of unfavorable dice sets.
+* **EXTRA LIFE:** Sustainability management through HP recovery (+1 HP).
+* **DAMAGE:** Direct aggression that bypasses dice variability for a guaranteed hit (-1 HP).
 
 ### 3. Spatial & Resource Management
-Partendo dal concept *“Dodge the Hole”*, il gioco integra la gestione dei punti vita (10 HP) con una scelta oculata delle carte, premiando il *decision-making* a lungo termine rispetto alla fortuna momentanea.
+Building on the *"Dodge the Hole"* concept, the game integrates Health Point management (10 HP) with careful card selection, rewarding long-term tactical planning over momentary luck.
 
-## 📂 Contenuto della Cartella
-* **[Pitch-Dices-War-Tactical-Battler.pdf](./Pitch-Dices-War-Tactical-Battler.pdf):** Il documento di pitch completo, con analisi del loop di gioco, variabili di stato e componenti del prototipo.
-* **Assets/:** Contiene `dices-war-preview.png`, un mockup concettuale dell'interfaccia di scontro e della selezione dei modificatori.
+## 📂 Folder Content
+* **[Pitch-Dices-War-Tactical-Battler.pdf](./Pitch-Dices-War-Tactical-Battler.pdf):** Full pitch document covering the core loop, state variables, and prototype components.
+* **Assets/:** Includes `dices-war-preview.png`, a conceptual mockup of the clash UI and modifier selection.
 
 ---
-*Progetto sviluppato come prova finale di iterazione meccanica - Febbraio 2026*
+*Developed as a final iteration exercise - February 2026*
