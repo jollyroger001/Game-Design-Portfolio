@@ -1,34 +1,40 @@
 # Module 03: Mechanics Iteration & Prototyping
 
-This module focuses on the transition from abstract mechanics to physical prototypes. The goal was to explore how dice-based systems can be evolved through iterative design and how group ideation leads to a focused game concept.
+This module marks the transition from analytical deconstruction to **active design**. The primary focus was exploring how dice-based systems can evolve through iterative design and how group ideation can be channeled into a solid, original game concept.
 
 ## 📂 Module Structure
 
-The module is organized into three progressive stages of development:
+The module follows a linear development path across three key stages:
 
-- [x] **01. Yahtzee System Iteration:** [Tactical Yahtzee](./01-Yahtzee-System-Iteration/Yahtzee-System-Iteration.pdf) - *Status: Completed*
-    > Evoluzione del sistema classico in un tactical battler. Introduzione di variabili di stato (HP), effetti di stato (Poison) e gestione delle risorse (Lifesteal).
+- [x] **01. Yahtzee System Iteration:** [Tactical Yahtzee](./01-Yahtzee-System-Iteration/Yahtzee-System-Iteration.pdf)
+    > **System Design Exercise:** Evolving a classical ruleset into a tactical battler[cite: 5, 6]. 
+    > *Focus:* Introduction of state variables (HP), status effects (Poison), and resource management (Lifesteal)[cite: 9, 11, 12].
 
-- [x] **02. Ideation & Convergence:** [Concept Selection Report](./02-Ideation-Convergence/Ideation-Convergence-Report.pdf) - *Status: Completed*
-    > Report sul processo di brainstorming di gruppo. Valutazione della fattibilità e selezione della meccanica core ("Dodge the Hole").
+- [x] **02. Ideation & Convergence:** [Concept Selection Report](./02-Ideation-Convergence/Ideation-Convergence-Report.pdf)
+    > **Decision-Making Process:** Analysis of the brainstorming session and concept selection via technical evaluation matrices[cite: 19, 21]. 
+    > *Focus:* Feasibility, mechanical novelty, and the prevention of "feature creep"[cite: 23, 24, 28].
 
-- [ ] **03. Original Paper Prototype:** [Dice's War Pitch](./03-Original-Paper-Prototype/Pitch-Dices-War-Tactical-Battler.pdf) - *Status: Pending*
-    > Risultato finale del processo: un prototipo cartaceo completo che descrive il core loop, le meccaniche avanzate e i componenti fisici.
+- [x] **03. Original Paper Prototype:** [Dice's War Pitch](./03-Original-Paper-Prototype/Pitch-Dices-War-Tactical-Battler.pdf)
+    > **Prototyping Culmination:** A comprehensive pitch document for an original tactical dice-battler.
+    > *Focus:* RNG mitigation mechanics, conflict loops, and modifier card systems.
 
 ---
 
-## 🛠 Project Spotlight: DICE'S WAR
+## 🛠️ Project Spotlight: DICE'S WAR
 
-In the final project of this module, I designed a system where dice outcomes act as a gateway to strategic resources. 
-**Key Design Choice:** The introduction of a "Modifier System" that allows players to manipulate the game state, ensuring that tactical planning can effectively mitigate RNG (Luck) and maximize Player Agency.
+
+
+**DICE'S WAR** represents the synthesis of the skills acquired throughout this module. The heart of the project is the **Modifier System**, a design solution created to balance dice variability (Luck) with tactical decision-making (Agency). 
+
+In this system, every encounter feeds into a resource (cards), ensuring that game progression remains constant and providing the player with the necessary tools to actively manipulate the match outcome.
 
 ---
 
 ## 🧠 Skills Acquired
 
-- **Iterative Design:** Modifying existing systems to increase player agency and tactical depth.
-- **Convergence Thinking:** Filtering multiple creative inputs into a single, feasible and engaging project.
-- **Technical Documentation:** Communicating complex rule systems and design choices through professional reports and pitch documents.
+* [cite_start]**Iterative Design:** Ability to modify existing systems to increase tactical depth and player agency[cite: 15].
+* [cite_start]**Convergence Thinking:** Proficiency in filtering multiple creative inputs into a feasible and coherent project[cite: 21, 29].
+* **Technical Pitching:** Effectively communicating complex rule systems and design choices through professional documentation.
 
 ---
 *Developed as part of the Game Design Portfolio - February 2026*
