@@ -13,16 +13,16 @@ This module focuses on the transition from general design principles to the tech
 ## 📂 Project Index
 
 - [x] **01. Atomic Systems Analysis:** [Slay the Spire: A Systems Analysis](./01-Atomic-Systems-STS/Slay-the-Spire-Atomic-Breakdown.pdf) - *Status: Completed*
-    > Scomposizione del sistema rogue-like in grafi diretti, configurazioni iniziali e logica deterministica dell'Intent System.
+    > Deconstruction of a rogue-like system into directed graphs, initial configurations, and the deterministic logic of the Intent System.
 
 - [x] **02. Experience Design Analysis:** [Emotional Response Mapping](./02-Experience-Design-Analysis/Experience-Design-Analysis-ThreeGames.pdf) - *Status: Completed*
-    > Analisi comparativa delle risposte emotive: la tensione spaziale in *Resident Evil*, il "flow" in *Hades* e l'anticipazione strategica in *Slay the Spire*.
+    > Comparative analysis of emotional responses: spatial tension in *Resident Evil*, "flow" in *Hades*, and strategic anticipation in *Slay the Spire*.
 
 - [x] **03. Mechanical Analysis:** [Sekiro: The Deflect System](./03-Mechanical-Analysis-Sekiro/Mechanical-Analysis-Sekiro-Deflect.pdf) - *Status: Completed*
-    > Decostruzione del sistema di parry frame-perfect: analisi delle finestre temporali, "spam penalties" e gestione della Postura come risorsa offensiva.
+    > Deconstruction of the frame-perfect parry system: analysis of timing windows, "spam penalties," and Posture management as an offensive resource.
 
 - [x] **04. Player Psychology:** [Bartle Type Critique](./04-Bartle-Types-Analysis/Bartle-Types-Psychological-Analysis.pdf) - *Status: Completed*
-    > Valutazione critica del modello di Bartle: analisi del profilo personale Explorer/Achiever e proposte per una profilazione dinamica tramite telemetria.
+    > Critical evaluation of the Bartle Taxonomy: analysis of a personal Explorer/Achiever profile and proposals for dynamic profiling via telemetry.
 
 ---
 
