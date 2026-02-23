@@ -12,14 +12,14 @@ This module focuses on the deep analysis of industry-leading AAA titles. The goa
 
 ## 📂 Project Index
 
-- [ ] **01. Stealth Design & Level Flow:** [Tenchu & MGS Analysis](./01-Stealth-Design-Analysis/)
-    > Analysis of stealth mechanics, core loops, and level design principles in *Tenchu: Stealth Assassins* and *Metal Gear Solid*.
+- [x] **01. Stealth Design & Level Flow:** [Tenchu & MGS Analysis](./01-Stealth-Design-Analysis/)
+    > **Status: Completed.** Systemic breakdown of AI State Machines in *MGS* and Mastery Loops/Resource Management in *Tenchu: Stealth Assassins*.
 
 - [ ] **02. Combat System Deconstruction:** [Sekiro: Shadows Die Twice](./02-Action-Systems-Analysis/)
-    > Deep dive into the "Deflection" and "Posture" systems, including resurrection mechanics and skill tree architecture.
+    > *Upcoming:* Deep dive into the "Deflection" and "Posture" systems, including resurrection mechanics and skill tree architecture.
 
 - [ ] **03. Full Game Analysis:** [God of War (2018)](./03-AAA-Design-Documentation/)
-    > Comprehensive study of the Leviathan Axe mechanics, RPG integration, and the "Micro-Macro-Meta" feedback loops.
+    > *Upcoming:* Comprehensive study of the Leviathan Axe mechanics, RPG integration, and the "Micro-Macro-Meta" feedback loops.
 
 ---
 
