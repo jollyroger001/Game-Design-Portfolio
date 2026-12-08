@@ -1,0 +1,416 @@
+% ==================================================================
+%  Menu Analysis — Oddworld: Abe's Exoddus (1998)
+%  Module 10 — UX Design (GD10), Assignment 2
+%  Game-Design-Portfolio, jollyroger001
+%
+%  REBUILD (December 2026)
+%  At Alessandro Paparo's request, this document was rebuilt from
+%  scratch from the assignment brief: his original files were too
+%  large to send. It analyses ONLY the real menu system of
+%  Oddworld: Abe's Exoddus (Oddworld Inhabitants, 1998,
+%  PlayStation), verified against the original game manual, the
+%  Syonyx FAQ/Walkthrough (v2.0, 2006), contemporary reviews and
+%  the PlayStation screenshots on MobyGames. The analysis is the
+%  author's own opinion, in the structure the brief asks for:
+%  Understandability, Theme, Functionality. Screenshots are real
+%  captures from the game, (c) Oddworld Inhabitants; sources are
+%  given in every caption. No image was generated or invented.
+%  Template: shared portfolio template (First Level Analysis: God of
+%  War (2018)). Compile with pdfLaTeX (two runs for the table of
+%  contents). Images are in Assets/ next to this file.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: burnt orange, from the fire-lettered title screen ---
+\definecolor{accent}{RGB}{180,85,0}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 10 --- Menu Analysis}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Menu Analysis\\[0.2cm]
+\Large Oddworld: Abe's Exoddus (1998)\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 10: UX Design --- GD10, Assignment 2}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent The menu system of \textit{Oddworld: Abe's Exoddus}
+(Oddworld Inhabitants, 1998) is one of the most characterful
+interfaces on the PlayStation --- and one of the least helpful. Its
+theme is flawless: the main menu is a stone machine with Abe's face
+in the middle, and even the loading screens tell jokes. Its
+understandability is good at the top and poor underneath: four clear
+items on the main menu, but no way to quit, no map of where you are,
+and a whole language of speech commands hidden in a reference
+section you have to leave the game to read. Its functionality is
+saved by one feature, QuikSave, the instant save the first game
+lacked --- and weakened by the same feature, because a QuikSave made
+in the wrong second can trap the player in a loop of dying. This
+document analyses the menu on the three components the brief asks
+for --- Understandability, Theme, Functionality --- and ends with
+what I would change.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Oddworld: Abe's Exoddus} (Oddworld Inhabitants, 1998, PlayStation)\\
+\textbf{Analysis level:} UX design --- menu analysis\\
+\textbf{Source:} Rebuilt from scratch in \LaTeX{} from the assignment brief (December 2026). The author's original files were too large to send, so this document was rebuilt from the briefs using the real menu system of the game, verified against the original PlayStation manual, the Syonyx FAQ/Walkthrough (v2.0, 2006), contemporary reviews and the PlayStation screenshots on MobyGames. Screenshots: \textit{Oddworld: Abe's Exoddus} \copyright{} Oddworld Inhabitants; sources in the captions.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{Abe's Exoddus} has no heads-up display. Nothing on screen
+tells the player how much health Abe has (he has none --- one hit
+kills him), how many Mudokons are left to save, or where the next
+checkpoint is. That makes the menus more important than in most
+games of the period: they are the only place where the game explains
+itself. And there are not many of them. The front end is a title
+screen and a four-item main menu (GameSpeak, Begin, Load, Options);
+the in-game system is a pause menu with four items (Save to Memory
+Card, QuikSave, Load, Restart Path). The full screenflow is mapped
+in the companion document, \textit{Screenshot Menu Flow}.
+
+The brief asks for an opinion on three components ---
+Understandability, Theme and Functionality --- illustrated with
+examples and annotated images. That is the structure of this
+document. Every claim below is checked against the real game: the
+manual, the FAQ and the screenshots. Where a weakness is reported by
+a contemporary review rather than verified in the manual, I say so.
+
+% ------------------------------------------------------------------
+\section{Understandability}
+% ------------------------------------------------------------------
+
+\subsection{What works: four words, one face}
+The main menu is understandable in about two seconds, and
+Figure~\ref{fig:mainmenu-ann} shows why. There are only four items,
+all verbs or verb phrases in plain capitals: GAMESPEAK, BEGIN, LOAD,
+OPTIONS. Nothing is abbreviated, nothing is hidden in a submenu,
+and the selection marker --- a purple orb --- is impossible to miss
+against the dark stone. The bottom-left prompt, \textbf{X} SELECT,
+states the only control the player needs on this screen. A player
+who has never seen the game can start it in three presses: X on
+BEGIN, a choice of players, skip the Backstory.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.85\textwidth]{Assets/main-menu.jpg}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \foreach \x/\y/\n in {0.13/0.88/1, 0.13/0.76/2, 0.50/0.52/3, 0.84/0.24/4, 0.84/0.12/5, 0.16/0.14/6, 0.045/0.76/7} {
+        \node[circle, fill=accent, text=white, font=\bfseries\small, inner sep=1.5pt, minimum size=0.45cm] at (\x,\y) {\n};
+      }
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The main menu, annotated. \textbf{1} GAMESPEAK --- the speech reference. \textbf{2} BEGIN --- start the game. \textbf{3} Abe's face in the centre: the menu is a machine with a character inside it. \textbf{4} LOAD --- saved games. \textbf{5} OPTIONS --- controls and sound. \textbf{6} X SELECT --- the only control prompt on the screen. \textbf{7} The purple orb marks the selected item. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:mainmenu-ann}
+\end{figure}
+
+The GameSpeak screen is understandable in the same way: it is a
+reference table, not a puzzle. Hold L1 and press a face button for
+one set of commands, hold L2 for the other, EXIT at the bottom
+(Figure~\ref{fig:gamespeak}). The layout mirrors the controller in
+the player's hands, so the screen can be read once and remembered.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/gamespeak-glukkonspeak.jpg}
+  \caption{The GameSpeak screen, on the GlukkonSpeak page: L1 commands on the left, L2 commands on the right, EXIT at the bottom. Every command is listed, and the speaker's face demonstrates them. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:gamespeak}
+\end{figure}
+
+The Load screen is the most helpful screen in the system. Up to
+fifteen saves fit on one Memory Card, and a line of text at the
+bottom of the screen describes the location of each save. Without
+that line, fifteen identical entries would be unusable; with it, the
+player can find a save by where Abe was, which is the only thing
+that matters.
+
+\subsection{What fails: depth without a map}
+The problems start one level down, where the menu stops telling the
+player where they are. There are no breadcrumbs anywhere in the
+system. The brief suggests them for exactly this reason --- a path
+like \textit{Main Menu \textgreater{} Settings \textgreater{}
+Controls \textgreater{} Key Bindings} tells the player how deep
+they are and how to get back --- but \textit{Exoddus} never shows
+one. The system is shallow enough that this rarely strands the
+player, but it does strand the Backstory: the recap movie for new
+players sits behind BEGIN, where a new player has no reason to look
+for a menu item at all.
+
+The second failure is that the game's most important knowledge is
+locked in a room you have to leave the game to enter. GameSpeak is
+the core mechanic of the whole series --- Abe talks to Mudokons,
+possesses Sligs and Glukkons, and the game is largely about saying
+the right thing at the right time --- yet the commands are only
+listed in the GameSpeak reference, on the main menu. In play, there
+is no way to check a command without quitting to the main menu and
+coming back. With six speakers and dozens of commands in
+\textit{Exoddus} (Abe, Mudokon, Slig, Glukkon, Scrab and Paramite
+speak), memorisation is the only strategy, and the game knows it:
+the manual prints the same tables, and tells the player to keep the
+book nearby. A menu that needs its manual beside it has failed at
+its job.
+
+The third failure is invisible information. Checkpoints are never
+shown: the player only finds out where the last checkpoint was by
+dying and seeing where Abe reappears. A memory-card save restores
+Abe at the last invisible restart location he passed, ``not
+necessarily the exact spot where he was standing'' (manual). So the
+Load screen can promise a location it does not quite deliver, and
+the player cannot tell the difference until they are already playing.
+
+Two smaller points complete the picture. The two-player choice
+after BEGIN is never explained: the game asks how many players there
+are, but not what the second player actually does. And there is no
+QUIT item on the PlayStation main menu at all --- the only exit is
+the four-button soft reset (L1 + R1 + START + SELECT), which the
+manual documents but the menu never mentions. A menu that cannot
+say goodbye is a menu that was never finished.
+
+% ------------------------------------------------------------------
+\section{Theme}
+% ------------------------------------------------------------------
+
+\subsection{The menu is the world}
+The theme is the best thing about this menu system, and it is
+consistent to the point of obsession. The main menu is not a list
+drawn over a background: it is a machine built from the same stone,
+bronze and rivets as the game world, with Abe's living face in the
+middle of it. The title screen is the logo in fire. The loading
+screen is the same stone frame holding a joke. Even the GameSpeak
+screen is a carved slate, not a panel. Every screen looks like it
+was built by the same hands that built RuptureFarms, and that is the
+point: the menus are part of Oddworld, not pasted on top of it.
+
+Sound follows the same rule. The main menu has no music, only a low
+ambient drone, like machinery idling in a dark room. It is
+atmospheric and it is also a weakness --- ten minutes of it feels
+less like mood and more like a machine left running --- but it is a
+deliberate choice, and it matches the world.
+
+\subsection{Humour as feedback}
+The loading screens deserve their own paragraph, because they are
+the game's best piece of menu design. There is no progress bar.
+Instead, the game talks to the player while it loads, and what it
+says is funny: ``NOW LOADING! SO SIT DOWN AN SHADDAP!''
+(Figure~\ref{fig:loading}). The joke does the job of the bar --- it
+tells the player the game is working, and it makes the wait feel
+shorter --- and it does it in character, in the voice of the world.
+A loading screen that makes the player laugh is a menu that
+understands its medium.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/loading-screen.jpg}
+  \caption{A loading screen: the joke is the feedback. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:loading}
+\end{figure}
+
+The same humour runs through the in-game instructions, which are
+the other half of the menu system. With no HUD, the game teaches
+through signs and scrolling LED messages in the world itself
+(Figure~\ref{fig:signage}): ``WELCOME TO TUNNEL 1'',
+``STAND HERE'', ``STAND ON TOP OF \ldots'' The signs are menus that
+the player walks past, and they are funnier and clearer than any
+pause-menu help page would be. This is the theme working at full
+strength: information delivered as part of the fiction.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/gameplay-signage.jpg}
+  \caption{In-game instruction without a HUD: the ``WELCOME TO TUNNEL 1'' sign and the scrolling LED message teach the player inside the fiction. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:signage}
+\end{figure}
+
+\subsection{Where the theme hurts}
+Theme is not free. The stone-and-bronze treatment makes every screen
+look the same, which is good for identity and bad for orientation:
+the GameSpeak screen, the Options screen and the Load screen share
+one visual language, so the player navigates by reading, not by
+recognising. The green capital letters are legible on a 1998
+television, but the low contrast of the carved background punishes
+small text --- the save descriptions on the Load screen are the
+smallest text in the game, on the screen where reading matters most.
+And the main menu's greatest thematic idea, Abe's face in the
+centre, is also a piece of misdirection: the face is decoration, not
+a control, and a new player can spend a while wondering whether to
+press something on it. None of this breaks the theme. It shows the
+theme was allowed to win arguments that usability should have won.
+
+% ------------------------------------------------------------------
+\section{Functionality}
+% ------------------------------------------------------------------
+
+\subsection{QuikSave: the feature that justifies the menu}
+The pause menu exists for one reason, and it is the best thing in
+the game. QuikSave, new in \textit{Exoddus}, records Abe's exact
+position instantly, anywhere except during cinemas or screen loads,
+and costs nothing: press START, choose the second item, and it is
+done. The first game had no quick save, and its reviews complained
+about it; the sequel fixed the single most criticised thing about
+its predecessor in one menu item. QuikSave turns the pause menu
+from an interruption into a tool, and it is the reason the pause
+menu is the most-used screen in the game. Everything else in the
+functionality section is measured against it.
+
+The memory-card save is the permanent partner to QuikSave. It takes
+a few seconds while the card is read, it offers save, delete a file
+or switch Memory Cards, and it always uses the first free block.
+Fifteen saves per card is generous for 1998. The manual's rule is
+the right one: QuikSave for the moment, Memory Card for ever.
+
+Restart Path is the escape hatch that makes QuikSave safe to use.
+QuikSaving a second before dying traps Abe in a loop of dying and
+reappearing in the same fatal spot; Restart Path restores the
+current path to its original condition and breaks the loop. The
+manual warns about this explicitly, and the warning is honest
+design: the designers knew their best feature could trap the
+player, and built the way out into the same menu.
+
+\subsection{What is missing or broken}
+The list of failures is short, but each one is real.
+
+\textbf{No remapping, no difficulty.} The Options screen shows the
+controller diagram and lets the player choose stereo or mono sound,
+and nothing else. Controls cannot be remapped, and there is no
+difficulty setting anywhere. A game this hard, with this many
+buttons held in combination, should let the player change the
+controls; instead it prints them in the manual and tells the player
+to keep the book.
+
+\textbf{The password.} One contemporary review reports that saving
+to the Memory Card asks the player to type in a short password. If
+that is the player's experience of saving, it is a needless step in
+front of the most important action in the game: saving should be
+one press, not a typing exercise. I could not verify this step in
+the manual, so I report it as a review's complaint, not as a
+verified fact --- but it is consistent with a menu that never
+streamlines its chores.
+
+\textbf{The disc change.} The game spans two discs, and at the
+changeover it stops and asks for Disc 2. It is a physical
+interruption of the session, with no way around it on the original
+hardware, and the menu does nothing to soften it: no summary of
+where you are, no ``previously on'' card, just the swap.
+
+\textbf{No maps.} The later areas are large and maze-like, and the
+game offers no map --- only an occasional basic layout shown at one
+point in a level. For a game about guiding 300 Mudokons through
+those areas, that is a functionality gap, not a design choice the
+player can enjoy.
+
+\textbf{GameSpeak in play.} As Section~2 argued, the speech
+commands cannot be consulted during play. The pause menu has room
+for them --- it has four items and a lot of empty stone --- and a
+reference page there would have fixed the worst usability problem
+in the game for free.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{p{0.30\textwidth}p{0.30\textwidth}p{0.28\textwidth}}
+    \toprule
+    \textbf{Component} & \textbf{Success} & \textbf{Failure} \\
+    \midrule
+    Understandability & 4 clear items; purple orb; Load descriptions & No breadcrumbs; no Quit; invisible checkpoints \\
+    Theme & Stone machine; Abe's face; funny loading screens & All screens look alike; small text, low contrast \\
+    Functionality & QuikSave; Restart Path; 15 memory-card saves & No remap; no difficulty; no map; no Quit \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary: the three components at a glance.}
+  \label{tab:summary}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{What I would improve}
+% ------------------------------------------------------------------
+The analysis above points to five changes, in order of value. None
+of them touches the theme, which should not be changed.
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Put GameSpeak in the pause menu.} A read-only
+  reference page, one button away during play, would end the
+  memorisation problem without changing a single mechanic.
+  \item \textbf{Show the checkpoints.} A small marker, or a line in
+  the pause menu naming the last checkpoint, would make saving and
+  dying predictable instead of surprising.
+  \item \textbf{Add Quit to the main menu.} One item, one
+  confirmation, and the soft reset stops being the exit.
+  \item \textbf{Let the player name saves and sort by recency.}
+  The Load screen's location descriptions are good; names and
+  newest-first ordering would make them better.
+  \item \textbf{Add a map, or at least a path summary.} A simple
+  layout of the current path, shown from the pause menu, would
+  help in the large late-game areas --- and it could be drawn in
+  the same stone style as everything else.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Abe's Exoddus} has a menu system with a strong personality
+and a weak memory. Its theme is complete: stone, bronze, fire and
+jokes, the same in the menus as in the world, and the loading
+screens alone are worth studying. Its functionality is saved by one
+brilliant idea, QuikSave, and held back by the chores around it ---
+no remapping, no difficulty, no map, no quit. Its understandability
+is the most uneven of the three: perfectly clear at the top, where
+four words and a purple orb do the whole job, and increasingly
+silent underneath, where the player must memorise dozens of speech
+commands, guess where the checkpoints are, and find the exit in the
+manual. The lesson for my own work is the one this document keeps
+coming back to: a menu is not a list of items, it is the place where
+the game explains itself --- and in \textit{Exoddus}, the game
+explains itself beautifully everywhere except where the player needs
+it most.
+
+% ------------------------------------------------------------------
+\section*{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.2em]
+  \item Oddworld Inhabitants / GT Interactive, \textit{Oddworld: Abe's Exoddus} --- PlayStation manual (USA), 1998. Main menu, GameSpeak, loading and saving, soft reset.
+  \item Syonyx, \textit{Oddworld: Abe's Exoddus --- FAQ/Walkthrough}, v2.0, March 2006. QuikSave, Restart Path, Load QuikSave.
+  \item MobyGames, \textit{Oddworld: Abe's Exoddus} --- PlayStation screenshots (Title Screen, Main menu, GameSpeak, loading screen), mobygames.com.
+  \item \textit{Oddworld: Abe's Exoddus}, Wikipedia. Release (27 November 1998), QuikSave, no heads-up display.
+  \item Mini-Revver, \textit{Oddworld: Abe's Exoddus PS1} (review). Tutorial videos in Options, memory-card password, no maps. Reported, not verified in the manual.
+  \item GD10 Assignment 2 --- Menu Analysis (brief, reference only).
+\end{itemize}
+
+\end{document}
