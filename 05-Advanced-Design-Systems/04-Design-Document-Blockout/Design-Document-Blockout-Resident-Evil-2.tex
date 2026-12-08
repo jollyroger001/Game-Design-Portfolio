@@ -1,0 +1,137 @@
+% ==================================================================
+%  Design Document Blockout: Resident Evil 2
+%
+%  Module 05: Advanced Design Systems --- GD05 (ADS 04)
+%  The author's original assignment (GD05_GAME_DESIGN_DOCUMENT_BLOCKOUT.docx),
+%  typeset as-is in the shared portfolio template. Text, order and
+%  wording are the author's own, unchanged; only the layout follows
+%  the template (title block, header/footer, table of contents).
+%  The abstract below is the author's own Overview sentence.
+%  Images are the author's own: the core loop diagram he drew, the
+%  in-game ink ribbon screenshot, and the RPD artwork credited in
+%  his document to bloody-disgusting.com.
+%  Date: July 2022, from the timestamps of the images embedded in
+%  the author's .docx; to be confirmed by the author.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: same blue accent as the rest of the portfolio ---
+\definecolor{accent}{RGB}{30,90,140}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 05 --- Design Document Blockout: Resident Evil 2}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Design Document Blockout\\[0.2cm]
+\Large Resident Evil 2\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 05: Advanced Design Systems --- GD05}
+\date{July 2022}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent RES 2 is the second chapter of the Resident Evil Saga, it's an action survival horror game developed and published by Capcom.
+\end{abstract}
+
+\tableofcontents
+
+\section{Overview}
+RES 2 is the second chapter of the Resident Evil Saga, it's an action survival horror game developed and published by Capcom.
+
+\section{Gameplay Section}
+
+\subsection{Core Loop}
+I identified the core loop in solving entire areas that are mostly environmental puzzles. The player will complete each section by solving the puzzles (Find keys or emblems to access new areas and continue the game process.)
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\textwidth]{Assets/core-loop-diagram.png}
+  \caption{Core Loop RES 2 --- diagram by the author.}
+  \label{fig:core-loop}
+\end{figure}
+
+\subsection{Core Mechanics}
+One of the most important mechanic of the game is presented by the Typewriter (is the only way the player can save game data), but if the player wants to save game data he will found before the Ink Ribbons. An eye-catching mechanic that makes the game more complex because there are few Ink Ribbons in the various game sections and because the inventory will fill up easily.
+
+A second game mechanic is the Inventory. As much as it may be limited, The inventory in the RES saga is the only menu that the player will use for weapons and items. The player can't take all the items he finds, he will have to choose the right items, the player will be forced to put items in specific trunks, placed at save data points. The condition of choice leads the player to reflect what he will equip. Inventory is tied to the game's core loop, because the player put into the inventory key items and emblem that will help him to solve puzzles. Some key items hide secrets, only in the inventory the player will examine them and understand their use.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.55\textwidth]{Assets/ink-ribbon-screenshot.jpg}
+  \caption{Screenshot --- Resident Evil 2. ``You've taken the Ink Ribbon.''}
+  \label{fig:ink-ribbon}
+\end{figure}
+
+\subsection{Characters}
+In Resident Evil 2, Leon Kennedy and Clair Redfield are the iconic characters in the saga and protagonists of the adventure. In Resident Evil 2, in addition to zombies everywhere, the player will defeat other types of enemies in the game. In Resident Evil 2, Il licker, A zombie in a more advanced stadium, equipped with huge claws and sharp teeth, he walks on all fours and is the most annoying of all, he is considered by the most experienced player, the scariest and most tedious. In Resident Evil 2, Dr.~Birkin, A scientist who contributed to the development of the G virus, he injected the virus himself causing his body to mutate. In Resident Evil 2, The Tyrant, Colossal experiment by Umbrella. With his superhuman strength, the Tyrant is still considered one of the most terrible bosses ever. He is the final boss of the chapter.
+
+\subsection{Obstacles and Constrains --- Failure and Success}
+One of the constraints that the game presents, is identified by the restrictions imposed by the game camera, it remains fixed on the screen creating pathos and a feeling of oppression to the player. The mechanic of stairs and doors, it's a subject of criticism and failure, because it breaks the pace of play. This is precisely the success instead, The ability to load areas in this way is the result of a brilliant idea. This mechanic gives players a fear and anxiety, The player is afraid whenever he is in front of a door or stairs.
+
+\section{Level Design}
+
+\subsection{Core Progression Points}
+The progression points, are represented by the Inkwriter and trunk, where the player will leave the resources found during the game so as not to fill his inventory.
+
+\subsection{Environments}
+The spectacular settings built in a manner consistent with the surrounding environment, fixed cameras in narrow corridors remain imprinted in the player's mind. In my opinion, I consider the section of the police station, the most important scenario in which the whole central section of the entire game is based.
+
+\subsection{Mood-Feel}
+The gaming experience is satisfying and satisfying, The setting and the music convey to the player all the emotion he perceives, ``fear, anguish, a sense of loneliness, the narrow environments, the corners that can hide terrifying revelations''. Also the open spaces (the central atrium of the police station, the scene changes completely, the player is in a much more welcoming area, in which area, there is an high feeling that something bad can happen. This feeling unites a large part of players. With lights, musics, ambient sounds (such as the steps of the protagonist), some mechanics as ``having to stand still to shoot enemies'', the low presence of medicines and bullets to arouse for the players all the sensations that reflect the survival horror genre.
+
+\section{Art Style and Aesthetics}
+
+\subsection{Description}
+The same emotions mentioned, we can find them in the drawings of the fans and artists who celebrating the game. Dark colours and lights having our attention. The presence of the undead, and of the protagonist who is running away, they make the idea of danger, in this pic, the light that stands in front of the protagonist is scariest, it hides truths that the player will only know by continuing the game. The presence of the structure in the background is synonymous that something terrifying is hiding there.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/rpd-artwork.jpg}
+  \caption{Screenshot by bloody-disgusting.com --- RES 2.}
+  \label{fig:rpd-artwork}
+\end{figure}
+
+\section{UI \& Controls}
+
+\subsection{How Does the User Play the Game?}
+The player is facing a gaming experience, he is tight by the grip of the camera that prevents him for looking environments and enemies, this gives the player a feeling of fear, ``Not being able to see what's happening before your eyes'', it's a specific mechanic that makes the gaming experience much more difficult and gloomy. As I mentioned, not being able to move while shooting is a mechanic to take into account, because it gives the player a sense of helplessness, because he can't run at the right time to avoid enemies.
+
+\subsection{Key Points About Target Devices}
+In particular, the best section is the atrium of the police station because in my opinion it is the best visual and sound rendering of the entire game. The real gaming experience starts in this section.
+
+\section{Audio Section}
+
+\subsection{Core Goals}
+Music and sound effects is very special performed in some scenes. As I mentioned, the music you listened to crossed the entrance to the police station, the sound of the steps and the ambient sounds (The groans of the undead and the sound emitted by their eating preys) give to the gaming experience an incredibly performance.
+
+\section{Market Analysis \& Legal Concerns}
+Specific research show that the audience ranged form 14 to 35. A specific research also revealed that males between the ages of 14 to 32 spend 22 hours per week playing this genre of games. The price point still remains high, Games of the same genre are always in demand by the public. Just thinking about the sequels of the saga that have been a huge success.
+
+In Italy, Resident Evil 2 was censured and banned in 1998. Resident Evil 2 faced controversy, precisely for his qualities. Only after months later, and thanks to Sony's opposition, the game become available without cuts or censorship.
+
+\end{document}
