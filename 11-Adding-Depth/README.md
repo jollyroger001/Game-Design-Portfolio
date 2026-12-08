@@ -67,7 +67,7 @@ Plus one line for Module 11 in the root README's module list:
 
 `- [Module 11: Adding Depth](11-Adding-Depth/) — Depth vs. breadth in Guild Wars 2 (2012) and a progression intensity diagram of Metal Gear Solid (1998).`
 
-Nothing from this module has been uploaded to GitHub yet. The repository
+Uploaded to GitHub in `11-Adding-Depth/` on 8 December 2026. The repository
 stays private until I decide to make it public.
 
 ---
