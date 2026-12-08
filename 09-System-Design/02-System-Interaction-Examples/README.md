@@ -13,7 +13,6 @@ My analysis of system interaction and emergent gameplay in four games: in *Sekir
 ## Files
 
 - [System_Interaction_Examples.pdf](./System_Interaction_Examples.pdf) — System Interaction Examples: Emergent Gameplay in Four Games ([LaTeX source](./System_Interaction_Examples.tex)) — 10 pages
-- [System_Interaction_Examples-faithful.pdf](./System_Interaction_Examples-faithful.pdf) — the faithful rebuild of my original document, with my exact words ([LaTeX source](./System_Interaction_Examples-faithful.tex)) — 6 pages
 - [Assets/sekiro-posture.jpg](./Assets/sekiro-posture.jpg) — Wolf fighting General Naomori Kawarada, with my red frames marking the two posture bars (screenshot © FromSoftware)
 - [Assets/divine-confetti.png](./Assets/divine-confetti.png) — Divine Confetti item icon (© FromSoftware)
 - [Assets/akos-sugar.png](./Assets/akos-sugar.png) — Ako's Sugar item icon (© FromSoftware)
@@ -31,16 +30,14 @@ What the rewrite added: an abstract, an introduction to emergent gameplay and sy
 
 ## Translation and corrections
 
-The original document mixes English and Italian. This improved version is uniformly in professional English. The Rocket League and Death Stranding sections were written by me in Italian and have been **translated into English** here; the original Italian wording is preserved untouched in the faithful version kept in this folder.
+The original document mixes English and Italian. This improved version is uniformly in professional English. The Rocket League and Death Stranding sections were written by me in Italian and have been **translated into English** here.
 
-Typos corrected in this rewrite (the faithful version keeps the originals):
+Typos corrected in this rewrite:
 
 - "Sekiro: Shadow die twice" → "Sekiro: Shadows Die Twice"
 - "Akon's sugar" → "Ako's Sugar"
 - "Per i giocaotori" → translated ("For less experienced players, or for high-level players")
 - The Sekiro section's "[Source]" note on Divine Confetti has been replaced with the verified figures given in the text.
-
-The faithful version of my original text — with my exact words, including the mixed English and Italian passages and the original typos — is preserved in this folder as `System_Interaction_Examples-faithful.tex/.pdf`, so nothing of the original is lost.
 
 ---
 
