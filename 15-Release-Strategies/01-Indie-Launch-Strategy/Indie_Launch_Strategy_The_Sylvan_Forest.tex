@@ -1,0 +1,222 @@
+% ==================================================================
+%  INDIE LAUNCH STRATEGY — THE SYLVAN FOREST
+%  Module 15: Release Strategies — GD15, Assignment 1
+%  Game-Design-Portfolio — built from scratch from the assignment
+%  brief, December 2026. The author did not submit his own work for
+%  this module, so the post, the intention and the follow-up plan
+%  below were written from the brief, for the author's final
+%  project: The Sylvan Forest (Modules 12–13). The image is the
+%  author's own Inkarnate map of the level's main area, from
+%  Module 12 — no gameplay screenshot is invented, because none
+%  exists: the level was designed and blocked out, not built in
+%  Unreal Engine 4 yet.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: launch gold.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: launch gold accent ---
+\definecolor{accent}{RGB}{168,110,20}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 15 --- Indie Launch Strategy}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Indie Launch Strategy\\[0.2cm]
+\Large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 15: Release Strategies --- GD15}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent A first social media post to launch \textit{The Sylvan
+Forest} — the author's final project, a fairy-style forest level
+built in Modules 12--13 — with one image and one paragraph, and
+nothing more. The post shows the level's own map and asks the
+reader a single question: will you earn the elders' trust, or
+fight your way around? This document presents the post, the
+intention behind it, and the follow-up plan after it.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{The Sylvan Forest} (final project, Modules 12--13)\\
+\textbf{Analysis level:} Release strategy --- first social media post\\
+\textbf{Source:} Built from scratch from the assignment brief,
+December 2026. The author did not submit his own work for this
+module; the game shown is his final project, and the image is his
+own Inkarnate map from Module 12.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The post}
+% ------------------------------------------------------------------
+The brief asks for less, not more: a title and one paragraph of
+text, with an image from the project that shows something unique
+to it. The post below is written to be published as it stands ---
+title, image, one paragraph --- on the game's social media
+channel.
+
+\vspace{0.4cm}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{
+\centering\textbf{\large The elders are waiting. The Tree is calling.}\\[0.3cm]
+\small\textit{First look at The Sylvan Forest --- the map is the whole journey.}
+}}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/main-area-map.jpg}
+  \caption{The main area of \textit{The Sylvan Forest}: the
+  Gigantic Aviary, the Sacred Tree, the Abandoned Village, the
+  Elder Village, the Forest, the river, the Forest Clearing and
+  the Huge Caves Entrance. Map by Alessandro Paparo, made with
+  Inkarnate (Module 12).}
+  \label{fig:main-area-map}
+\end{figure}
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{
+Deep in the Sylvan Forest, a small village hides at the end of a
+fairy-tale wood --- and at its heart stands the Sacred Tree,
+glowing in the crater of a dormant volcano. To reach it, you must
+convince the elders you are worth their trust: save their people
+when the corrupted horde attacks, or lose the direct road and
+fight your way around through the abandoned village, the river
+crossing, and the clearing where the boss is already waiting.
+Every choice in the forest is a choice about who you are --- and
+the map above is the whole journey, from the first path to the
+cave at the end of the world. Follow us: the forest opens soon.
+}}
+
+% ------------------------------------------------------------------
+\section{Intention behind the post}
+% ------------------------------------------------------------------
+The post is aimed at players who love narrative adventure and
+fantasy worlds, and at fellow designers who recognise a level
+when they see one. It is written for them, not for everyone: a
+small indie launch cannot afford to speak to the whole internet,
+so it speaks clearly to the people most likely to care, and lets
+them carry it further.
+
+The intention rests on three choices, all taken from the best
+practice of the Live Sessions.
+
+\textbf{One hook, not a feature list.} The post does not list
+mechanics, controls or systems. It offers a single decision ---
+earn the elders' trust, or fight your way around --- because a
+decision is something a reader can imagine making, while a
+feature list is something a reader skims past. The question is
+the game: the whole level of \textit{The Sylvan Forest} is
+built around that one branching choice, and the post lets the
+reader feel it before playing anything.
+
+\textbf{One image that is the game.} The map is not decoration.
+It is the level itself, drawn by the author, and it shows
+something no other game can show: the two routes, the Sacred
+Tree at the centre of the valley, the Aviary, the river and the
+Clearing where the boss waits. A reader who studies the map for
+ten seconds already understands the game better than a paragraph
+of description could explain it. Using the author's own map also
+keeps the post honest: there is no gameplay footage yet, because
+the level was designed and blocked out, not built in Unreal
+Engine 4, and the post shows design work instead of pretending
+otherwise.
+
+\textbf{Less is more.} Title, image, one paragraph, one call to
+action (``Follow us''). No release date is promised, because
+there is none to promise yet; no price, no platforms, no
+hashtag pile. The post ends on a promise of more to come, which
+is exactly what a first post should do: it opens a channel, it
+does not close a sale.
+
+% ------------------------------------------------------------------
+\section{Follow-up plan}
+% ------------------------------------------------------------------
+A single post launches nothing on its own. The follow-up is
+where the launch is won or lost, so it is planned before the
+first post goes out, in small steps that each show one new thing
+and each ask the audience one question.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.18\textwidth}p{0.42\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{When} & \textbf{What} & \textbf{Why} \\
+    \midrule
+    Day 2 & Close-up of the village battle map: spawn points, the
+    elders, the two guards. & Shows the systems behind the
+    hook --- the fight the post promised. \\
+    Day 5 & The two-branch diagram: Tree road vs.\ river road,
+    side by side. & Makes the choice visible; invites
+    readers to pick a side in the comments. \\
+    Week 2 & One line from the Inky narrative: an elder's
+    question to the player (Module 13). & Shows the writing;
+    proves the game has a voice, not just a map. \\
+    Week 3 & The boss of the Clear: its four attacks and the
+    weak point in its chest. & A second hook for players who
+    want combat, not story. \\
+    Week 4 & A short post on how the level was blocked out in
+    greybox (Module 12). & Speaks to designers; builds
+    credibility for the project. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Follow-up plan after the first post: one new thing
+  per step, one question per step.}
+  \label{tab:follow-up}
+\end{table}
+
+Interest is measured, not guessed. After each step, the numbers
+that matter are saves and shares (people keeping the post for
+later), comments that ask a question about the game (people
+imagining themselves in it), and new followers on the channel.
+Likes alone do not count: a like is cheap, a question is not.
+If a step earns questions, the next step answers one of them;
+if a step earns nothing, the next step changes the angle ---
+a different area, a different hook --- instead of repeating the
+same post louder. The goal of the first month is not a number
+of followers; it is a small audience that talks back, because
+that is the audience a launch can be built on.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The launch of \textit{The Sylvan Forest} starts with one map
+and one choice. The post shows the level as it really is ---
+designed, mapped and blocked out, with a branching road at its
+centre --- and it asks the reader to choose a side before
+playing. The follow-up then earns the audience one reveal at a
+time, measuring questions instead of likes, until the small
+audience that talks back is large enough to carry the launch.
+
+\end{document}
