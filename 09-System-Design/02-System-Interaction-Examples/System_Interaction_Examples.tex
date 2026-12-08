@@ -1,0 +1,650 @@
+% ==================================================================
+%  System Interaction Examples — Emergent Gameplay in Four Games
+%  (IMPROVED REWRITE)
+%
+%  Module 09 — System Design (GD09), Assignment 2
+%  Game-Design-Portfolio, jollyroger001
+%
+%  At Alessandro Paparo's explicit request (8 December 2026 —
+%  "rifarlo anche da capo, cioè miglioralo in tutto", as for the MDA
+%  analysis of Module 08), this document is a complete professional
+%  rewrite of his original "GD09 Assignment 2" (GD09_Assignment_2.pages).
+%  It starts from HIS four examples and develops each of them properly:
+%    (1) Sekiro: Shadows Die Twice — deflection + posture + resources
+%        (Divine Confetti, Ako's Sugar / Spiritfall) in boss fights.
+%    (2) Elden Ring — Torrent (mount) + mounted combat.
+%    (3) Rocket League — driving + jumping ("Run and Jump"), spectacular
+%        goals and headers.
+%    (4) Death Stranding — exoskeleton + cargo weight, slowed movement.
+%  Added by the rewrite (not in the original): abstract, introduction to
+%  emergent gameplay and systemic design, full development of each
+%  example (the systems on their own, how they interact, the emergent
+%  gameplay they produce, why it benefits the game), the summary table,
+%  conclusion and references, and the Death Stranding figure.
+%
+%  LANGUAGE: the original mixes English and Italian. This improved
+%  version is uniformly in English. The Rocket League and Death
+%  Stranding sections were written by the author in Italian and have
+%  been TRANSLATED into English here; the original Italian wording is
+%  preserved untouched in the faithful version (see below).
+%
+%  TYPOS CORRECTED in this rewrite (the faithful version keeps the
+%  originals): "Sekiro: Shadow die twice" -> "Sekiro: Shadows Die
+%  Twice"; "Akon's sugar" -> "Ako's Sugar"; "Per i giocaotori" ->
+%  translated ("For less experienced players, or for high-level
+%  players"); "Sekiro: Shadows Die Twice" title capitalisation
+%  throughout. The Sekiro section's "[Source]" note on Divine Confetti
+%  has been replaced with the verified figures given in the text.
+%
+%  The faithful rebuild of the author's original text, with his exact
+%  words (including the mixed English and Italian passages), is kept
+%  untouched in this folder as
+%  System_Interaction_Examples-faithful.tex/.pdf.
+%  Images are the author's own, in Assets/ next to this file, except
+%  for the Death Stranding figure, added by the rewrite (see its
+%  caption for the source).
+%  Template: shared portfolio template (First Level Analysis: God of
+%  War (2018)). Compile with pdfLaTeX (two runs for the table of
+%  contents).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{GD09 --- System Interaction Examples}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries System Interaction Examples\\[0.2cm]
+\Large Emergent Gameplay in Four Games\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 09: System Design --- GD09}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent A game is rarely deep because it has many rules. It is deep
+because its rules talk to each other. When simple systems interact, they
+produce gameplay that no single system contains on its own --- gameplay
+that emerges from the interaction rather than being written down
+anywhere. This report shows that interaction at work in four games. In
+\textit{Sekiro: Shadows Die Twice} the deflection mechanic meets the
+resource mechanic, and boss fights become a matter of preparation as
+much as timing. In \textit{Elden Ring} the mount meets combat, and an
+open-field duel becomes a different fight from the same duel on foot. In
+\textit{Rocket League} driving meets jumping, and two buttons produce
+aerials, headers and goals that neither button can produce alone. In
+\textit{Death Stranding} the exoskeleton meets the weight of the cargo,
+and walking itself --- the most ordinary action in any game --- becomes
+the skill the whole game is about. In every case the interaction, not
+the single system, is where the depth of the game lives.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Games:} \textit{Sekiro: Shadows Die Twice} (2019),
+\textit{Elden Ring} (2022), \textit{Rocket League} (2015),
+\textit{Death Stranding} (2019)\\
+\textbf{Analysis level:} Systems --- system interaction / emergent gameplay\\
+\textbf{Source:} Author's original document (GD09\_Assignment\_2.pages),
+rebuilt from scratch in \LaTeX{} and improved at the author's request,
+December 2026. The Rocket League and Death Stranding sections were
+written by the author in Italian and have been translated into English
+in this version; the original Italian text is preserved in the faithful
+version kept in this folder.\footnote{The faithful version,
+\textit{System\_Interaction\_Examples-faithful.tex/.pdf}, keeps the
+author's exact words, including the mixed English and Italian passages
+and the original typos.}
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction: Emergent Gameplay and Systemic Design}
+% ------------------------------------------------------------------
+
+Emergent gameplay is gameplay that the designer did not write as a rule,
+but that appears anyway when the game's systems run together. A single
+system is usually simple: a button that makes a character jump, a bar
+that fills up when a blow is blocked, a number that says how much a
+courier is carrying. None of those, on its own, is a game. Put two of
+them together, however, and something new appears that belongs to
+neither: a jump used while driving becomes an aerial; a damage bonus
+used inside a deflection window becomes a boss strategy; a weight limit
+met by a piece of equipment becomes a different way of walking. The
+player discovers that new thing by playing, not by reading it in a
+manual --- and that discovery is the point.
+
+This is the idea behind systemic design: instead of scripting every
+moment, the designer builds a small set of systems with clear rules,
+makes sure they can affect each other, and lets the combinations do the
+work. A game with ten systems that never touch each other is ten small
+games side by side; a game with three systems that constantly interact
+is one deep game. The four examples in this report were chosen because
+each of them shows a different kind of meeting: two combat mechanics in
+\textit{Sekiro}, a way of moving and a way of fighting in \textit{Elden
+Ring}, two verbs in \textit{Rocket League}, and a piece of equipment
+and a physical constraint in \textit{Death Stranding}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=loopborder, fill=loopfill!40, thick, rounded corners=2pt, minimum width=2.6cm, minimum height=0.9cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+    \node[box] (a) {Simple system\\A};
+    \node[box, right=1.1cm of a] (b) {Simple system\\B};
+    \node[box, right=1.1cm of b] (c) {Interaction};
+    \node[box, right=1.1cm of c, fill=accent!15] (d) {Emergent\\gameplay};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+  \end{tikzpicture}
+  \caption{The pattern this report follows in all four examples: two
+  simple systems meet, their interaction produces gameplay that
+  neither system contains on its own, and that gameplay is what the
+  player actually learns, masters and remembers.}
+  \label{fig:pattern}
+\end{figure}
+
+Each of the four sections below follows the same pattern, so that the
+examples can be compared. First, the systems are described on their own,
+as the player meets them. Then the interaction is described: what
+happens when the two systems run at the same time. Then the emergent
+gameplay: the behaviour, strategy or skill that appears only because of
+the interaction. Finally, why the interaction benefits the game: what it
+adds to learning, depth and skill that the single systems could not
+provide.
+
+% ------------------------------------------------------------------
+\section{Sekiro: Shadows Die Twice --- Deflection Meets Resources}
+% ------------------------------------------------------------------
+
+\textit{Sekiro: Shadows Die Twice} (FromSoftware, 2019) is a game about
+a single duel, repeated against ever stronger opponents: the shinobi
+Wolf, armed with his katana Kusabimaru, against bosses who punish every
+mistake. Its combat is built on two mechanics that look unrelated --- a
+defensive timing mechanic and a set of consumable items --- and the boss
+fights are decided by how the two meet.
+
+\subsection{The systems on their own}
+
+\textbf{Deflection and posture.} Next to the health bar, every fighter
+in \textit{Sekiro} has a second bar: posture. It fills every time a blow
+is blocked or deflected, and when it is full the fighter staggers,
+exposed to a Deathblow --- a single finishing strike that ends the fight
+regardless of how much health is left. Deflection is the heart of the
+system: if the player presses Guard within about half a second before
+an enemy attack lands, Wolf deflects the attack with his katana,
+inflicting posture damage on the enemy and opening a window for a
+counter-attack. Repeatedly tapping the guard button in the hope of a
+lucky deflect is a bad idea, because it shrinks the timing window; the
+game rewards one precise press, not many hopeful ones. Posture is also a
+risk for the player: Wolf has a posture bar of his own, and if it breaks
+he is left open in exactly the same way. An enemy's posture recovers
+over time if the player stops pressuring them, so a boss fight is a race
+--- build posture faster than it drains away.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Assets/sekiro-posture.jpg}
+  \caption{Wolf fighting General Naomori Kawarada. The red frames, drawn
+  by the author on his own screenshot, mark the two posture bars: the
+  enemy's at the top of the screen and Wolf's at the bottom. Screenshot:
+  \textit{Sekiro: Shadows Die Twice} \textcopyright{} FromSoftware.}
+  \label{fig:sekiro-posture}
+\end{figure}
+
+\textbf{Resources: Divine Confetti and Ako's Sugar.} The second system
+is a set of Quick Items --- consumables the player finds during the
+game, carries in limited numbers, and chooses when to spend. Two of
+them matter here. \textit{Divine Confetti} coats Kusabimaru in a bright
+purple glow for one minute: it increases health damage against standard
+enemies by 25\%, and it dramatically increases damage against
+apparition-type enemies --- ghost-like foes such as the Headless and the
+Shichimen Warrior, who can barely be hurt at all without it. \textit{Ako's
+Sugar} temporarily increases Wolf's attack power: for 30 seconds it
+raises health damage by 12.5\% and posture damage by 25\%. Its reusable
+counterpart, Ako's Spiritfall, gives the same effect in exchange for
+Spirit Emblems instead of consuming the item. Both items are a choice,
+not a given: they are limited, they expire, and using one at the wrong
+moment wastes it.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.38\textwidth}
+    \centering
+    \includegraphics[width=0.75\textwidth]{Assets/divine-confetti.png}
+    \\[0.2cm]{\small Divine Confetti.}
+  \end{minipage}
+  \begin{minipage}{0.38\textwidth}
+    \centering
+    \includegraphics[width=0.75\textwidth]{Assets/akos-sugar.png}
+    \\[0.2cm]{\small Ako's Sugar.}
+  \end{minipage}
+  \caption{The two Quick Items of the example: Divine Confetti and Ako's
+  Sugar. Item icons: \textit{Sekiro: Shadows Die Twice}
+  \textcopyright{} FromSoftware.}
+  \label{fig:sekiro-items}
+\end{figure}
+
+\subsection{How they interact}
+
+The two mechanics do not sit side by side: they multiply each other.
+Deflection alone builds the enemy's posture, but a boss fight is long
+and the posture bar recovers; the resources alone add damage, but without
+deflections the openings to use that damage never come. Together, the
+player deflects to build posture and spends Divine Confetti and Ako's
+Sugar to raise health and posture damage in the same window, reaching
+the boss's stagger threshold faster. The interaction has a clear
+sequence: prepare before the fight (choose what to carry), open the
+fight with deflections to build posture, spend the items when the window
+is open, and finish with the Deathblow the posture break allows.
+Against apparition bosses the interaction is even tighter, because
+without Divine Confetti the deflection game alone cannot hurt them
+enough --- the item is not a bonus but the condition that makes the
+fight winnable.
+
+\subsection{The emergent gameplay}
+
+What emerges is a boss fight that is won before it starts, in the choice
+of what to carry into it. The player stops thinking of a boss as a wall
+of health to grind down, and starts thinking of it as a posture
+threshold to reach: how many deflections, in how much time, with which
+items active. Speedrunners use exactly this logic, pairing Divine
+Confetti with Ako's Sugar or Ako's Spiritfall to reach the stagger
+threshold of certain bosses faster than the fight would otherwise allow.
+Nothing in the game explains this plan. The game teaches deflection in
+one place and hands out consumables in another; the plan of combining
+them is the player's own discovery, and every boss becomes a new
+question of the same kind: which resources, spent when, against this
+enemy's posture?
+
+\subsection{Why it benefits the game}
+
+The interaction benefits \textit{Sekiro} in three ways. First,
+\textbf{learning}: the player has two separate things to learn ---
+timing and preparation --- and the game teaches them separately before
+asking for them together, so the difficulty curve is a curve of
+combinations, not of numbers. Second, \textbf{depth}: the same boss
+can be fought in different ways depending on what the player carries,
+so the fight stays interesting after the timing is mastered. Third,
+\textbf{skill expression}: a perfect run is not only clean deflections
+but clean deflections inside a 30-second window the player chose to
+open --- timing, resource management and nerve, all at once. Take
+either system away and the boss fights flatten: deflection without
+resources is a long test of patience; resources without deflection are
+bonuses with nowhere to spend them.
+
+% ------------------------------------------------------------------
+\section{Elden Ring --- The Mount Meets Combat}
+% ------------------------------------------------------------------
+
+\textit{Elden Ring} (FromSoftware, 2022) is an open-world action
+role-playing game set in the Lands Between. Much of it is explored on
+foot, in the close, careful combat the studio is known for. But the open
+field adds a second way of being in the world --- a mount --- and when
+the mount meets combat, the same duel becomes a different fight.
+
+\subsection{The systems on their own}
+
+\textbf{Torrent.} Torrent is the player's spectral steed, a constant
+companion summoned with the Spectral Steed Whistle. On Torrent the
+player travels faster, jumps further --- Torrent can double-jump, which
+opens routes and shortcuts that do not exist on foot --- and can cross
+the open field in a fraction of the time walking would take. Torrent has
+a health bar of his own: attacks aimed low to the ground may hit him
+instead of the rider, and if his health runs out he is dismissed and
+must be summoned again. He can be healed with Rowa Raisins, so keeping
+him alive is itself a small resource decision in the middle of a fight.
+
+\textbf{Combat on foot.} On foot, combat in \textit{Elden Ring} is
+deliberate: the player manages stamina, chooses between one-handed and
+two-handed grips, times rolls and blocks, and trades blows at close
+range. Position is earned step by step, and retreating to heal is a
+risk, because the enemy closes the distance while the flask is raised.
+
+\subsection{How they interact}
+
+Mounted combat changes both sides of that exchange. On horseback the
+player can attack to the left or to the right, with light or heavy
+attacks, but with two limits that do not exist on foot: only one weapon
+can be held at a time, switching between the right-hand and left-hand
+weapon as needed, and a weapon cannot be two-handed --- so weapons
+whose Strength requirement can only be met while two-handing are a poor
+choice on horseback. What the player loses in grip options, they gain in
+movement: Torrent's speed makes it easy to outmanoeuvre most foes, to
+circle around them, to strike and ride past before they can answer, and
+to back off to a safe distance to heal or attack at range. Torrent's own
+health bar becomes part of the defence: a low sweep that would have hit
+the player on foot may hit the steed instead and leave the rider
+unscathed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Assets/elden-ring-mounted.jpg}
+  \caption{Mounted combat in the open field: the Tarnished, on Torrent,
+  facing the Tree Sentinel. Speed, reach and the mount's own health bar
+  turn an open-field duel into a different fight from the same duel on
+  foot. Screenshot: \textit{Elden Ring} \textcopyright{}
+  FromSoftware / Bandai Namco.}
+  \label{fig:elden-ring}
+\end{figure}
+
+\subsection{The emergent gameplay}
+
+What emerges is hit-and-run as a fighting style --- a style the game
+never teaches and no single system contains. The player rides in, lands
+a hit on one side, rides out before the enemy's swing connects, circles
+back, and repeats. Distance becomes a weapon: the player controls the
+range at which the fight happens, and the enemy's attacks, designed for
+a duel on foot, keep missing a target that is already gone. The Tree
+Sentinel, the mounted knight who guards the first steps out of the
+starting area, is the game's own demonstration of this: fought on foot
+he is a wall; fought on Torrent he is a chase, and the chase is winnable
+far earlier than the duel. The same logic extends to the open field in
+general: groups of enemies can be split, pulled apart and dealt with
+one at a time, because the player --- unlike the enemies --- can choose
+when the fight starts and when it stops.
+
+\subsection{Why it benefits the game}
+
+The interaction benefits \textit{Elden Ring} in three ways. First,
+\textbf{learning}: the player already knows how to fight and already
+knows how to ride; mounted combat asks them to combine two known skills
+rather than learn a third, so the open field feels empowering instead of
+overwhelming. Second, \textbf{depth}: the same enemy has two different
+answers --- the careful duel on foot and the mobile skirmish on
+horseback --- and choosing between them is a decision about the terrain,
+the weapon and the risk, not just about damage numbers. Third,
+\textbf{skill}: judging speed, range and timing at a gallop is a
+different skill from judging them on foot, so experienced players keep
+finding new mastery in a system that beginners can use simply to run
+away.
+
+% ------------------------------------------------------------------
+\section{Rocket League --- Driving Meets Jumping}
+% ------------------------------------------------------------------
+
+\textit{Rocket League} (Psyonix, 2015) is football played with
+rocket-powered cars: two teams, a giant ball, and a goal at each end.
+Its controls could be written on a card --- drive, steer, boost, jump
+--- and yet the game played at a high level looks like acrobatics.
+That gap, between a handful of buttons and the spectacle on screen, is
+entirely a product of system interaction.
+
+\subsection{The systems on their own}
+
+\textbf{Driving.} The car accelerates in the direction it faces, steers
+like a car, and can pick up boost --- a limited resource, refilled at
+pads around the arena --- to reach speeds no ordinary drive can match.
+On the ground, driving alone is a game of positioning: be in the right
+place, at the right speed, facing the right way when the ball arrives.
+
+\textbf{Jumping.} The car can also jump. On its own, a jump is a small
+hop in place: useful for dodging, for a quick lift over an opponent, and
+for little else. Combined with a direction it becomes a dodge --- a flip
+in the air that adds a burst of speed and changes the car's orientation
+--- and a second jump while airborne extends the hop into a short flight.
+Neither the jump nor the dodge, alone, does anything to the ball that
+matters.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Assets/rocket-league-keyart.jpg}
+  \caption{The key art of \textit{Rocket League}: cars in the air, above
+  the ball, in the middle of the acrobatics the two mechanics make
+  possible. Key art: \textit{Rocket League} \textcopyright{} Psyonix.}
+  \label{fig:rocket-league}
+\end{figure}
+
+\subsection{How they interact}
+
+The ball, however, does not stay on the ground. It bounces around the
+arena, off the walls and the ceiling, and it is often at a height no car
+can reach by driving alone. That is why the jump exists: the two
+mechanics combine, and the combination is the game. A player drives to
+build speed and position, jumps at the right moment, steers in the air
+with boost, and meets the ball where it is --- not where the ground is.
+Driving gives the jump its run-up and its direction; jumping gives
+driving its vertical dimension. Timing is everything: jump too early and
+the ball sails over the car; jump too late and it is already gone. Boost,
+the third element of the mix, decides how far and how fast the car can
+travel once it has left the ground, turning a hop into a flight.
+
+\subsection{The emergent gameplay}
+
+What emerges is the aerial game --- and with it, everything
+\textit{Rocket League} is known for. Players combine driving and jumping
+to score spectacular goals and to hit the ball with the roof of the car
+--- the ``headers'' of the original document --- from different
+distances, at different heights, off the wall, off the ceiling, and in
+mid-air passes to a teammate. None of those moves is a button. There is
+no ``aerial'' button and no ``header'' button: there is a car that
+drives, a car that jumps, and a ball that bounces, and the player puts
+them together in the air. For less experienced players, and for
+high-level players alike, knowing how to combine the two mechanics and
+choosing the moment to jump becomes fundamental: the difference between
+a beginner and an expert is not a different set of moves, but the same
+two moves combined with better judgement, hundreds of times per match.
+
+\subsection{Why it benefits the game}
+
+The interaction benefits \textit{Rocket League} in three ways. First,
+\textbf{learning}: the game is easy to start, because driving and
+jumping are each trivial, and hard to master, because combining them
+well takes years --- the whole skill curve is built out of one
+interaction, and every player is somewhere on the same curve. Second,
+\textbf{depth}: the same two mechanics produce ground play, wall play,
+aerial play and passing play, so the game keeps inventing itself
+without adding new buttons. Third, \textbf{skill expression}: an aerial
+goal is readable as skill by anyone watching, because the spectator can
+see the run-up, the jump and the meeting point --- the spectacle is the
+mechanics themselves, performed well, not a cutscene or a scripted
+move. Two buttons, one ball, and a game that has lasted a decade: that
+is what a single good interaction can carry.
+
+% ------------------------------------------------------------------
+\section{Death Stranding --- The Exoskeleton Meets the Cargo}
+% ------------------------------------------------------------------
+
+\textit{Death Stranding} (Kojima Productions, 2019, published by Sony
+Interactive Entertainment for PlayStation 4) is an open-world adventure
+played in third person. The player is Sam Porter Bridges, a courier who
+carries packages --- sometimes of extraordinary weight --- from one
+place to another across a ruined America, reconnecting isolated
+settlements. It is a game about walking, and the two systems that govern
+walking are the whole game.
+
+\subsection{The systems on their own}
+
+\textbf{The cargo and its weight.} Everything Sam carries has a weight,
+and Sam has a carrying capacity. As the load grows, the game changes
+under the player's hands: movement becomes slower, stamina drains
+faster, and balance becomes fragile. Sam leans under the load, the cargo
+shifts as he moves, and on rough ground the player must actively keep
+him upright --- holding the triggers to steady him to one side or the
+other --- or he stumbles, and the cargo, and Sam, go down. At maximum
+load the game becomes genuinely difficult: movement is slow and clumsy,
+and that matters most exactly when slowness is dangerous --- when a
+delivery has a countdown, or when enemies are near and the player needs
+to run.
+
+\textbf{The exoskeleton.} Among the equipment Sam can use, the
+exoskeleton is the one this example is about. It is a powered frame worn
+over the suit --- in its best-known form the Power Skeleton --- that
+supports a greater weight than Sam could carry on his own and helps him
+move faster and more easily while carrying it. With it, a load that
+would have left Sam staggering is carried as a medium or low load, and
+movement returns to something close to freedom: running, jumping and
+climbing all become easier. Other frames serve other needs --- the Speed
+Skeleton trades carrying strength for running speed and longer jumps ---
+but the principle is the same: the frame changes what the body can do,
+and therefore what the load means.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Assets/death-stranding-exoskeleton.jpg}
+  \caption{Sam Porter Bridges leaning forward under a tall stack of cargo
+  in \textit{Death Stranding}: the load towers over him, the
+  exoskeleton frame supports it, and the stamina and balance meters at
+  the bottom left of the screen show what the weight is costing him.
+  Screenshot: \textit{Death Stranding} \textcopyright{} Kojima
+  Productions / Sony Interactive Entertainment.}
+  \label{fig:death-stranding}
+\end{figure}
+
+\subsection{How they interact}
+
+The exoskeleton does not remove the weight system; it renegotiates it.
+Without the frame, the player's question is ``can I carry this at all?''
+With the frame, the question becomes ``how much can I carry, and at what
+cost?'' A heavier load still slows Sam and still drains stamina, but the
+threshold moves: the frame raises the ceiling, so a delivery that was
+impossible becomes possible, and a delivery that was painful becomes
+comfortable. The interaction also runs the other way: the frame is
+powered, so it is a resource to manage, and choosing which frame to wear
+is choosing which problem to solve --- the Power Skeleton for a heavy
+delivery over rough ground, the Speed Skeleton when the delivery is
+light but the time is short. The weight, the frame, the terrain and the
+timer all press on the same action --- walking --- and walking is never
+just walking.
+
+\subsection{The emergent gameplay}
+
+What emerges is traversal as the game itself. In most games, walking
+from one place to another is the empty space between the interesting
+parts. In \textit{Death Stranding} the journey is the interesting part,
+because the interaction of load and frame turns every route into a
+decision: how much to carry, which frame to wear, which path to take,
+whether to go around a slope or climb it, whether to risk a river
+crossing with a heavy load or to take the long way round. The player
+learns to read terrain the way other games teach players to read enemy
+patterns --- a steep descent with a tall stack of cargo is a threat, a
+flat stretch is an opportunity to run --- and learns to balance actively,
+correcting Sam's lean step by step like a skill in its own right.
+Delivering the cargo is the goal; the emergent gameplay is everything
+the player does to keep the cargo, and Sam, upright on the way there.
+
+\subsection{Why it benefits the game}
+
+The interaction benefits \textit{Death Stranding} in three ways. First,
+\textbf{learning}: the game teaches its central skill --- moving with
+weight --- by letting the player feel it, not by explaining it. Every
+player understands a heavy backpack; the game starts from that
+understanding and builds a whole skill curve on top of it. Second,
+\textbf{depth}: the same delivery can be approached in many ways ---
+light and fast, heavy and slow, with one frame or another, by one route
+or another --- so the open world stays a space of decisions rather than
+a corridor between markers. Third, \textbf{skill}: balance, stamina and
+route choice are skills the player genuinely improves at, and the
+improvement is visible in the most ordinary thing a game can show --- a
+man walking across a landscape, carrying more than he could before, and
+not falling down.
+
+% ------------------------------------------------------------------
+\section{Summary: Four Interactions, One Pattern}
+% ------------------------------------------------------------------
+
+Table \ref{tab:summary} brings the four examples together. Each row
+starts from the systems that meet, follows the interaction to the
+gameplay it produces, and ends with the benefit that gameplay brings to
+the game. The games could hardly be more different --- a samurai duel,
+an open-world fantasy, a football game played with cars, and a courier
+crossing a ruined America --- but the pattern is the same in all four,
+and that is the point of the comparison.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \begin{tabular}{p{0.12\textwidth}p{0.25\textwidth}p{0.28\textwidth}p{0.22\textwidth}}
+    \toprule
+    \textbf{Game} & \textbf{Systems in interaction} & \textbf{Emergent gameplay} & \textbf{Benefit} \\
+    \midrule
+    \textit{Sekiro: Shadows Die Twice} (2019) & Deflection and posture + consumable resources (Divine Confetti, Ako's Sugar) & Boss fights decided by preparation: posture built by deflection, spent with damage bonuses inside a timed window & Learning in two steps; depth in loadout choices; skill in timing plus resource management \\
+    \midrule
+    \textit{Elden Ring} (2022) & Mount (Torrent: speed, double jump, own health bar) + combat (one weapon, no two-handing) & Hit-and-run as a fighting style: strike, ride past, circle back; distance becomes a weapon & Two answers to every enemy; mastery of speed and range; the open field becomes a combat space \\
+    \midrule
+    \textit{Rocket League} (2015) & Driving (speed, boost) + jumping (jump, dodge, double jump) & The aerial game: headers, wall shots and mid-air passes; goals from heights driving alone cannot reach & One interaction carries the whole skill curve; easy to start, years to master; spectacle is the mechanics performed well \\
+    \midrule
+    \textit{Death Stranding} (2019) & Exoskeleton (weight support, faster movement) + cargo weight (slowness, stamina drain, balance) & Traversal as the game: route, load and frame chosen together; balance as an active skill & Walking becomes the skill; every delivery is a decision; the open world stays a space of choices \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four system interactions compared: the systems that meet,
+  the emergent gameplay they produce, and what that gameplay adds to
+  each game.}
+  \label{tab:summary}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+
+The four examples in this report show the same pattern from four
+different angles, and that sameness is the lesson. In \textit{Sekiro}
+two combat mechanics combine to change how a boss fight is prepared and
+fought; in \textit{Elden Ring} a way of moving changes a way of
+fighting; in \textit{Rocket League} two buttons --- drive and jump ---
+combine into headers, aerials and goals that neither button can produce
+alone; and in \textit{Death Stranding} a piece of equipment changes what
+the weight of the cargo means for movement, until walking itself becomes
+the game.
+
+None of the four games is deep because it has many systems. Each of them
+is deep because its systems meet. The designer of a systemic game does
+not write the aerial goal, the hit-and-run duel, the boss plan or the
+careful crossing of a slope: the designer writes the jump and the drive,
+the mount and the sword, the deflect and the consumable, the frame and
+the weight, and trusts the interaction to produce the rest. The player,
+for their part, does not learn a list of moves, but combinations --- and
+combinations, unlike lists, keep growing: every new meeting between
+systems is a new thing to discover and a new reason to play again. The
+depth of a game is not in its systems. It is in the space between them.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{mda} Hunicke, R., LeBlanc, M. \& Zubek, R. (2004).
+\textit{MDA: A Formal Approach to Game Design and Game Research}.
+Proceedings of the AAAI Workshop on Challenges in Game AI, San Jose, CA.
+\bibitem{sekiro} FromSoftware (2019). \textit{Sekiro: Shadows Die Twice}.
+Published by Activision.
+\bibitem{eldenring} FromSoftware (2022). \textit{Elden Ring}.
+Published by Bandai Namco Entertainment.
+\bibitem{rocketleague} Psyonix (2015). \textit{Rocket League}.
+Sports game.
+\bibitem{deathstranding} Kojima Productions (2019).
+\textit{Death Stranding}. Published by Sony Interactive
+Entertainment.
+\end{thebibliography}
+
+\end{document}
