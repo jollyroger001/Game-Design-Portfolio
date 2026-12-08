@@ -95,6 +95,12 @@ Walkthrough document and level blockout of The Sylvan Forest.
 
 [View Module →](./12-Level-Design)
 
+### Module 13: Level Design — Status: Completed
+
+Worldbuilding research on the Fishing Barrack and the Elder's House, and the branching ink narrative of the Elder's Test in the Sylvan Forest.
+
+[View Module →](./13-Level-Design)
+
 ### Module 14: Production Cycle — Status: Completed
 
 User stories for a companion NPC and a Scrum report on changing priorities mid-sprint.
@@ -106,7 +112,11 @@ User stories for a companion NPC and a Scrum report on changing priorities mid-s
 Indie launch strategy and project report for The Sylvan Forest.
 
 [View Module →](./15-Release-Strategies)
+### Module 17: Specialist Platforms — Status: Completed
 
+Promo experience pitch: Scoop Rush, a three-minute browser game for Icy Bros.
+
+[View Module →](./17-Specialist-Platforms)
 
 ## Format
 
