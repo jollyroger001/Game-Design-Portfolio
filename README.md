@@ -82,6 +82,11 @@ Screenshot menu flow and menu analysis of Oddworld: Abe's Exoddus (1998).
 
 [View Module →](./10-UX-Design)
 
+### Module 11: Adding Depth — Status: Completed
+
+Depth vs. breadth in Guild Wars 2 (2012) and a progression intensity diagram of Metal Gear Solid (1998).
+
+[View Module →](./11-Adding-Depth)
 
 
 ## Format
