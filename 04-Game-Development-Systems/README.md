@@ -11,6 +11,14 @@ This module marks the transition from theoretical design to technical engine imp
 
 ## Assignments
 
+### 00 — Original Pitch — Jump & Jump
+
+[00-Original-Pitch-Jump-and-Jump/Jump-and-Jump-Formal-Pitch.pdf](./00-Original-Pitch-Jump-and-Jump/Jump-and-Jump-Formal-Pitch.pdf) · [00-Original-Pitch-Jump-and-Jump/Jump-and-Jump-Formal-Pitch.tex](./00-Original-Pitch-Jump-and-Jump/Jump-and-Jump-Formal-Pitch.tex) — 2 pages
+
+The original June 2022 formal pitch for Jump & Jump, kept as a separate precursor document alongside the 03 — Formal One-Pager. The Dodge the Hole design grew from this pitch: a ball in a maze collects all the coins by jumping on top of the obstacles.
+
+Status: ✅ Complete
+
 ### 01 — Concept Ideation
 
 [01-Concept-Ideation/Dodge-the-Hole-Initial-Notes.pdf](./01-Concept-Ideation/Dodge-the-Hole-Initial-Notes.pdf) · [01-Concept-Ideation/Dodge-the-Hole-Initial-Notes.tex](./01-Concept-Ideation/Dodge-the-Hole-Initial-Notes.tex) — 3 pages
@@ -61,15 +69,3 @@ Each written assignment is a LaTeX document (`.tex` source) compiled to a `.pdf`
 
 - The "Hazard-as-Tool" philosophy runs through the whole module: hazards are not only dangers, they are tools the player can use.
 - The Unity base project is new work built from the module's own documents — it is not the original Unity project from the course, which is not in the repository.
-
-## Missing material
-
-- **No gameplay screenshots anywhere in the module.** No `Assets/` folder exists in any assignment folder, and none of the source PDFs contained images, so no screenshots or gameplay images are included.
-- **No pitch video.** Folder 04 does not exist in the repository and no video file is present.
-- **The Unity base project has not been compiled or tested in Unity.** It contains no `.unity` scene file and no Prefabs; the level is built at runtime by the `Level01Builder` script (see the README in [02-Unity-Base-Project](./02-Unity-Base-Project/)).
-
----
-
-Alessandro Paparo — Digital Bros Game Academy (DBGA) — February 2026, rebuilt to the portfolio template December 2026
-
-Licensed under CC BY-NC 4.0 — see LICENSE
