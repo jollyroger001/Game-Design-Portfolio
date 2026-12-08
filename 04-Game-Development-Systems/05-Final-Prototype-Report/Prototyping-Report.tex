@@ -1,0 +1,193 @@
+% ==================================================================
+%  Dodge the Hole — Prototyping Report
+%  Module 04: Game Development Systems — GD04, Assignment 05
+%  Rebuilt from scratch in LaTeX from the author's original draft
+%  (Prototyping_Report.pdf, February 2026) and improved,
+%  following the shared portfolio template.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{90,50,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 04 --- Final Prototype Report}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Prototyping Report: Dodge the Hole\\[0.2cm]
+\Large Implementation, Playtesting \& Iteration Log\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 04: Game Development Systems --- GD04}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report documents the final phase of development of
+\textit{Dodge the Hole} in Unity, focusing on the technical
+implementation of the core mechanics and on refining the gameplay
+through playtesting. The technical core of the project is the Magic Hole
+Script, which manages random teleportation and physics-based bounciness.
+Playtesting praised the teleportation as ``controlled chaos'' and
+exposed one real problem --- the speed power-up made the ball hard to
+control on narrow platforms --- which was solved by adjusting the ball's
+dynamic friction during the ``Speed Boost'' state.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Dodge the Hole} (2026)\\
+\textbf{Analysis level:} Final prototype report --- implementation,
+playtesting and iteration\\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Implementation Summary}
+% ------------------------------------------------------------------
+The ``Dodge the Hole'' mechanics were successfully integrated into the
+Unity environment. The technical core of the project was the development
+of the Magic Hole Script, which manages:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Random Teleportation:} Logic-based spatial displacement.
+  \item \textbf{Physics-based Bounciness:} Real-time modification of
+    kinetic energy.
+\end{itemize}
+
+The script sits on Unity's Trigger system: on contact
+(\texttt{OnTriggerEnter}) it modifies the ball's \texttt{Rigidbody}
+properties and \texttt{Transform} position, integrating the trigger
+systems with the physics properties of the ball. Together with the Void
+Holes --- classic fail-state triggers that reset the level --- it
+implements the ``Hazard-as-Tool'' concept defined in the Concept
+Ideation phase: the same environment that punishes the player also gives
+them shortcuts.
+
+% ------------------------------------------------------------------
+\section{Playtesting Feedback}
+% ------------------------------------------------------------------
+During the peer-review and testing sessions, the following key
+observations were recorded:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.68\textwidth}}
+    \toprule
+    \textbf{Feedback} & \textbf{Observation} \\
+    \midrule
+    Positive & The teleportation mechanic was highly praised for adding
+      a layer of ``controlled chaos'' that rewards adaptability. \\
+    To improve & The high-speed power-up initially caused control
+      issues, making the ball difficult to maneuver on narrow
+      platforms. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Key observations from the peer-review and playtesting
+  sessions of \textit{Dodge the Hole}.}
+  \label{tab:playtesting}
+\end{table}
+
+The positive feedback confirms the central bet of the design: players
+enjoyed the unpredictability of the Magic Holes precisely because it was
+not random noise --- it was chaos they could learn to use. The negative
+feedback was equally specific: the problem was not speed itself, but
+speed without control on narrow platforms, where a fast ball becomes
+unsteerable.
+
+% ------------------------------------------------------------------
+\section{Final Iteration \& Balancing}
+% ------------------------------------------------------------------
+Based on the feedback, the following technical adjustments were made:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Friction Adjustment:} Increased the ball's friction
+    during the ``Speed Boost'' state to improve responsiveness.
+  \item \textbf{Difficulty Curve:} Balanced the speed vs.\ control
+    ratio to ensure that higher velocity remains a rewarding challenge
+    rather than a frustration point.
+\end{itemize}
+
+The friction fix is the key iteration of this prototype: instead of
+nerfing the speed power-up --- which would have removed the sense of
+speed that makes it fun --- the ball was given more grip exactly while
+boosted, so the player keeps the velocity and gains the control needed
+to use it on narrow platforms. The speed vs.\ control ratio is the
+difficulty curve: faster must stay rewarding, never frustrating.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.1cm,
+      box/.style={draw=accent, thick, rounded corners=2mm,
+        minimum width=3.0cm, minimum height=1.0cm, align=center,
+        font=\small},
+      outcome/.style={draw=loopborder, thick, rounded corners=2mm,
+        fill=loopfill, text=looptext, minimum width=3.0cm,
+        minimum height=1.0cm, align=center, font=\small},
+      arrow/.style={-{Stealth[length=2.5mm]}, thick, color=accent}
+    ]
+    \node[box] (impl) {Implement:\\Magic Hole Script};
+    \node[box, right=of impl] (test) {Playtest:\\peer review};
+    \node[outcome, below=of test] (feedback) {Feedback:\\speed vs.\ control};
+    \node[box, below=of impl] (fix) {Iterate:\\dynamic friction fix};
+    \draw[arrow] (impl) -- (test);
+    \draw[arrow] (test) -- (feedback);
+    \draw[arrow] (feedback) -- (fix);
+    \draw[arrow] (fix) -- (impl);
+  \end{tikzpicture}
+  \caption{The iteration loop of the final prototype: implement, playtest,
+  collect feedback, adjust --- and repeat. The dynamic friction fix in
+  the ``Speed Boost'' state is the loop's concrete outcome. Diagram
+  redrawn in TikZ from the author's report; the original draft contained
+  no diagram.}
+  \label{fig:iteration-loop}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The final prototype of \textit{Dodge the Hole} delivers the idea the
+module set out to build: the Magic Hole Script brings random
+teleportation and physics-based bounciness into Unity, and playtesting
+showed that players experience it as ``controlled chaos'' --- a system
+worth mastering, not a gimmick. The one real defect the testers found,
+loss of control at high speed on narrow platforms, was solved without
+weakening the power-up: higher dynamic friction during the ``Speed
+Boost'' state keeps the speed and returns the control. With the speed
+vs.\ control ratio balanced, the prototype closes Module 04 as a working
+demonstration of the ``Hazard-as-Tool'' philosophy --- environmental
+hazards that the player can use, not only avoid.
+
+\end{document}
