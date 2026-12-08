@@ -1,0 +1,277 @@
+% ==================================================================
+%  Depth and Breadth Discussion — Guild Wars 2 (2012)
+%  Module 11 — Adding Depth (GD11), Assignment 1
+%  Game-Design-Portfolio, jollyroger001
+%
+%  REBUILD (December 2026)
+%  At Alessandro Paparo's request, this document was rebuilt from
+%  scratch from the assignment brief: his original files were not
+%  sent. It discusses ONLY the real systems of Guild Wars 2
+%  (ArenaNet, 2012), verified against the official Guild Wars 2
+%  Wiki (skill bar, combat, mounts, professions) and contemporary
+%  guides. The analysis is the author's own opinion, in the
+%  structure the brief asks for: depth and breadth, how effective
+%  and entertaining each is, how they work together, whether the
+%  balance is good, and how the system could be engineered to be
+%  more effective. Screenshots are real captures from the game,
+%  (c) ArenaNet / NCSoft; sources are given in every caption. No
+%  image was generated or invented.
+%  Template: shared portfolio template (First Level Analysis: God of
+%  War (2018)). Compile with pdfLaTeX (two runs). Images are in
+%  Assets/ next to this file.
+%  NOTE: the brief sets a hard limit of 3 pages for this report.
+%  The table of contents is omitted to respect that limit.
+% ==================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: Guild Wars 2 red ---
+\definecolor{accent}{RGB}{165,30,35}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 11 --- Depth and Breadth}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Depth and Breadth Discussion\\[0.2cm]
+\Large Guild Wars 2 (2012)\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 11: Adding Depth --- GD11, Assignment 1}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Guild Wars 2} (ArenaNet, 2012) is one of the
+clearest examples of breadth-first design in the genre: five races,
+nine professions, dozens of maps, three game modes, nine mounts.
+Its depth lives in far fewer systems --- a ten-skill bar, a dodge
+roll, combo fields and buildcraft --- and the game is at its best
+when breadth feeds depth, for example when a new weapon gives a
+profession five new skills. It is at its worst when breadth drowns
+depth: the open world is wide and often shallow, and a new player
+faces so many systems at once that the deep ones are never taught.
+The balance is good in the middle of the game and weak at the two
+extremes.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Guild Wars 2} (ArenaNet, 2012, PC)\\
+\textbf{Analysis level:} Systems --- depth vs.\ breadth\\
+\textbf{Source:} Rebuilt from scratch in \LaTeX{} from the assignment brief (December 2026). The author's original files were not sent. All facts verified against the official Guild Wars 2 Wiki and contemporary guides. Screenshots: \textit{Guild Wars 2} \copyright{} ArenaNet / NCSoft; sources in the captions.
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{Guild Wars 2} is a buy-to-play MMORPG set in Tyria, a
+high-fantasy world threatened by the Elder Dragons. A character
+levels from 1 to 80, then progression turns horizontal: gear power
+plateaus at ascended equipment, and what a player chases afterwards
+is new abilities, new maps and new cosmetics rather than bigger
+numbers. The game launched without the holy trinity of tank, healer
+and damage dealer: every profession can bring damage, control and
+support, and every character has a healing skill and a dodge roll.
+That decision shapes this whole document: depth cannot live in a
+role --- it has to live in the combat itself.
+
+% ------------------------------------------------------------------
+\section{Breadth: how wide the game is}
+% ------------------------------------------------------------------
+The breadth is enormous, and it is the first thing a player sees.
+Five races (human, norn, charr, asura, sylvari) and nine professions
+--- three soldiers (Guardian, Warrior, Revenant), three adventurers
+(Ranger, Thief, Engineer) and three scholars (Necromancer,
+Elementalist, Mesmer) --- each with up to three elite
+specializations from the expansions. Dozens of maps, each with
+renown hearts, dynamic events and map-wide meta-events that can pull
+fifty or more strangers into one boss fight. Three game modes:
+open-world PvE, structured PvP (5v5 conquest, gear equalised so
+matches are decided by play, not equipment) and World vs.\ World, a
+week-long war in which three servers fight over castles and supply
+lines. Endgame on top of that: Fractals of the Mists, five-player
+dungeons across 100 difficulty levels, and ten-player raids and
+Strike Missions. Even traversal is breadth: nine mounts, each a
+different way of moving --- the raptor leaps, the springer jumps
+vertically, the skimmer crosses water, the jackal teleports, the
+skyscale flies (Figure~\ref{fig:raptor}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\textwidth]{Assets/gw2-raptor.jpg}
+  \caption{A raptor mount leaping between cliffs: breadth as a new way of moving, not just a faster walk. Screenshot \copyright{} ArenaNet / NCSoft (GamesBeat).}
+  \label{fig:raptor}
+\end{figure}
+
+Breadth is entertaining in exactly the way the brief describes: it
+provides variety. A player can spend an evening doing none of the
+same thing twice --- a meta-event, a fractal, a WvW siege, a
+jumping puzzle. The cost is the one the brief warns about: breadth
+can seem shallow and meaningless. A renown heart asks for five
+small tasks for a local NPC; a dynamic event asks the player to
+defend a village; neither asks them to play better, only to be
+there. In the open world, breadth is mostly content to consume, not
+systems to master.
+
+% ------------------------------------------------------------------
+\section{Depth: where mastery lives}
+% ------------------------------------------------------------------
+The depth is concentrated in combat, and it starts with the skill
+bar. Every character has ten skills: slots 1--5 are weapon skills,
+determined by the weapon equipped (main hand gives 1--3, off hand
+gives 4--5, two-handed weapons give all five), slot 6 is a healing
+skill, slots 7--9 are utility skills and slot 0 is an elite skill.
+Changing the weapon changes the first five skills, so a Warrior
+with a greatsword and a Warrior with a rifle are, in practice, two
+different characters. Most professions can swap between two weapon
+sets in combat, on a ten-second cooldown.
+
+Three systems make the combat deep rather than merely busy. The
+first is the dodge: the endurance bar holds 100 points, a dodge
+costs 50, so the player can dodge twice in a row, and it refills at
+5 points per second. Dodging is the main defence in the game, and
+it is a decision: spending both dodges on a small hit leaves
+nothing for the attack that actually kills. The second is the
+downed state: a defeated player is not dead but downed, with a
+small set of skills, and defeating an enemy rallies them back up.
+The third is the combo system: some skills create combo fields
+(fire, water, smoke, light) and others are combo finishers (blast,
+leap, projectile, whirl); together they produce an extra effect ---
+a fire field plus a blast finisher gives area might, a water field
+plus a blast heals. Combos often need two professions working
+together, which makes cooperation a mechanic rather than a
+suggestion.
+
+Buildcraft is the depth that lasts longest. Three trait lines, gear
+statistics, runes and sigils, boons (quickness, alacrity, might)
+and conditions (burning, bleeding, vulnerability) combine into
+builds that are genuinely different to play: the same profession
+can be a burst damage dealer, a healer or a boon support, and the
+difference is a set of choices the player made. In fractals and
+raids the depth goes further: bosses have a defiance bar
+(``breakbar'') that must be broken with crowd control at the right
+moment, attacks are marked with red circles the player must leave,
+and positioning matters as much as damage
+(Figure~\ref{fig:combat}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\textwidth]{Assets/gw2-combat.jpg}
+  \caption{Group combat against a Risen Abomination: skill bar, health globe and party frames all in play at once. Depth here is reading the encounter while managing ten skills, endurance and positioning. Screenshot \copyright{} ArenaNet / NCSoft (Screen Rant).}
+  \label{fig:combat}
+\end{figure}
+
+Depth is effective where the game asks the player to use it. A
+fractal boss that demands a breakbar, a dodge and a combo in the
+same ten seconds is a good fight, because every system above is
+doing work. Depth fails where the game never asks for it: the open
+world rarely punishes a player who never dodges, never combos and
+never changes build, so a large part of the audience never meets
+the deep game at all.
+
+% ------------------------------------------------------------------
+\section{Balance, and how to engineer it better}
+% ------------------------------------------------------------------
+When breadth feeds depth, the game is at its best. A new weapon is
+breadth (one more thing to collect) and depth at the same time
+(five new skills to learn). An elite specialization is breadth and
+depth (a new mechanic: the Firebrand's tomes, the Druid's celestial
+form). A new mount is breadth that changes how depth is reached.
+The two factors are not separate columns; in \textit{Guild Wars 2}
+they are the same systems seen from two sides.
+
+The balance is good in the middle and weak at the extremes. In the
+middle --- levelling, story, the first fractals --- breadth and
+depth take turns: a new map gives new things to do, and the combat
+is deep enough to make doing them interesting. At the low extreme,
+the open world is too wide and too shallow: events scale by adding
+hit points rather than mechanics, so fifty players fighting one
+boss is a spectacle, not a challenge. At the high extreme, the deep
+end is narrow: raids and challenge-mode strikes are a small
+fraction of the content, and the competitive modes have received
+few new maps or systems in years.
+
+Four changes would engineer it better, in order of value.
+\textbf{(1) Teach the deep systems early:} the personal story
+should require a dodge, a combo and a weapon swap to progress,
+instead of letting the player reach level 80 without ever using
+them. Depth that is never taught is depth that does not exist.
+\textbf{(2) Scale events by mechanics, not hit points:} a
+meta-event boss at fifty players should gain a new attack or a
+breakbar phase, not just more health. \textbf{(3) One new system
+per expansion, with a clear purpose:} the game has accumulated
+currencies, masteries and side systems faster than players can
+learn them. \textbf{(4) Feed the deep end:} a regular cadence of
+new fractal and strike encounters, and one new structured PvP map
+per year, would give the players who mastered the depth somewhere
+to use it.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{p{0.18\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+    \toprule
+    \textbf{Factor} & \textbf{Strength} & \textbf{Weakness} \\
+    \midrule
+    Breadth & Huge variety; always something new & Often shallow; events repeat \\
+    Depth & Dodge, combos, buildcraft, breakbars & Rarely required in open world \\
+    Together & New weapon = new skills & Deep end is narrow \\
+    \bottomrule
+  \end{tabular}
+  \caption{Breadth and depth at a glance.}
+  \label{tab:summary}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Guild Wars 2} proves the brief's point in both directions.
+Breadth is its greatest strength: no other game in the genre gives
+a player so many different things to do in a single evening.
+Depth is its quiet achievement: a ten-skill bar, a dodge roll,
+combos and buildcraft that reward mastery for years. The two work
+together best when one creates the other --- a new weapon, a new
+specialization, a new mount. The balance fails where the game lets
+breadth stand alone: an open world that never asks the player to be
+good, and a deep end too narrow to hold the players who became
+good. The lesson for my own work: breadth gets a player in the
+door, depth keeps them in the room --- and a game needs both, in
+the same systems, at the same time.
+
+% ------------------------------------------------------------------
+\section*{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.2em]
+  \item Guild Wars 2 Wiki (official, linked by ArenaNet), ``Skill bar'', ``Combat'', ``Mount'', ``Profession''. wiki.guildwars2.com.
+  \item ArenaNet, \textit{Guild Wars 2} (2012). Five races, nine professions, three elite specializations per profession, level cap 80, no holy trinity.
+  \item MMOGrounds, \textit{Guild Wars 2: No-Sub MMO Guide} (2026); MMOSeek, \textit{Guild Wars 2 Review} (2026). Dynamic events, WvW, sPvP, fractals, raids, horizontal progression.
+  \item GD11 Assignment 1 --- Depth and Breadth Discussion (brief, reference only).
+\end{itemize}
+
+\end{document}
