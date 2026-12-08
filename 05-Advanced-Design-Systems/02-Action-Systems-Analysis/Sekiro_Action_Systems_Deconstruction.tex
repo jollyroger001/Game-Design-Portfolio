@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+% Palette Colori Sekiro
+\definecolor{ashinaorange}{HTML}{D35400}
+\definecolor{shadowblack}{HTML}{1A1A1A}
+\definecolor{textgrey}{HTML}{4D4D4D}
+
+\titleformat{\section}{\color{ashinaorange}\normalfont\Large\bfseries}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\color{shadowblack}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{flushright}
+    \textcolor{ashinaorange}{\Huge \textbf{Sekiro: Shadows Die Twice}} \\
+    \textcolor{textgrey}{\Large \textbf{Action Systems Deconstruction}} \\
+    \vspace{0.5cm}
+    \textbf{Alessandro Paparo} \\
+    February 2026
+\end{flushright}
+
+\vspace{1cm}
+
+\section{Introduction and Representation}
+Directed by Hidetaka Miyazaki, Sekiro is a third-person action-adventure with deep RPG elements. The player takes the role of the \textbf{"One-Armed Wolf"}, a shinobi on a quest to rescue his young lord and seek revenge.
+
+\section{Core Mechanics: The Dance of Deflection}
+Unlike traditional action games focused solely on health depletion, Sekiro introduces the \textbf{Posture System}.
+
+\begin{tcolorbox}[colback=ashinaorange!5!white,colframe=ashinaorange,title=Deflection and Posture]
+    Deflection is the core pillar of combat. Timing a guard within 0.5 seconds of an impact inflicts Posture damage on the enemy.
+    \begin{itemize}
+        \item \textbf{Vitality vs Posture:} Filling the Posture gauge allows for a \textbf{Shinobi Deathblow}, regardless of remaining health.
+        \item \textbf{Risk/Reward:} Button mashing reduces the deflection window, forcing the player to learn enemy patterns.
+    \end{itemize}
+\end{tcolorbox}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Assets/posture-deathblow.jpg}
+    \caption{The Deathblow: once the enemy's Posture is broken, the red kanji marks the opening for a Shinobi Deathblow, regardless of remaining Vitality. Screenshot: \textit{Sekiro: Shadows Die Twice} \textcopyright{} FromSoftware, via Game*Spark.}
+    \label{fig:deathblow}
+\end{figure}
+
+\section{Resurrection: Dragon Heritage}
+The \textbf{Resurrection} mechanic transforms death from a "Game Over" into a tactical resource.
+\begin{itemize}
+    \item Players can return to the battle immediately after dying.
+    \item This ability is limited and must be recharged through kills, creating a cycle of aggression.
+\end{itemize}
+
+\section{Character Progression: Shinobi Arts}
+Progression is handled via \textbf{5 Skill Trees} and Prosthetic Tools.
+\begin{itemize}
+    \item \textbf{Active Skills (Combat Arts):} Must be equipped and triggered (e.g., LB+RB).
+    \item \textbf{Passive Skills:} Permanent buffs to posture or healing.
+    \item \textbf{Ninjutsu Techniques:} High-level moves performed after a backstab deathblow.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Assets/skill-tree.jpg}
+    \caption{The Acquire Skills screen: the Shinobi Arts tree, with the latent skill ``Shinobi Eyes'' highlighted. Screenshot: \textit{Sekiro: Shadows Die Twice} \textcopyright{} FromSoftware, via Shacknews.}
+    \label{fig:skilltree}
+\end{figure}
+
+\section{Meta: The Path of the Wolf}
+Sekiro features \textbf{4 distinct endings} (Shura, Immortal Severance, Purification, Return) based on player choices, incentivizing New Game Plus cycles where difficulty increases exponentially.
+
+\end{document}
