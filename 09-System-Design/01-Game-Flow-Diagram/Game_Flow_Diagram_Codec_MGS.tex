@@ -1,0 +1,447 @@
+% ==================================================================
+%  Game Flow Diagram: Codec — Metal Gear Solid (1998)
+%  Module 09 — System Design (GD09)
+%  Game-Design-Portfolio, jollyroger001
+%
+%  IMPROVED REWRITE (December 2026)
+%  At Alessandro Paparo's explicit request (8 December 2026 — the same
+%  full rewrite he asked for the MDA analysis of Module 08), this
+%  document is a complete professional rewrite of his original
+%  assignment. It starts FROM HIS WORK: the flow diagram is his own
+%  original diagram (Assets/codec-diagram-original.png), redrawn in
+%  TikZ with its own black / teal / pink colours and its original
+%  structure unchanged.
+%  Added by the rewrite (not in the original, which consisted of the
+%  diagram alone): abstract, introduction to game flow diagrams as a
+%  design tool, the Codec in its game context with its real
+%  frequencies, a step-by-step reading of the flow, the
+%  state / input / output table, the analysis section on what the
+%  diagram reveals about the design, conclusion and references.
+%  One typo in the original diagram's note ("scegii se salvare ii di
+%  gioco") has been corrected in the redraw to "scegli se salvare i
+%  dati di gioco" and is flagged in a footnote.
+%  The faithful rebuild of the original submission is kept untouched
+%  in this folder as
+%  Game_Flow_Diagram_Codec_MGS-faithful.tex/.pdf.
+%  The assignment brief itself (GD09_Assignment_1_Game_Flow_Diagram.docx)
+%  is reference only and is NOT part of the portfolio.
+%  Template: shared portfolio template (First Level Analysis: God of War
+%  (2018)). Compile with pdfLaTeX (two runs for the table of contents).
+%  Images are in Assets/ next to this file.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+% Palette: accent blue from the shared template; the diagram keeps the
+% author's own colours — black, teal and pink — as in his original.
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{codecblack}{RGB}{20,20,20}
+\definecolor{codecteal}{RGB}{88,190,195}
+\definecolor{codecpink}{RGB}{246,183,192}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{GD09 --- Game Flow Diagram}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Game Flow Diagram\\[0.2cm]
+\Large Codec --- \textit{Metal Gear Solid} (1998)\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 09: System Design --- GD09}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This assignment maps the flow of a single, self-contained game
+system: the Codec radio in \textit{Metal Gear Solid} (1998). The diagram
+shows how the player enters the Codec from play, how an incoming call
+reaches them, and the three ways out of the Codec screen --- quitting
+back to the game, calling a frequency, or opening the Codec agenda to
+save the game or call the team. The flow is a closed loop: every path
+that leaves the game returns to it. Reading the diagram as a design
+document shows why that loop matters: the Codec turns communication
+itself into a mechanic, it interrupts play without ever trapping the
+player, and it hides the save function inside a conversation system
+instead of making it a separate menu.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Metal Gear Solid} (1998), Konami --- Codec system\\
+\textbf{Analysis level:} Systems --- game flow diagram\\
+\textbf{Source:} Author's original diagram, redrawn in TikZ; the
+accompanying text was written during the rebuild, starting from his
+diagram and expanded at his request in December 2026 (see the note at
+the top of the source file).
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction: Game Flow Diagrams as a Design Tool}
+% ------------------------------------------------------------------
+A game flow diagram is a map of what a player can do inside one system
+of a game, and of what happens after each choice. It is one of the
+simplest tools in a designer's kit, and one of the most honest: a system
+that looks clear in a design document often turns out, once drawn, to
+have a dead end, a missing exit, or a state the player can never leave.
+Drawing the flow forces those problems into the open before a single
+line of code is written \cite{adams}.
+
+A flow diagram is built from a small vocabulary of elements. \textbf{Nodes}
+are the boxes: each one is a state the game can be in, a decision the
+player must make, or an action the game performs. \textbf{Connectors}
+are the arrows between the nodes: each one is a transition, a move from
+one state to another, and it always has a direction. A \textbf{state} is
+a stable situation --- the player is in the game, the Codec screen is
+open, a conversation is running --- that lasts until something changes
+it. A \textbf{decision} is a point where the flow splits: the player
+chooses one branch and gives up the others, at least for now. Every
+transition has an \textbf{input} that causes it --- a button pressed, a
+call received, a choice confirmed --- and an \textbf{output} that
+follows from it --- a screen that opens, a conversation that starts, a
+return to play.
+
+Reading a diagram means following those transitions the way a player
+would. Three questions matter. First, can the player always get in?
+Second, can the player always get out? A state with no exit is a trap.
+Third, does every path lead somewhere meaningful? A branch that ends in
+nothing is a promise the game does not keep. The Codec diagram in this assignment answers all
+three questions well, which is why it is worth studying: it is a small
+diagram, but it is a complete one.
+
+% ------------------------------------------------------------------
+\section{The Codec in \textit{Metal Gear Solid}}
+% ------------------------------------------------------------------
+\textit{Metal Gear Solid} was released by Konami in 1998 for the
+PlayStation, directed by Hideo Kojima \cite{konami}. The player is Solid
+Snake, a soldier infiltrating the island of Shadow Moses, and for most
+of the mission he is alone on screen. His support team reaches him
+through the Codec, a radio built into his ear: the Colonel (Roy
+Campbell), who commands the mission; Mei Ling, who saves the game and
+offers a proverb with every save; Naomi Hunter, the geneticist; Nastasha
+Romanenko, the weapons expert; and Master Miller, the survival
+instructor. The Codec is how the game talks to the player, and it is
+also how the player asks the game for help.
+
+The player opens the Codec by pressing the Select button. A frequency
+screen appears, and the player tunes a frequency with the control pad
+and calls it. Each member of the team answers on their own frequency:
+the Colonel on 140.15, Mei Ling on 140.85, Naomi on 140.96, Master
+Miller on 141.12 and Nastasha on 141.80. Calling the right person at the
+right moment is part of playing well: stuck on a boss or unsure where
+to go, the player calls the team instead of wandering. The team can also
+call Snake. When a call comes in, the word ``CALL'' flashes on the
+screen and the player is expected to answer --- the game waits for it,
+because the call usually carries story the player needs, or a warning
+about what is about to happen. While the Codec is open, the game itself
+is paused: nothing in Shadow Moses moves while Snake is on the radio.
+
+Saving the game is part of the same system. There is no save menu
+outside the Codec. To save, the player calls Mei Ling on 140.85 and she
+asks whether to record the mission data on the memory card. Saving is
+therefore not a separate function the player performs on the game; it is
+a conversation the player has inside the game, with a character who
+answers, comments and remembers. That design choice --- hiding a system
+function inside a fiction --- is exactly what the flow diagram makes
+visible.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Assets/codec-diagram-original.png}
+  \caption{The author's original hand-drawn diagram of the Codec flow,
+  kept in \texttt{Assets/codec-diagram-original.png}. The TikZ redraw
+  in Figure~\ref{fig:codec-flow} follows this drawing node for node,
+  keeping its black / teal / pink colour coding.}
+  \label{fig:original}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{The Game Flow Diagram}
+% ------------------------------------------------------------------
+Figure~\ref{fig:codec-flow} is the author's original diagram, redrawn
+in TikZ. The colour coding is his: black nodes are states of play, teal
+nodes are inputs and decisions, pink nodes are exits and save options,
+and the dashed arrows are the returns that lead every exit back through
+QUIT to the game. The structure is unchanged from the original drawing
+in Figure~\ref{fig:original}; only the alignment and the spacing have
+been tidied so the arrows and the labels are easier to follow.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.92\textwidth}{!}{%
+  \begin{tikzpicture}[x=1cm, y=1cm,
+    font=\scriptsize,
+    >=Stealth,
+    state/.style={rectangle, rounded corners=4pt, fill=codecblack, text=white, align=center, text width=2.0cm, minimum height=0.9cm},
+    input/.style={rectangle, fill=codecteal, text=white, align=center, text width=2.1cm, minimum height=0.75cm},
+    decision/.style={diamond, fill=codecteal, text=white, align=center, inner sep=1pt, text width=1.5cm, minimum width=2.4cm, minimum height=2.4cm},
+    exitnode/.style={rectangle, fill=codecpink, text=codecblack, align=center, text width=1.6cm, minimum height=0.75cm},
+    term/.style={rectangle, rounded corners=4pt, fill=codecblack, text=white, align=center, text width=1.7cm, minimum height=0.75cm},
+    arr/.style={->, thin},
+    ret/.style={->, thin, dashed}]
+    % --- States of play (black) ---
+    \node[state] (ingame) at (1.4,5.4) {IN GAME};
+    \node[state] (select) at (4.1,5.4) {PRESS SELECT\\BUTTON};
+    \node[state] (open) at (6.7,5.4) {OPEN CODEC};
+    % --- Incoming call ---
+    \node[input] (ifcall) at (2.9,7.4) {If you get a call};
+    % --- Quit branch ---
+    \node[decision] (quit) at (8.9,8.4) {QUIT};
+    \node[exitnode] (ret) at (11.3,7.5) {RETURN IN\\GAME};
+    \node[term] (play) at (14.0,7.5) {PLAY};
+    % --- Control pad decision ---
+    \node[decision] (pad) at (7.9,2.7) {USING\\CONTROL\\PAD};
+    % --- Manual frequency branch ---
+    \node[input] (change) at (10.6,4.6) {Change manual\\frequency};
+    \node[decision] (callfreq) at (13.1,4.6) {Call the\\chosen\\frequency};
+    \node[exitnode] (endconv) at (12.5,6.3) {End of\\conversation};
+    \node[term] (backgame1) at (15.0,6.3) {Back to\\the game};
+    \node[exitnode] (back) at (12.7,3.1) {Back};
+    \node[term] (backgame2) at (15.1,3.6) {Back to\\the game};
+    % --- Agenda branch ---
+    \node[input] (agenda) at (9.5,1.2) {Open codec agenda};
+    \node[input] (preset) at (12.0,1.2) {Preset frequencies};
+    \node[exitnode] (savepink) at (13.4,2.2) {SAVE GAME};
+    \node[exitnode] (note) at (15.3,2.0) {scegli se salvare\\i dati di gioco};
+    \node[term] (saveblack) at (15.3,0.9) {SAVE GAME};
+    \node[exitnode] (callteam) at (13.4,-0.3) {CALL TEAM};
+    \node[term] (dontsave) at (15.3,-0.3) {DON'T SAVE\\THE GAME};
+    % --- Main flow ---
+    \draw[arr] (ingame) -- (select);
+    \draw[arr] (select) -- (open);
+    \draw[arr] (ingame) |- (ifcall);
+    \draw[arr] (ifcall) -| (select);
+    \draw[arr] (open) to[out=90, in=180] (quit);
+    \draw[arr] (quit) -- (ret);
+    \draw[arr] (ret) -- (play);
+    \draw[arr] (open) to[out=270, in=90] (pad);
+    % --- Manual frequency branch ---
+    \draw[arr] (pad) to[out=45, in=180] (change);
+    \draw[arr] (change) -- (callfreq);
+    \draw[arr] (callfreq) to[out=90, in=180] (endconv);
+    \draw[arr] (endconv) -- (backgame1);
+    \draw[arr] (callfreq) to[out=270, in=90] (back);
+    \draw[arr] (back) -- (backgame2);
+    % --- Agenda branch ---
+    \draw[arr] (pad) to[out=0, in=180] (agenda);
+    \draw[arr] (agenda) -- (preset);
+    \draw[arr] (preset) to[out=45, in=225] (savepink);
+    \draw[arr] (preset) to[out=315, in=135] (callteam);
+    \draw[arr] (savepink) -- (note);
+    \draw[arr] (note) -- (saveblack);
+    \draw[arr] (note) |- (dontsave);
+    % --- Dashed returns: every exit leads back through QUIT ---
+    \draw[ret] (saveblack) -- (16.6,0.9) -- (16.6,8.4) -- (quit);
+    \draw[ret] (dontsave) -- (16.6,-0.3) -- (16.6,8.4);
+    \draw[ret] (back) -- (16.6,3.1) -- (16.6,8.4);
+  \end{tikzpicture}}%
+  \caption{The Codec flow, redrawn in TikZ from the author's original
+  diagram (Figure~\ref{fig:original}). Black nodes are states of play,
+  teal nodes are inputs and decisions, pink nodes are exits and save
+  options; dashed arrows are the returns to QUIT.\protect\footnotemark}
+  \label{fig:codec-flow}
+\end{figure}
+\footnotetext{One note in the original diagram read ``scegii se salvare ii
+di gioco''; the spelling has been corrected here to ``scegli se salvare i
+dati di gioco''.}
+
+% ------------------------------------------------------------------
+\section{Reading the Flow}
+% ------------------------------------------------------------------
+The diagram reads from left to right, and every path is a loop that
+starts and ends in play. This section follows it the way a player
+would, one branch at a time.
+
+\subsection{Entering the Codec}
+The player is IN GAME and presses the Select button, which opens the
+Codec. There is a second way in: if the team calls, the ``If you get a
+call'' branch leads the player to press Select as well. The call is an
+interrupt --- the game waits for the player to answer --- and it uses
+the same entry point as the manual opening, which keeps the flow to a
+single door in. That is a deliberate piece of design: one button, one
+screen, whatever the reason for opening it. The player never has to
+learn two ways of entering the same system, and the game never has to
+handle two different entry states.
+
+\subsection{Quitting}
+From OPEN CODEC the player can choose QUIT, which leads to RETURN IN GAME
+and then PLAY. This is the shortest path through the system: open, quit,
+play. It matters because the Codec is opened often and sometimes by
+mistake --- a wrong button, a call the
+player does not want to take yet --- so leaving it has to cost the
+player nothing. QUIT is also the hub of the whole diagram: every other
+exit in the system returns through it, as the dashed arrows show. It is
+drawn as a decision, but in practice it is the system's front door in
+reverse --- the one way home that every path shares.
+
+\subsection{Calling a frequency}
+With the control pad the player can change the frequency manually and
+call the chosen frequency. This is the free, exploratory way of using
+the Codec: the player dials a number and sees who answers. A call has
+two endings. If the conversation runs to its end, the ``End of
+conversation'' node leads back to the game. If the player leaves the
+call early, the ``Back'' node leads back to the game as well. Either way
+the player is never trapped inside a conversation: both exits return to
+play. The distinction matters, because the two endings feel different
+--- finishing a call means the player got what they came for, leaving
+early means they changed their mind --- but the diagram treats them the
+same way, and rightly so: from the system's point of view, a call is
+over when the player says it is over.
+
+\subsection{The Codec agenda}
+The other use of the control pad is the Codec agenda, which holds the
+preset frequencies of the support team. Where the manual frequency is
+exploration, the agenda is memory: the numbers the player already knows
+--- the Colonel on 140.15, Mei Ling on 140.85 --- stored so they do not
+have to be dialled again. From the presets the player can CALL TEAM, or
+choose SAVE GAME. Saving asks the player to choose whether to save the
+game data --- the note in the diagram, ``scegli se salvare i dati di
+gioco'' --- and the choice splits into SAVE GAME and DON'T SAVE THE
+GAME. Both choices, like every other exit in the diagram, return through
+QUIT to play: saving is a detour inside the Codec, not a second game
+state. The player who only wanted to save never leaves the loop, and
+the player who changes their mind and does not save is treated exactly
+the same as the player who does.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{p{0.26\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{State} & \textbf{Player input} & \textbf{Output / next state} \\
+    \midrule
+    IN GAME & Press Select; or a call comes in & Codec opens (OPEN CODEC) \\
+    PRESS SELECT BUTTON & Select pressed & Codec screen opens \\
+    OPEN CODEC & Choose QUIT; or use the control pad & Return to the game; or frequency / agenda branch \\
+    If you get a call & Press Select to answer & Codec opens on the caller's frequency \\
+    QUIT & Confirm quitting & RETURN IN GAME, then PLAY \\
+    Change manual frequency & Tune the frequency with the control pad & The chosen frequency is dialled \\
+    Call the chosen frequency & Call; or leave early (Back) & Conversation runs, then End of conversation; or Back to the game \\
+    Open codec agenda & Open the agenda & Preset frequencies are shown \\
+    Preset frequencies & Choose CALL TEAM; or choose SAVE GAME & The team answers; or the save question is asked \\
+    SAVE GAME (question) & Choose to save, or not to save & Game data saved (Mei Ling, 140.85); or DON'T SAVE THE GAME \\
+    Every exit & --- & Dashed return through QUIT to PLAY \\
+    \bottomrule
+  \end{tabular}
+  \caption{The states of the Codec flow, the input that moves the
+  player out of each one, and the output or next state that follows.
+  The last row is the rule that holds the whole diagram together.}
+  \label{tab:states}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{What the Diagram Reveals About the Design}
+% ------------------------------------------------------------------
+A flow diagram is not only a description of a system; it is a way of
+judging it. Four things stand out in this one, and each of them is a
+design decision that \textit{Metal Gear Solid} got right.
+
+\subsection{Communication as a mechanic}
+The Codec is not a menu. It is a mechanic in its own right: the player
+performs an action (pressing Select, tuning a frequency), the game
+responds (a character answers, information is given), and the response
+changes what the player does next. Help in this game is not a hint
+button or a pause-menu tooltip; it is a conversation with people who
+have names, frequencies and opinions. The diagram shows why that works:
+calling is drawn as a branch of play, with inputs, decisions and exits,
+exactly like moving or shooting --- communication is something the
+player \textit{does}, not something the game \textit{shows}.
+
+\subsection{The tension of the interruption}
+An incoming call is the only input in the diagram that does not come
+from the player. Everything else is the player choosing; the call is the
+game choosing, and choosing to interrupt. That is a risky design: an
+interruption breaks the player's concentration, and in a stealth game
+concentration is the whole game. The diagram shows how the risk is
+contained. The call does not open the Codec by itself --- it routes the
+player through the same Select button as a manual opening, so the
+player stays in control of the moment of answering. And once the call is
+answered, the exits are the same as for any other use of the Codec. The
+interruption is real --- the flashing ``CALL'' demands attention --- but
+it is never a loss of control, because the player decides when to pick
+up and when to hang up.
+
+\subsection{Saving as a detour, not a second game state}
+The save branch is the most interesting part of the diagram, because it
+is the part that could most easily have been drawn as a separate system.
+Many games of the period put saving in a pause menu, outside the fiction
+entirely. Here, saving lives inside the Codec, behind the agenda, behind
+a conversation with Mei Ling. The diagram shows the consequence: saving
+has no exit of its own. SAVE GAME and DON'T SAVE THE GAME both return
+through QUIT, the same way a finished conversation does. The player
+never enters a ``saving state'' they must escape from; saving is a
+detour of two nodes inside a loop that always comes home. That is why
+the Codec can offer saving at any moment without breaking the game: the
+save function borrows the Codec's exits instead of needing its own.
+
+\subsection{No dead ends}
+The principle that holds the diagram together is simple: no dead ends.
+Every node in Figure~\ref{fig:codec-flow} has at least one arrow out,
+and every arrow eventually leads back to PLAY. There is no state the
+player can enter and not leave, no choice that strands them, no branch
+that simply stops. That is exactly what a flow diagram is for: count
+the exits, follow each one, and check that they all come home. In this diagram they do, including
+the ones a player might take by mistake --- quitting immediately,
+leaving a call early, choosing not to save. A system that forgives
+mistakes is a system the player trusts, and a player who trusts the
+Codec will use it: to ask for help, to save, and to listen to the
+characters who make Shadow Moses feel inhabited.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The Codec flow shows a small system doing exactly one job well. It has
+a single entry, a single interrupt, three clear choices and no dead
+ends: quitting, finishing a call, leaving a call, saving or not saving
+all lead back to play. The diagram also shows the design thinking behind
+those facts. Communication is a mechanic, not a menu. An interruption is
+allowed to demand attention, but never to take control away. Saving is a
+detour inside the system the player already trusts, not a second game
+state with its own rules. And every path, including the mistaken ones,
+comes home.
+
+That is the lesson of the diagram, and it generalises beyond
+\textit{Metal Gear Solid}: a support system should never hold the
+player hostage. The Codec opens, it helps, and it gets out of the way
+--- which is why it can interrupt the game at any moment without
+breaking it.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{adams} Adams, E. \& Dormans, J. (2012). \textit{Game Mechanics:
+Advanced Game Design}. New Riders. Chapter 3 discusses flow diagrams
+and state diagrams as tools for describing game systems.
+\bibitem{schell} Schell, J. (2008). \textit{The Art of Game Design: A
+Book of Lenses}. Morgan Kaufmann.
+\bibitem{konami} Konami (1998). \textit{Metal Gear Solid}. PlayStation.
+Directed by Hideo Kojima. Codec frequencies: Colonel 140.15, Mei Ling
+140.85, Naomi Hunter 140.96, Master Miller 141.12, Nastasha Romanenko
+141.80.
+\end{thebibliography}
+
+\end{document}
