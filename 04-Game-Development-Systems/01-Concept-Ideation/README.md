@@ -1,17 +1,39 @@
 # Concept Ideation: "Dodge the Hole"
 
-## Project Overview
-Questa fase di ideazione segna il passaggio dal concept cartaceo alla logica di sviluppo in Unity. Il focus è sulla trasformazione degli ostacoli ambientali in strumenti dinamici per il giocatore.
+## Overview
 
-## Technical Concept: Hazard-as-Tool
-L'idea centrale è che non tutti i "buchi" nel labirinto portino alla sconfitta. 
-* **Void Holes:** Ostacoli classici che resettano il livello.
-* **Magic Holes:** Volumi interattivi che agiscono come scorciatoie non lineari, manipolando posizione e velocità.
+This ideation phase marks the passage from the paper concept to development logic in Unity. The focus is on turning environmental obstacles into dynamic tools for the player.
 
-## Technical Objectives
-* **Unity Trigger System:** Utilizzo di `OnTriggerEnter` per rilevare le collisioni.
-* **Physics Manipulation:** Modifica in tempo reale delle proprietà del `Rigidbody` (velocità, rimbalzo) e dello `Transform` (teletrasporto).
-* **Player Agency:** Aumentare il coinvolgimento attraverso il rischio/rendimento legato alla navigazione ambientale.
+## Key points
 
-## Content
-* `Dodge-the-Hole-Initial-Notes.pdf`: Documento di ideazione tecnica e brainstorming dei sistemi.
+### Technical concept: Hazard-as-Tool
+
+The central idea is that not every "hole" in the maze leads to defeat.
+
+- **Void Holes:** classic obstacles that reset the level.
+- **Magic Holes:** interactive volumes that act as non-linear shortcuts, manipulating position and velocity.
+
+### Technical objectives
+
+- **Unity Trigger System:** using `OnTriggerEnter` to detect collisions.
+- **Physics Manipulation:** real-time modification of `Rigidbody` properties (velocity, bounce) and `Transform` (teleportation).
+- **Player Agency:** increasing engagement through the risk/reward of environmental navigation.
+
+## Files
+
+- [Dodge-the-Hole-Initial-Notes.pdf](./Dodge-the-Hole-Initial-Notes.pdf) — technical ideation and system brainstorming document (3 pages).
+- [Dodge-the-Hole-Initial-Notes.tex](./Dodge-the-Hole-Initial-Notes.tex) — LaTeX source.
+
+There is no `Assets/` folder for this assignment.
+
+## Status
+
+✅ Complete — rebuilt December 2026 from the February 2026 original, uniform English, abstract / table of contents / conclusion added; no content invented.
+
+Note: no images exist for this assignment.
+
+---
+
+Alessandro Paparo — Digital Bros Game Academy (DBGA) — February 2026, rebuilt to the portfolio template December 2026
+
+Licensed under CC BY-NC 4.0 — see LICENSE

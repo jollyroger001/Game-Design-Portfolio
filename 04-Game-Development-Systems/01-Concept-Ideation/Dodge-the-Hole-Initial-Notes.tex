@@ -1,0 +1,189 @@
+% ==================================================================
+%  Dodge the Hole — Concept Ideation
+%  Module 04: Game Development Systems — GD04, Assignment 01
+%  Rebuilt from scratch in LaTeX from the author's original draft
+%  (Dodge-the-Hole-Initial-Notes.pdf, February 2026) and improved,
+%  following the shared portfolio template.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{90,50,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 04 --- Concept Ideation}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Concept Ideation: Dodge the Hole\\[0.2cm]
+\Large ``Hazard-as-Tool'' --- Technical Conceptualization\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 04: Game Development Systems --- GD04}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This ideation phase marks the transition from the paper concept
+of \textit{Dodge the Hole} to the development logic in Unity. The focus is
+on transforming environmental obstacles into dynamic tools for the player:
+not every hole in the maze leads to defeat. The central idea, the
+``Hazard-as-Tool'' concept, turns the classic fail-state into a system of
+choices --- precision navigation around \textit{Void Holes} that reset the
+level, and deliberate use of \textit{Magic Holes} that manipulate the
+ball's position and velocity as non-linear shortcuts.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Dodge the Hole} (2026)\\
+\textbf{Analysis level:} Concept ideation --- technical conceptualization\\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Problem Statement}
+% ------------------------------------------------------------------
+The objective is to evolve the classic Ball Maze system from a static
+obstacle course into a dynamic, physics-driven challenge. The goal is to
+enhance player engagement by introducing high-stakes decision-making
+through environmental interactions.
+
+% ------------------------------------------------------------------
+\section{The ``Hazard-as-Tool'' Concept}
+% ------------------------------------------------------------------
+The design moves away from simple fail-states, introducing two primary
+types of interactive volumes:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Void Holes:} Traditional hazards requiring precision
+    navigation. Falling into these triggers a level reset.
+  \item \textbf{Anomalous (Magic) Holes:} Interactive shortcuts that
+    manipulate the ball's position or velocity, rewarding adaptability
+    and fast reaction times.
+\end{itemize}
+
+The two hole types are not two flavours of the same obstacle: they are
+opposite design statements. The Void Hole punishes imprecision; the Magic
+Hole rewards the player who understands the system well enough to use a
+hazard on purpose. Together they turn the maze from a corridor to be
+survived into a space to be read and exploited.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.32\textwidth}p{0.30\textwidth}}
+    \toprule
+    \textbf{Hole type} & \textbf{Effect on contact} & \textbf{Player skill tested} \\
+    \midrule
+    Void Hole & Level reset & Precision navigation \\
+    Magic Hole & Teleportation or kinetic bounce & Adaptability, fast reactions \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two interactive volumes of \textit{Dodge the Hole} and
+  what each one asks of the player.}
+  \label{tab:hole-types}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.2cm,
+      box/.style={draw=accent, thick, rounded corners=2mm,
+        minimum width=3.4cm, minimum height=1.0cm, align=center,
+        font=\small},
+      outcome/.style={draw=loopborder, thick, rounded corners=2mm,
+        fill=loopfill, text=looptext, minimum width=3.4cm,
+        minimum height=1.0cm, align=center, font=\small},
+      arrow/.style={-{Stealth[length=2.5mm]}, thick, color=accent}
+    ]
+    \node[box] (ball) {Ball enters\\a hole};
+    \node[box, below left=of ball] (void) {Void Hole};
+    \node[box, below right=of ball] (magic) {Magic Hole};
+    \node[outcome, below=of void] (reset) {Level reset};
+    \node[outcome, below=of magic] (shortcut) {Teleport or\\kinetic bounce};
+    \draw[arrow] (ball) -- (void);
+    \draw[arrow] (ball) -- (magic);
+    \draw[arrow] (void) -- (reset);
+    \draw[arrow] (magic) -- (shortcut);
+  \end{tikzpicture}
+  \caption{The ``Hazard-as-Tool'' system: the same event --- falling
+  into a hole --- branches into a punishment or a tool, depending on
+  the type of hole. Diagram redrawn in TikZ from the author's design
+  description; the original draft contained no diagram.}
+  \label{fig:hazard-system}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Technical Objectives (Unity Implementation)}
+% ------------------------------------------------------------------
+The implementation focuses on Unity's Trigger system
+(\texttt{OnTriggerEnter}). By programmatically modifying
+\texttt{Rigidbody} properties or \texttt{Transform} positions upon
+contact, the system creates varied gameplay states:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Teleportation Logic:} Instantaneous position offset for
+    non-linear movement.
+  \item \textbf{Kinetic Bouncing:} Dynamic velocity modification to
+    affect ball maneuverability.
+\end{itemize}
+
+Beyond the two core behaviours, the technical objectives of this phase
+are:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Unity Trigger System:} Using \texttt{OnTriggerEnter} to
+    detect collisions with the interactive volumes.
+  \item \textbf{Physics Manipulation:} Modifying the \texttt{Rigidbody}
+    properties (velocity, bounciness) and the \texttt{Transform}
+    (teleportation) in real time.
+  \item \textbf{Player Agency:} Increasing engagement through the
+    risk/reward of environmental navigation --- the player chooses
+    when a hole is a danger to avoid and when it is a shortcut worth
+    taking.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Concept ideation for \textit{Dodge the Hole} establishes the game's
+identity in a single decision: holes are not only obstacles, they are
+tools. Void Holes keep the tension of the classic Ball Maze, while Magic
+Holes give the player a reason to engage with the environment instead of
+merely surviving it. The Unity Trigger system and real-time manipulation
+of \texttt{Rigidbody} and \texttt{Transform} properties provide the
+technical foundation for that idea, and the next step is to formalise it
+into a pitch --- the Formal One-Pager --- and then into a working
+prototype.
+
+\end{document}
