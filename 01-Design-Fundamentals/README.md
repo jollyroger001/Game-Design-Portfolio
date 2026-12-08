@@ -6,7 +6,7 @@ This module explores the core principles of human-centric design, systems thinki
 
 ### 01 — System Analysis: Smart Lock Series
 
-[Smart-Lock-System-Analysis.pdf](./Smart-Lock-System-Analysis.pdf) · [Smart-Lock-System-Analysis.tex](./Smart-Lock-System-Analysis.tex) — ✅ Complete, 4 pages
+[Smart-Lock-System-Analysis.pdf](./Smart-Lock-System-Analysis.pdf) · [Smart-Lock-System-Analysis.tex](./Smart-Lock-System-Analysis.tex) — ✅ Complete, 2 pages
 
 An engineering-focused deconstruction of an electromechanical IoT device: I break the smart lock down into its physical, digital, and connectivity layers (BLE/Wi-Fi), read its form through Don Norman's affordances and signifiers, and map the haptic, auditory, and visual feedback loop that confirms every state transition.
 
