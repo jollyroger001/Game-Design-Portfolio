@@ -1,47 +1,70 @@
 # 🎮 Game Design & Systems Analysis Portfolio
 
-### Academic Journey at Digital Bros Game Academy (DBGA)
-Welcome to my repository dedicated to academic works and systems analysis developed during my path at **Digital Bros Game Academy**. 
+> A curated collection of design analysis, system deconstructions, and original prototypes — developed during my journey at Digital Bros Game Academy (DBGA).
 
-> [!NOTE]
-> **Refining the Process:** The projects hosted here are not the original versions submitted during the course. I have chosen to rebuild and revisit every assignment from scratch to leverage my engineering background and elevate the quality of analysis and design.
+<!-- TODO: add a preview image. Save it as assets/portfolio-preview.png and uncomment the line below. -->
+<!-- ![Portfolio preview](assets/portfolio-preview.png) -->
 
----
+## 👤 About Me
 
-## 👤 Profile
-With a background in **Safety Engineering** and **Cybersecurity**, my approach to Game Design is methodical and analytical. I focus on solving complex systemic problems, merging technical precision with the creative spark needed to build engaging player experiences. I view game mechanics as interconnected systems that require balance, stability, and clarity.
+**Alessandro Paparo** — Aspiring Game Designer, focused on systems, economy balancing, and mechanics design. Currently studying at **Digital Bros Game Academy (DBGA)**.
 
-## 🎯 Purpose
-This repository showcases my:
-* **Professional Evolution** as a Systems Designer through critical iteration.
-* **Iterative Mindset:** Demonstrating how design is refined and perfected over time.
-* **Technical Documentation** skills (Systems Analysis, UX/Ergonomic Reports, Technical Breakdown).
+## 🎯 Portfolio Goals
 
-## 🛠 Skills & Tools
-* **Design:** System Design, UX Analysis, Balancing, Technical Documentation.
-* **Technical:** Safety Engineering, Risk Analysis, Systems Deconstruction, Cybersecurity Foundations.
-* **Tools:** Unity, C#, LaTeX, GitHub, Version Control, Technical Writing, Microsoft Office/Google Suite.
-
----
+- Document my growth from fundamental design theory to practical Unity prototyping.
+- Showcase analytical thinking through game deconstructions and case studies.
+- Build a personal design library of systems, loops, and mechanics.
+- Maintain clean, structured documentation for future reference.
 
 ## 📂 Project Index
 
-### 🟢 Module 01: Design Fundamentals
-*Status: Completed* Focus on core mechanics and everyday object analysis.
-[View Module](./01-Design-Fundamentals/)
+### 🟢 Module 01: Design Fundamentals — Status: Completed
 
-### 🟢 Module 02: Systems & Experience Design
-*Status: Completed* Analysis of complex systems and user experience flows.
-[View Module](./02-Systems-Experience-Design/)
+Foundational design thinking: system analysis, core principles (Dieter Rams), and UX/ergonomics case studies.
 
-### 🟢 Module 03: Prototyping Iteration
-*Status: Completed* Focus on rapid prototyping and mechanical loops.
-[View Module](./03-Prototyping-Iteration/)
+[View Module →](./01-Design-Fundamentals)
 
-### 🔵 Module 04: Unity Prototyping - Ball Maze
-*Status: In Progress* Transitioning from theory to engine implementation. Developing **"Dodge the Hole"**, a physics-based puzzle focusing on momentum and environmental hazards.
-[View Module](./04-Unity-Ball-Maze/)
+### 🟢 Module 02: Systems & Experience Design — Status: Completed
+
+Deconstructs game systems at the atomic level: Slay the Spire, experience design across multiple games, Sekiro's deflect mechanics, and Bartle player psychology.
+
+[View Module →](./02-Systems-Analysis-Design)
+
+### 🟢 Module 03: Prototyping & Iteration — Status: Completed
+
+Applies theory through iteration: Yahtzee system analysis, ideation convergence, and the original paper prototype DICE'S WAR.
+
+[View Module →](./03-Mechanics-Iteration-Prototyping)
+
+### 🟡 Module 04: Unity Prototyping — Dodge the Hole — Status: In Progress
+
+Transitioning from theory to engine implementation. "Dodge the Hole" is our first Unity-based prototype, focusing on core mechanics and level design.
+
+> ⚠️ **Work in progress:** the concept, the formal one-pager and the final report are here, but the Unity base project and the pitch video are not in this repository yet. No Unity code, build or gameplay screenshot is included at the moment — they will be added when ready.
+
+[View Module →](./04-Game-Development-Systems)
+
+### 🟡 Module 05: Advanced Design Systems — Status: In Progress
+
+Advanced system analysis of AAA games: stealth, action and design documentation.
+
+- ✅ **ADS 01 — Stealth Design Analysis (Metal Gear Solid / Tenchu): Completed**
+- 🔜 **ADS 02 — Action Systems Analysis (Sekiro): Upcoming** — folder exists, content to be added
+- 🔜 **ADS 03 — AAA Design Documentation (God of War 2018): Upcoming** — folder exists, content to be added
+- ⏳ **ADS 04 — To be added**
+- ⏳ **ADS 05 — To be added**
+
+[View Module →](./05-Advanced-Design-Systems)
+
+## 📄 Format
+
+Each assignment is documented as a PDF (written in LaTeX) with a short README in its folder. Source files (.tex) are being added to the repository — see the module folders.
+
+## 📬 Contact
+
+- **LinkedIn:** [linkedin.com/in/alessandropaparo](https://www.linkedin.com/in/alessandropaparo)
+- **GitHub:** [github.com/jollyroger001](https://github.com/jollyroger001)
 
 ---
-**Candidate:** Alessandro Paparo  
-**Focus:** Systems Engineering & Design Iteration
+
+**Candidate:** Alessandro Paparo — **Focus:** Systems Engineering & Design Iteration
