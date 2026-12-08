@@ -31,6 +31,6 @@ Images used, in [Assets/](./Assets/):
 
 ---
 
-Alessandro Paparo — Digital Bros Game Academy (DBGA) — July 2022, rebuilt to the portfolio template December 2026
+Alessandro Paparo — Digital Bros Game Academy (DBGA) — December 2026
 
 Licensed under CC BY-NC 4.0 — see LICENSE.
