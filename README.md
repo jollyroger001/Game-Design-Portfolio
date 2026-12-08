@@ -89,6 +89,13 @@ Depth vs. breadth in Guild Wars 2 (2012) and a progression intensity diagram of 
 [View Module →](./11-Adding-Depth)
 
 
+### Module 12: Level Design — Status: Completed
+
+Walkthrough document and level blockout of The Sylvan Forest.
+
+[View Module →](./12-Level-Design)
+
+
 ## Format
 
 Each assignment is documented as a PDF written in LaTeX, with the LaTeX source (.tex) alongside it in the same folder, and a short README describing the work. All assignments follow the same portfolio template: abstract and table of contents throughout, with captioned figures and tables and a conclusion where the assignment has them.
