@@ -1,16 +1,32 @@
 # System Iteration: Tactical Yahtzee
 
-## Project Overview
-Questo progetto rappresenta un esercizio di **System Design** in cui il regolamento classico di *Yahtzee* è stato evoluto in un **Tactical Dice-Battler**. L'obiettivo dell'iterazione è trasformare un'esperienza basata puramente sulla fortuna in una sfida di gestione del rischio e strategia.
+## Overview
 
-## Key Design Changes
-Per modernizzare il gameplay loop, sono state introdotte nuove variabili di stato e modificatori:
+This project is a system design exercise in which I evolved the classic Yahtzee ruleset into a tactical dice-battler. The goal of the iteration was to transform an experience based purely on luck into a challenge of risk management and strategy.
 
-* **System State (HP):** Introduzione dei Punti Vita (20 HP) per definire una condizione di vittoria/sconfitta dinamica.
-* **Combat Modifiers:** Le combinazioni classiche dei dadi attivano ora effetti tattici:
-    * *Full House* -> **Poison Touch**: Danni nel tempo (DoT) all'avversario.
-    * *Four of a Kind* -> **HP Steal**: Sottrazione di vita per riparare il proprio sistema (Lifesteal).
-* **Player Agency:** Il passaggio dal semplice "subire il risultato del dado" all'utilizzo del risultato come input tattico per manipolare lo stato del gioco.
+## Key points
 
-## Content
-* `Yahtzee-System-Iteration.pdf`: Documento tecnico con l'analisi delle nuove meccaniche, il target di riferimento e l'intent di design.
+- **System state (HP):** I introduced health points (20 HP) to define a dynamic win/lose condition.
+- **Combat modifiers:** classic dice combinations now trigger tactical effects:
+  - *Full House* → **Poison Touch**: damage over time (DoT) to the opponent.
+  - *Four of a Kind* → **HP Steal**: stealing life to repair your own system (lifesteal).
+- **Player agency:** the shift from simply "suffering the result of the die" to using the result as a tactical input to manipulate the state of the game.
+
+## Files
+
+- [01-Yahtzee-System-Iteration.pdf](../01-Yahtzee-System-Iteration.pdf) — technical document with the analysis of the new mechanics, the target audience and the design intent (3 pages).
+- [01-Yahtzee-System-Iteration.tex](../01-Yahtzee-System-Iteration.tex) — LaTeX source.
+
+The document files live at the module root; there is no `Assets/` folder for this assignment.
+
+## Status
+
+✅ Complete — rebuilt December 2026 from the February 2026 original, uniform English, abstract / table of contents / conclusion added; no content invented.
+
+Note: no images exist for this assignment and no playtest evidence exists in the source material, so none is shown here.
+
+---
+
+Alessandro Paparo — Digital Bros Game Academy (DBGA) — February 2026, rebuilt to the portfolio template December 2026
+
+Licensed under CC BY-NC 4.0 — see LICENSE
