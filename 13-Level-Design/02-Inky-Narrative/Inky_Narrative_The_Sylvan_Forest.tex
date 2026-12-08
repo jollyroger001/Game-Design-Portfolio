@@ -1,0 +1,411 @@
+% ==================================================================
+%  Module 13: Level Design — GD13
+%  Assignment 2: Inky Narrative
+%  The Sylvan Forest — The Elder's Test
+%  Based on the portfolio template (God of War First Level Analysis).
+%  Accent: river teal.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{verbatim}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: river teal accent for the Sylvan Forest river ---
+\definecolor{accent}{RGB}{14,106,106}
+\definecolor{failfill}{RGB}{255,220,220}
+\definecolor{failborder}{RGB}{180,40,40}
+\definecolor{winfill}{RGB}{220,245,220}
+\definecolor{winborder}{RGB}{40,120,40}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 13 --- Inky Narrative}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Inky Narrative\\[0.2cm]
+\Large The Elder's Test\\[0.2cm]
+\large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 13: Level Design --- GD13}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This is a branching narrative quest written in ink, the scripting
+language of inkle, for the Elder Village of the Sylvan Forest. After the
+player defends the village from an attack of corrupted elves and dwarfs,
+the Elders test the player's intentions in dialogue: three questions,
+four ways to fail, and one road to the Sacred Tree. The quest is the
+author's own work from June 2022, presented here with a small set of
+corrections to the original file, all of them listed in
+Section~\ref{sec:file}. The conclusion is that the quest works because
+failure is always the player's own words: every wrong answer is a
+sentence the player chose to say.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{The Sylvan Forest} (level design, Module 12)\\
+\textbf{Analysis level:} Branching narrative in ink --- GD13 Assignment 2\\
+\textbf{Source:} The author's own ink file, written in June 2022
+(\nolinkurl{Inky_Narrative_The_Sylvan_Forest.ink}, included as a
+deliverable and printed in full in Appendix~A). Six small corrections
+were made to the original file; every one is listed in
+Section~\ref{sec:file}. Nothing else was changed: the dialogue is the
+author's, word for word.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The Quest}
+% ------------------------------------------------------------------
+The quest takes place in the Elder Village, at the end of the forest,
+in the level designed in Module 12. The player has arrived with a
+mission from the Capital: to reach the Sacred Tree, which grows in the
+crater of a dormant volcano, and to investigate why the corrupted are
+rising from below. But the moment the player speaks to the Elders, the
+corrupted follow the player into the village and attack.
+
+The brief asked for a branching quest dialogue built in inklewriter and
+converted to ink, in which the player must answer the village Elder's
+questions in the right way --- making sure not to offend or insult them
+--- in order to gain access to the next area. The quest must contain at
+least three questions where the player can give an answer that causes
+failure, and it must have an ending for both failure and success.
+
+This quest meets the brief with room to spare. It has three questions:
+how well the player defended the village, what the player thinks the
+attacks mean, and who sent the player from the Capital. It has four
+fail states, not three, and a single success state. And its central
+idea is a good one for a dialogue quest: the test is not about what the
+player knows, but about how the player speaks to people who have just
+lost their neighbours.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/village-map.jpg}
+  \caption{The Elder Village, top-down map. The quest is played here:
+  the player enters from the forest in the south, fights at the
+  campfire in the centre, and is received by the Elders in the large
+  house. Map by Alessandro Paparo, made with Inkarnate; from the
+  Module 12 walkthrough of the same level.}
+  \label{fig:village}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{The Branching Structure}
+% ------------------------------------------------------------------
+Figure~\ref{fig:tree} maps the whole quest. The intro is a battle
+report, not a question: the game tells the player how many villagers
+survived, and that outcome --- which the player earned in combat, not
+in dialogue --- decides which conversation the player gets. From there
+the quest is a chain of three questions, and every question has one
+answer that ends the quest in failure.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.6cm,
+    every node/.style={font=\scriptsize, align=center, text width=2.3cm, minimum height=0.85cm, draw=accent, fill=white, rounded corners=2pt},
+    fail/.style={draw=failborder, fill=failfill},
+    win/.style={draw=winborder, fill=winfill},
+    start/.style={draw=accent, fill=accent!15, text width=2.6cm},
+    edge/.style={->, thick, color=accent!70}
+  ]
+    \node[start] (intro) at (0,0) {INTRO\\The attack};
+    \node[fail] (fail1) at (-5.6,-1.7) {FAIL\_1\\Too many died};
+    \node (medium) at (0,-1.7) {MEDIUM\\Some taken};
+    \node (easy) at (5.6,-1.7) {EASY\\Many saved};
+    \node[fail] (fail2) at (-3.6,-3.4) {FAIL\_2\\Insult};
+    \node (medium2) at (0,-3.4) {MEDIUM\_2\\The volcano?};
+    \node (easypost) at (3.6,-3.4) {EASY\_POST\\The mission};
+    \node (medium3) at (-1.4,-5.1) {MEDIUM\_3\\Protect them?};
+    \node[fail] (fail3) at (2.2,-5.1) {FAIL\_3\\Insult again};
+    \node (easypost2) at (5.6,-5.1) {EASY\_POST\_2\\Who sent you?};
+    \node[fail] (fail4) at (3.6,-6.8) {FAIL\_4\\Solthius};
+    \node (finish) at (6.4,-6.8) {FINISH\\Modrich / Baltor};
+    \node[fail] (gameover) at (-4.6,-6.8) {GAMEOVER\\Find another way};
+    \node[win] (winning) at (6.4,-8.5) {WINNING\_STATE\\The Sacred Tree};
+
+    \draw[edge] (intro) -- (fail1);
+    \draw[edge] (intro) -- (medium);
+    \draw[edge] (intro) -- (easy);
+    \draw[edge] (medium) -- (fail2);
+    \draw[edge] (medium) -- (medium2);
+    \draw[edge] (medium) -- (easypost);
+    \draw[edge] (medium2) -- (easypost);
+    \draw[edge] (medium2) -- (medium3);
+    \draw[edge] (medium3) -- (easypost);
+    \draw[edge] (medium3) -- (fail3);
+    \draw[edge] (easy) -- (easypost2);
+    \draw[edge] (easypost) -- (easypost2);
+    \draw[edge] (easypost2) -- (fail4);
+    \draw[edge] (easypost2) -- (finish);
+    \draw[edge] (fail1) -- (gameover);
+    \draw[edge] (fail2) -- (gameover);
+    \draw[edge] (fail3) -- (gameover);
+    \draw[edge] (fail4) -- (gameover);
+    \draw[edge] (finish) -- (winning);
+  \end{tikzpicture}
+  \caption{Choice tree of the quest. Red knots are the four fail
+  states, green is the success state. Three knots converge on
+  EASY\_POST: the Elder accepts the player's explanation of the
+  volcano by three different routes.}
+  \label{fig:tree}
+\end{figure}
+
+Three things are worth noticing in the tree. First, the intro is not a
+choice the player makes in dialogue: it is the result of the battle,
+so the quest begins by telling the player that what they did in combat
+has consequences in conversation. Second, the middle of the tree is
+forgiving by design: the MEDIUM branch lets the player recover from a
+bad first impression by giving a good answer about the volcano, and
+three different answers all lead to EASY\_POST --- the Elder is willing
+to be convinced. Third, the last question is the strictest one: there
+is no recovery from naming the wrong patron, because the village does
+not take sides in the Capital's politics.
+
+% ------------------------------------------------------------------
+\section{The Dialogue: The Elder's Test}
+% ------------------------------------------------------------------
+The quest is written as a conversation, and the writing carries the
+design. The Elder's lines are formal and careful; the player's wrong
+answers are the ones that break that formality.
+
+\subsection{Question One: The Battle}
+The intro sets the scene in the author's own words: the player spoke
+to the Elders about the mission to the Sacred Tree, ``but suddenly an
+horde of corrupted elves and dwarfs attacked the village'', and the
+Elders asked the player to protect it. Then the game reports the
+outcome, and the player picks the line that matches it:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item ``You saved some villagers, but a lot of them perished in
+  front of your eyes, and the elders'.'' --- the village is in
+  mourning, and the quest ends at once (FAIL\_1).
+  \item ``You saved some villagers, but others were taken by the
+  enemies, you still need to convince the elders of your worth.''
+  --- the middle road, MEDIUM.
+  \item ``You saved a lot of villagers, the elders are likely to be
+  grateful to you. Don't waste your opportunity'' --- the easy road,
+  EASY.
+\end{itemize}
+
+This is the quest's strongest structural choice: the first question is
+not a question at all. The player cannot talk their way out of a bad
+battle, and cannot lose a good one by picking the wrong line. The
+dialogue respects what happened before it.
+
+\subsection{Question Two: What the Attacks Mean}
+On the MEDIUM road, the Elder's first line is the whole quest in one
+sentence: ``We need to thank you for your assist against those dreadful
+monsters, but we lost a significant number of people and someone might
+guess that you drew their attention to our village, making everyone in
+danger. We need to trust your intentions to let you in our holy place.''
+
+The three answers are three different players:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item The insult: ``It's easy to talk like this when you were hiding
+  in your holy fortified cathedral and assign all the dirty work to
+  your loyal guards and to strangers.'' --- FAIL\_2. The Elder's reply
+  is the quest's coldest line: ``How dare you to speak like this to
+  the holy authority next to our beloved Sacred Tree.''
+  \item The theory: the attacks will come again, and the player needs
+  to ``reach the Sacred Tree and investigate the volcano origins'' ---
+  MEDIUM\_2, which opens the volcano discussion.
+  \item The mission: ``I'm on a mission from the Capital to stop those
+  creatures from being dangerous, and it involves this volcano and the
+  Sacred Tree.'' --- straight to EASY\_POST.
+\end{itemize}
+
+The volcano discussion (MEDIUM\_2 and MEDIUM\_3) is where the quest
+does its worldbuilding. The player's theory is that the gigantic trees
+grow in a dormant volcano crater for a reason, that ``some mysterious
+process'' is happening below, and that the corrupted are ``trying to
+escape upwards'' --- they are not invading, they are fleeing. The
+Elder's pushback --- ``Are you trying to say that those filthy monsters
+that just attacked us need to be protected?'' --- is the best question
+in the quest, because it forces the player to defend an unpopular idea
+politely. Answering well (``we need to work together before it's too
+late for all of us'') earns the Elder's trust; answering with a second
+insult (``Surely they are not as suspicious as you are in front of a
+helping hand.'') ends it (FAIL\_3).
+
+\subsection{Question Three: Who Sent You}
+On the EASY road the Elder is warm --- ``Thank you for your help, it
+was very much needed'' --- and then asks the question the whole quest
+has been leading to: ``May I ask who led you this mission from the
+Capital?'' The three names are the trap:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item ``Modrich, the holy Archpriest of the Capital.'' --- the
+  Church, which the village trusts. Success.
+  \item ``Solthius, the prime counselor of the Capital.'' --- politics,
+  which the village refuses: ``we must not get involved in political
+  manners at all, if not informed by the Church of the Capital
+  beforehand.'' FAIL\_4.
+  \item ``Baltor, the commander in chief of the Capital's army.'' ---
+  the army, which the village accepts as protection. Success.
+\end{itemize}
+
+The distinction is the point. The village is not testing whether the
+player is important; it is testing whether the player is safe to let
+in. A priest and a general are safe. A politician is not.
+
+% ------------------------------------------------------------------
+\section{The Four Fail States and the Success}
+% ------------------------------------------------------------------
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.16\textwidth}p{0.40\textwidth}p{0.36\textwidth}}
+    \toprule
+    \textbf{State} & \textbf{What the player did} & \textbf{Elder's answer} \\
+    \midrule
+    FAIL\_1 & Too many villagers died in the battle & The village closes itself in the crater \\
+    FAIL\_2 & Insulted the Elders after the battle & Thrown out by the guards \\
+    FAIL\_3 & Insulted the Elders a second time & Thrown out by the guards \\
+    FAIL\_4 & Named the politician Solthius & Sent away, politely \\
+    WINNING & Named Modrich or Baltor & The crater is opened \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four fail states and the success state.}
+  \label{tab:states}
+\end{table}
+
+Every fail state ends in the same place, GAMEOVER: ``You failed to
+enter the Sacred Tree's crater, with the beautiful friendly birds in
+the Giant Aviary, you need to find another way into the volcano.'' That
+last clause matters: failure is not a dead end for the game, only for
+this road. The player must find another way in --- through the river
+and the clearing, as in the Module 12 walkthrough. Success is the
+opposite: ``You were able to pass the elder's test and can go get your
+reward at the Sacred Tree's presence.'' The quest rewards the player
+with access, not with an item, which is exactly right for a quest whose
+subject is permission.
+
+% ------------------------------------------------------------------
+\section{How the Ink File Works}
+% ------------------------------------------------------------------
+\label{sec:file}
+The quest is written in ink, the narrative scripting language created
+by inkle (the studio behind \textit{80 Days} and \textit{Heaven's
+Vault}). An ink file is plain text: \texttt{==knot==} marks a section
+of story, \texttt{+} marks a choice the player can pick, and
+\texttt{-> knot} diverts the story to another knot. There are no
+variables and no conditions in this quest --- it is pure branching,
+which is the right tool for a dialogue test: every path is a sentence
+the player chose.
+
+The file is opened in Inky, inkle's free editor, which plays the story
+as the player will see it and checks the script as it is written. The
+deliverable is the \texttt{.ink} file itself
+(\nolinkurl{Inky_Narrative_The_Sylvan_Forest.ink}), printed in full in
+Appendix~A.
+
+\subsection{Corrections to the Original File}
+The author's original file (June 2022) was kept word for word, except
+for the following six corrections. They are listed here so that the
+original can always be reconstructed:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item EASY knot: the Elder's line was missing its closing quotation
+  mark before the divert --- \nolinkurl{beings. -> EASY_POST_2} became
+  \nolinkurl{beings." -> EASY_POST_2}.
+  \item EASY\_POST knot: \nolinkurl{"I underestand. -> EASY_POST_2}
+  became \nolinkurl{"I understand." -> EASY_POST_2} --- the typo
+  fixed and the closing quotation mark added.
+  \item EASY\_POST\_2 knot: the orphaned closing quotation mark at
+  the end of ``May I ask who led you this mission from the Capital?''
+  was removed, because the quotation now opens and closes in
+  EASY\_POST.
+  \item FINISH knot: \texttt{Sacre Tree} became \texttt{Sacred Tree}.
+  \item FINISH knot: \texttt{commond friend} became
+  \texttt{common friend}.
+  \item MEDIUM knot: \texttt{annyway} became \texttt{anyway};
+  MEDIUM\_2 knot: \texttt{aver} became \texttt{ever} and
+  \texttt{misterious} became \texttt{mysterious}.
+\end{enumerate}
+
+A note on what was \textit{not} changed: the author's own spellings
+and phrasings elsewhere --- ``an horde'', ``the elders , seeing'',
+``for this matter'', ``the deal with all of it'' --- were left exactly
+as written, because they are the author's voice, not errors that break
+anything. The corrections above fix only the quotation marks, which
+broke the dialogue's presentation, and the five typos. No ink compiler
+was available on this machine, so the corrected file was verified by
+reading, not by compiling in Inky; it should be opened in Inky to play
+through every branch before it is used in a build.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The Elder's Test works as a quest because it understands what a
+dialogue test is for. It does not quiz the player on lore: it watches
+how the player talks to grieving people, and it punishes rudeness,
+not ignorance. Its structure is honest --- the battle decides the
+opening, the volcano discussion rewards a good argument, and the final
+question draws a line the village will not cross. Four ways to fail
+and one way in, all of them in the player's own words, is exactly the
+brief asked for, and the ink file that delivers it is small, readable
+and ready to play.
+
+% ------------------------------------------------------------------
+\section{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.5em]
+  \item inkle, ink --- the narrative scripting language:
+  \url{https://www.inklestudios.com/ink/}; Inky, the free ink
+  editor: \url{https://www.inklestudios.com/inky/}.
+  \item inklewriter --- the tool the brief asked the quest to be
+  written in, and its converter to ink:
+  \url{https://www.inklestudios.com/inklewriter/}.
+  \item The author's original ink file, June 2022:
+  \nolinkurl{GD13_Assignment_2_-_Inky_Narrative.ink} (102 lines);
+  corrected version delivered as
+  \nolinkurl{Inky_Narrative_The_Sylvan_Forest.ink} (Appendix~A).
+  \item Ale's own work: \textit{The Sylvan Forest} walkthrough and
+  level blockout, Module 12 of this portfolio --- the village, the
+  attack, the Elders and the Sacred Tree as designed there.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\appendix
+\section{The Corrected Ink File}
+% ------------------------------------------------------------------
+The full corrected ink file, as delivered in
+\nolinkurl{Inky_Narrative_The_Sylvan_Forest.ink}. The original header
+(title, author, setting) is kept.
+
+\lstinputlisting[basicstyle=\scriptsize\ttfamily, breaklines=true, breakatwhitespace=true, columns=fullflexible]{Inky_Narrative_The_Sylvan_Forest.ink}
+
+\end{document}
