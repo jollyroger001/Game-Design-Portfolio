@@ -65,6 +65,20 @@ An Endless Runner built from scratch: a Unity base project, a comparative analys
 
 [View Module →](./07-Endless-Runner)
 
+### Module 08: Soft Skills — Status: In Progress
+
+Soft skills practised through game analysis: an MDA Framework breakdown of a game I know well, and a short video analysis of one core mechanic, presented with confident and concise speech.
+
+[View Module →](./08-Soft-Skills)
+
+### Module 09: System Design — Status: Completed
+
+How game systems work and interact: a game flow diagram of the Codec radio system in Metal Gear Solid (1998), and a report on system interaction — emergent gameplay — in Sekiro, Elden Ring, Rocket League and Death Stranding.
+
+[View Module →](./09-System-Design)
+
+
+
 ## Format
 
 Each assignment is documented as a PDF written in LaTeX, with the LaTeX source (.tex) alongside it in the same folder, and a short README describing the work. All assignments follow the same portfolio template: abstract and table of contents throughout, with captioned figures and tables and a conclusion where the assignment has them.
