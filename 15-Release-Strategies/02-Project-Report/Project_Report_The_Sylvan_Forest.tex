@@ -1,0 +1,231 @@
+% ==================================================================
+%  PROJECT REPORT — THE SYLVAN FOREST
+%  Module 15: Release Strategies — GD15, Assignment 2
+%  Game-Design-Portfolio — built from scratch from the assignment
+%  brief, December 2026. The author did not submit his own work for
+%  this module, so this report was written from the brief, for the
+%  author's final project: The Sylvan Forest (Modules 12–13). It
+%  reconstructs the project from the author's own documents — the
+%  Walkthrough Document, the Level Blockout and the Inky Narrative
+%  — and it is honest about what is reconstruction and what is
+%  record. Maximum 3 pages, as the brief requires: no table of
+%  contents, so that the three parts fit.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: launch gold.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: launch gold accent ---
+\definecolor{accent}{RGB}{168,110,20}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 15 --- Project Report}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Project Report\\[0.2cm]
+\Large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 15: Release Strategies --- GD15}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report tells the stakeholders of \textit{The Sylvan
+Forest} how the project was organised, from its first idea to its
+current state: a complete walkthrough, a level blockout and a
+branching narrative, with the engine build still to come. It
+focuses on organisation, not on ideas: what went well, what went
+badly, and how the problems were solved, so the next project can
+be run better.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Project:} \textit{The Sylvan Forest} (final project, Modules 12--13)\\
+\textbf{Report type:} Formal project report for stakeholders --- 3 pages maximum\\
+\textbf{Source:} Built from scratch from the assignment brief,
+December 2026, reconstructed from the author's own project
+documents (Modules 12--13). The author did not submit his own
+work for this module.
+
+% ------------------------------------------------------------------
+\section{Project summary}
+% ------------------------------------------------------------------
+\textit{The Sylvan Forest} began with a design brief from the
+core trainer: an inviting fairy-style forest, where the player
+visits the elders of a small village to gain permission to
+commune with their Sacred Tree. Enemies have followed the hero
+into the forest; defeating them before they harm the villagers
+convinces the elders and unlocks the path to the Tree, which
+grants health and stamina and leads to a Gigantic Aviary, where
+giant birds fly the player onward. Fail, and the road closes:
+the player must take the long way round, through an abandoned
+village and a river jumping section, to a clearing where a boss
+monster is already waiting.
+
+The idea was followed because it contains a real choice at its
+centre, not a corridor with scenery. One decision by the player
+--- save the villagers, or fail to --- changes the whole middle
+of the level, yet both roads end in the same place: the boss
+fight in the Clear, and the walk into the mountain cave with the
+player's friends. That structure, one choice with two honest
+routes and one shared ending, is what made the brief worth
+building a whole level around, instead of a prettier version of
+a linear path.
+
+From the brief to now, the project has passed through three
+stages. First, the Walkthrough Document (Module 12, Assignment
+1): the trainer's brief, the main area, and six areas --- the
+Forest, the Village, the Abandoned Village, the Tree, the River
+and the Clear --- each with goals, theme, notes, gameplay beats,
+enemies, NPCs and loot, drawn as top-down maps in Inkarnate.
+Second, the Level Blockout (Module 12, Assignment 2): the same
+level as rough greybox layouts with dimensions, entrances and
+exits, spawn points, cover and sightlines, and build notes for
+Unreal Engine 4. Third, the branching narrative (Module 13):
+worldbuilding research on the village's two key structures, and
+an Inky narrative in which the player must answer the elders'
+questions without offending them to reach the Tree. What is
+still missing is the engine build itself: the level has been
+designed, mapped and blocked out, but no Unreal Engine 4
+project has been produced yet.
+
+% ------------------------------------------------------------------
+\section{Ideation}
+% ------------------------------------------------------------------
+The ideation sessions were organised by area, not by free
+brainstorming. Each area was worked through the same fixed
+template --- goals, theme, notes on its surroundings and time
+of day, gameplay beats, loot --- so that six different areas
+could be compared side by side and gaps could be seen at a
+glance: an area with no loot, a beat with no purpose, a route
+with no exit. The template did the organising work that a
+free-form session could not, and it kept the sessions short:
+one area per session, in document order, from the Forest to
+the Clear.
+
+What went well was the decision to fix the structure before
+the details. The two-branch idea --- the direct road through
+the Tree and the Aviary, or the long road through the
+Abandoned Village and the river --- was agreed early, and
+every later idea was tested against it: does this belong on
+one road, on both, or on neither? Ideas that belonged nowhere
+were cut instead of kept ``for later'', which is why the
+level has no orphan content.
+
+What went badly was drift in the middle of the project. Early
+ideas for the river and the Aviary pulled in different
+directions --- a puzzle river, a flying section, a second boss
+--- and for a while the level had three half-ideas instead of
+one whole one. The fix was to return to the map: the main-area
+map became the single source of truth, and any idea that could
+not be drawn on it was dropped. The lesson for the next project
+is to draw the map first and argue about the map, not about
+sentences: a map shows a contradiction in seconds, while a
+document hides it for weeks.
+
+% ------------------------------------------------------------------
+\section{Proof of Concept}
+% ------------------------------------------------------------------
+The proof of concept is the design documentation itself: the
+walkthrough, the Inkarnate maps, the greybox blockout and the
+Inky narrative together prove that the level can be built, even
+though it has not been built in the engine yet. That was a
+deliberate choice, and it should be read as one: the PoC
+answers the question ``is this level coherent?'', not ``does
+it run?''.
+
+Tasks were created and assigned in the order the brief
+suggested, in thirds: research first (the trainer's brief, the
+reference images, the Inkarnate maps), then the breakdown (each
+area through the fixed template), then the visualisation (the
+annotated maps, the blockout layouts, the flow diagram). One
+person carried the whole project, so ``assignment'' meant
+sequencing, not delegation: finish the map before writing the
+area, finish the walkthrough before blocking it out. The
+sequence held, and it is why the blockout matches the
+walkthrough area for area.
+
+Two problems tested the organisation. The first was the
+original walkthrough file itself: a Pages document of about
+40~MB that could not be sent or shared. The solution was to
+rebuild it from 20 screenshots, in the portfolio template,
+with the author's exact words --- slower than sending a file,
+but it produced a cleaner, versioned document in the end. The
+second was the missing engine build: the brief for the blockout
+asked for a level in Unreal Engine 4, and there is none. The
+solution was honesty in the documentation: the blockout states
+plainly that it is a layout and a build specification, with
+dimensions and notes a builder can follow, and invents no
+screenshots. A PoC that admits its limits is more useful to
+stakeholders than one that hides them.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{What went well} & \textbf{What went badly} &
+    \textbf{What changed} \\
+    \midrule
+    Fixed area template; six areas directly comparable. &
+    Mid-project drift: three half-ideas for river and Aviary. &
+    Main-area map as single source of truth; ideas must be
+    drawable on it. \\
+    Two-branch structure agreed early; orphan ideas cut. &
+    Original file (40~MB Pages) could not be shared. &
+    Rebuild from screenshots in a versioned template. \\
+    Tasks sequenced in thirds: research, breakdown,
+    visualisation. & No Unreal Engine 4 build produced. &
+    Blockout written as an honest build specification, with
+    no invented screenshots. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Organisation lessons from \textit{The Sylvan Forest},
+  for the next project.}
+  \label{tab:lessons}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{The Sylvan Forest} reached proof of concept as a
+coherent, documented level: a walkthrough, a blockout and a
+branching narrative, organised around one player choice with
+two routes and one ending. The organisation that got it there
+was simple --- a fixed template per area, a map as the single
+source of truth, work sequenced in thirds --- and the problems
+were solved by the same means: going back to the map, and
+writing honestly about what exists and what does not. The next
+step is the one this report cannot document yet: building the
+level in the engine, from the blockout, area by area.
+
+\end{document}
