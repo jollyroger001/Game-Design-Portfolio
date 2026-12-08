@@ -1,0 +1,312 @@
+% ==================================================================
+%  SIMPLE INDOOR LEVEL — Unreal Engine 4.27, Blueprints
+%  Module 16: Unreal Blueprints — GD16, Assignment 1
+%  Game-Design-Portfolio — reconstructed from the GD16 lecture
+%  transcriptions by Derek Hartin (the author's original level
+%  Content was lost; only the .uproject file survives, June 2022).
+%  The layout in this document is a reconstruction consistent
+%  with what the lectures show: the door placed beside the
+%  character, the fire placed behind the door area.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: Unreal blue.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, patterns}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: Unreal blue accent ---
+\definecolor{accent}{RGB}{20,70,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+\definecolor{firedraw}{RGB}{200,60,20}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 16 --- Simple Indoor Level}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Simple Indoor Level\\[0.2cm]
+\Large Unreal Engine 4.27 --- Blueprints\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 16: Unreal Blueprints --- GD16, Assignment 1}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document presents \textit{Simple Indoor Level}, a small
+indoor level built in Unreal Engine 4.27 as the practice project of
+the GD16 Blueprint lecture series. The level is a single walkable
+route --- entrance hall, corridor, main room, and a fire room ---
+designed to teach one thing at a time: first a working door, then a
+damaging fire zone, then a health bar on screen. The original level
+Content was lost and only the project file survives, so the layout
+here is reconstructed from the lecture transcriptions of Derek
+Hartin, following exactly what the lectures show and do. The
+reconstruction is declared as such throughout: nothing in this
+document pretends to be the lost original.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Simple Indoor Level} (Unreal Engine 4.27, 2022)\\
+\textbf{Analysis level:} Level layout and project setup\\
+\textbf{Source:} Reconstructed from the GD16 lecture transcriptions
+by Derek Hartin. The author's original level Content was lost; only
+\texttt{SimpleIndoorLevel.uproject} (1 June 2022) survives and is
+included with this document.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+GD16 is a practical module: eight lectures that teach Unreal
+Blueprints by building small systems inside one project. The
+lecturer, Derek Hartin, starts from the Third Person template and
+adds one system per lecture --- a test script, a door, a health
+system, a damaging fire zone, and a health bar widget. The level
+itself is deliberately simple: it exists to give those systems
+somewhere to happen, not to be a game on its own.
+
+The project file that survives is \texttt{SimpleIndoorLevel.uproject},
+Unreal Engine 4.27, dated 1 June 2022. It is the project shell only:
+the Content folder --- the map, the meshes placed in it, and the
+Blueprints --- was lost. This document therefore reconstructs the
+level from the transcriptions, keeping strictly to what the
+lectures show: where the door was placed, where the fire was put,
+and how the player moves through the space.
+
+% ------------------------------------------------------------------
+\section{The Project}
+% ------------------------------------------------------------------
+The setup follows lecture L01 exactly. The project uses the
+\textbf{Third Person} template, \textbf{Blueprint} (not C++), and
+\textbf{starter content}, because the door, the door frame and the
+fire effect all come from the starter content. The lecturer's own
+project was called ``BP'' for Blueprint Project; the author's
+project is \textit{Simple Indoor Level}.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Setting} & \textbf{Value} \\
+    \midrule
+    Engine & Unreal Engine 4.27 \\
+    Template & Third Person \\
+    Scripting & Blueprint (no C++) \\
+    Content & Starter content included \\
+    Player & Third Person Character (WASD + mouse, Space to jump) \\
+    Project file & \texttt{SimpleIndoorLevel.uproject}, 1 June 2022 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Project setup, as shown in lecture L01 and confirmed by
+  the surviving project file.}
+  \label{tab:setup}
+\end{table}
+
+The Third Person template already gives the player a working
+character: capsule collision, a character mesh, a camera boom with
+a follow camera, and movement input wired in the Third Person
+Character Blueprint (see the companion document
+\textit{Blueprint Systems}). Everything the level adds sits on top
+of that: one door, one fire zone, and the widgets that show the
+player's health.
+
+% ------------------------------------------------------------------
+\section{Level Layout}
+% ------------------------------------------------------------------
+The level is one indoor route, roughly 20 metres long and 5 metres
+wide, divided into four spaces. The player spawns in the entrance
+hall, walks a short corridor into the main room, opens the door,
+and reaches the fire room. The fire was placed, in the lecturer's
+words, ``behind the door sort of area'' (L05); the door was placed
+``just right beside the character'' (L04). The plan below follows
+those two placements.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.62, every node/.style={font=\small}]
+    % Entrance hall
+    \draw[thick] (0,0) rectangle (6,4);
+    \node at (3,3.2) {\textbf{Entrance Hall}};
+    \node at (3,2.4) {spawn};
+    \draw[fill=accent] (1.2,1.6) circle (0.28);
+    \node[white] at (1.2,1.6) {P};
+    \node at (3,0.8) {6 m $\times$ 4 m};
+    % Corridor
+    \draw[thick] (6,1.5) rectangle (9,2.5);
+    \node at (7.5,2.0) {Corridor};
+    % Main room
+    \draw[thick] (9,0) rectangle (15,5);
+    \node at (12,4.3) {\textbf{Main Room}};
+    \node at (12,3.5) {door practice};
+    \node at (12,0.8) {6 m $\times$ 5 m};
+    % Door in the wall between main room and fire room
+    \draw[very thick, accent] (15,2.0) -- (15,3.0);
+    \draw[accent, ->, >=Stealth] (15,2.5) arc (270:180:0.9);
+    \node[accent] at (15.0,3.7) {BP\_Door};
+    \node[accent] at (15.0,1.3) {130$^{\circ}$};
+    % Fire room
+    \draw[thick] (15,0) rectangle (20,5);
+    \node at (17.5,4.3) {\textbf{Fire Room}};
+    \draw[pattern=north east lines, pattern color=firedraw, draw=firedraw, thick] (16.2,1.0) rectangle (18.8,3.2);
+    \node[firedraw] at (17.5,2.1) {FIRE};
+    \node at (17.5,0.6) {5 m $\times$ 5 m};
+    % Openings (gaps in walls)
+    \draw[white, line width=3pt] (6,1.5) -- (6,2.5);
+    \draw[white, line width=3pt] (9,1.5) -- (9,2.5);
+    \node at (7.5,0.9) {open};
+    % Flow arrows
+    \draw[->, >=Stealth, thick] (2.2,1.6) -- (5.6,1.6);
+    \draw[->, >=Stealth, thick] (6.2,2.0) -- (8.8,2.0);
+    \draw[->, >=Stealth, thick] (9.2,2.0) -- (14.6,2.2);
+    \draw[->, >=Stealth, thick] (15.4,2.5) -- (16.0,2.5);
+  \end{tikzpicture}
+  \caption{Top-down plan of the reconstructed Simple Indoor Level.
+  The player spawns in the entrance hall (P), crosses the corridor
+  into the main room, opens BP\_Door, and reaches the fire room.
+  The plan is a reconstruction from the lecture transcriptions, not
+  a screenshot of the lost map.}
+  \label{fig:plan}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.10\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Area} & \textbf{Size} & \textbf{Role in the level} \\
+    \midrule
+    Entrance Hall & 6 $\times$ 4 m & Spawn. Safe space to learn
+    movement, jump and the two test scripts. \\
+    Corridor & 3 $\times$ 1 m & Short link between the hall and
+    the main room; frames the door as a goal. \\
+    Main Room & 6 $\times$ 5 m & The door lives here, placed
+    beside the spawn side of the room. \\
+    Fire Room & 5 $\times$ 5 m & Behind the door. The fire effect
+    and its damage box fill the centre of the room. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four areas of the level and what each one is for.}
+  \label{tab:areas}
+\end{table}
+
+Scale follows the Third Person template: the character is about
+1.8~m tall, the starter-content door frame about 2.1~m high, and
+the door swings 130$^{\circ}$ on a pivot at its bottom-left corner
+(L04). Corridors are kept at 1~m wide only as a link, not as a
+fighting space: the level is a teaching space, and the player
+should never get stuck working out where to go.
+
+% ------------------------------------------------------------------
+\section{Area by Area}
+% ------------------------------------------------------------------
+
+\subsection{Entrance Hall --- spawn and test scripts}
+The player spawns here, facing the corridor. This is where the two
+test scripts from lecture L03 are tried: left mouse button prints
+``PEW'' on screen (a placeholder for a future shooting script),
+and the P key prints the player's position vector. Nothing here can
+hurt the player, so it is the safe place to check that the
+Blueprints compile and run.
+
+\subsection{Corridor --- the walk to the door}
+A short, plain corridor. Its only job is pacing: the door is not
+visible from the spawn point, so the player has to walk to find
+it. There are no enemies, no pickups and no traps here; the module
+is about systems, not content.
+
+\subsection{Main Room --- the door}
+The main room holds BP\_Door, built from two starter-content
+static meshes: the door frame (SM\_DoorFrame) and the door itself
+(SM\_Door). A box collision component, Door Box Collider, covers
+the space in front of the door; it is hidden in game. Standing
+inside it and pressing E opens the door with a smooth two-second
+Timeline animation, and pressing E again closes it. The full
+node-by-node description is in the companion document
+\textit{Blueprint Systems}. The room is otherwise empty on
+purpose: the door is the lesson, and nothing should distract from
+it.
+
+\subsection{Fire Room --- the damage zone}
+Behind the door, the fire effect (Blueprint Effect Fire from the
+starter content: particle system plus fire audio) sits in the
+middle of the room, scaled up to cover a large area. Around it is
+a box collision component, FireDamageBox. Standing inside it, the
+player takes 10 damage every second until leaving the zone; the
+health bar widget on screen drains as the health falls. The room
+has no exit other than the door the player came through, so the
+lesson is complete in one loop: enter, take damage, leave, watch
+the damage stop.
+
+% ------------------------------------------------------------------
+\section{What Was Lost and What Is Reconstructed}
+% ------------------------------------------------------------------
+Honesty matters more than completeness here, so the state of the
+material is stated plainly:
+
+\begin{itemize}
+  \item \textbf{Survives:} \texttt{SimpleIndoorLevel.uproject},
+  Unreal Engine 4.27, dated 1 June 2022. It is included with this
+  document exactly as received, in the same folder.
+  \item \textbf{Lost:} the Content folder --- the map, the placed
+  meshes, and every Blueprint (Third Person Character edits,
+  BP\_Door, the fire damage logic, WBP\_Healthbar). None of it can
+  be recovered from the project file alone.
+  \item \textbf{Reconstructed:} the level layout in this document
+  and the Blueprint systems in the companion document, rebuilt from
+  the complete transcriptions of lectures L00--L07 and the recap.
+  The layout follows the two placements the lectures state
+  explicitly (door beside the character, fire behind the door);
+  dimensions are a sensible reconstruction at template scale, and
+  are labelled as such.
+  \item \textbf{Not included:} no screenshots of the Unreal editor
+  and no screenshots of Blueprint graphs are included, because
+  none exist. The systems are described with node tables and flow
+  diagrams instead of invented images.
+\end{itemize}
+
+The project file on its own will open in Unreal Engine 4.27 as an
+empty Third Person project. To rebuild the level from this
+document, create the map and the Blueprints following the layout in
+Figure~\ref{fig:plan} and the systems in the companion document;
+no other source is needed.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Simple Indoor Level} is small on purpose: four rooms, one
+door, one fire, one health bar. Each system is introduced alone,
+in a space where it can be tested without interference, and each
+space exists because a system needs it. The level was lost, but
+the lectures that built it survive in full, and the reconstruction
+in this document follows them step by step --- the same template,
+the same starter content, the same placements, and the same
+systems, ready to be rebuilt in the editor.
+
+\end{document}
