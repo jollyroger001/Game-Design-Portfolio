@@ -1,0 +1,333 @@
+% ==================================================================
+%  GD14 Assignment 1 — User Stories
+%  Module 14: Production Cycle — GD14
+%  Built from the assignment brief (December 2026). Ale did not
+%  submit original work for this module: the three user stories
+%  below were written from the brief's design notes.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: teal accent for Module 14 (Production Cycle) ---
+\definecolor{accent}{RGB}{0,121,107}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 14 --- User Stories}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries User Stories\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 14: Production Cycle --- GD14}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report contains three user stories for a companion NPC in
+an action RPG, written from the design notes in the assignment brief.
+Each story is written in the standard form --- \textit{As a player, I
+want \ldots{} so that \ldots} --- with testable acceptance criteria,
+implementation notes and QA notes, so that whoever builds the task
+knows what is needed and whoever tests the build knows exactly what
+to check. The three stories cover the companion's three behaviours:
+fighting at range, finding secrets, and talking to the player.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} Action RPG companion NPC (design from the brief)\\
+\textbf{Analysis level:} Production --- user stories\\
+\textbf{Source:} Built from the assignment brief, December 2026. Ale
+did not submit original work for this module; no original draft
+existed to rebuild from.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The design the stories are written for}
+% ------------------------------------------------------------------
+The brief describes an action RPG in which an NPC follows the player
+character around the level. The player chooses the companion from a
+selection of NPCs. The companion:
+
+\begin{itemize}
+  \item attacks enemies on sight with a ranged weapon;
+  \item finds nearby secret items and points them out to the player;
+  \item talks to the player when they encounter new situations, and
+    the player can answer with small dialogue choices.
+\end{itemize}
+
+A user story is a front-facing statement: it says what the player
+should see or experience when the task is done, without prescribing
+how the implementer should build it. That is the point of the format
+--- the exact implementation stays open, while the experience is
+fixed. Each story below therefore has three parts: the story itself,
+the acceptance criteria (written so that QA can test each one with a
+yes or a no), and short notes for the implementer and for QA. The
+stories do not need to cover every element of the design, and they
+deliberately do not: what they leave out is listed in
+Section~\ref{sec:coverage}.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.1cm,
+    box/.style={rectangle, rounded corners, draw=accent, thick, fill=accent!10, minimum width=3.4cm, minimum height=0.9cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+    \node[box] (follow) {FOLLOW\\the player};
+    \node[box, right=of follow] (detect) {DETECT\\enemy / secret / event};
+    \node[box, below=of detect] (react) {REACT\\attack / point out / talk};
+    \node[box, below=of follow] (return) {RETURN\\to following};
+    \draw[arrow] (follow) -- (detect);
+    \draw[arrow] (detect) -- (react);
+    \draw[arrow] (react) -- (return);
+    \draw[arrow] (return) -- (follow);
+  \end{tikzpicture}
+  \caption{The companion's behaviour loop. All three user stories
+  describe one branch of this loop: User Story 1 is the
+  enemy branch, User Story 2 the secret branch, User Story 3 the
+  event branch.}
+  \label{fig:loop}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{User story} & \textbf{Player experience, in one line} \\
+    \midrule
+    1. Ranged combat support & The companion fights beside me on its own. \\
+    2. Secret finder & The companion shows me secrets I would have missed. \\
+    3. Reactive dialogue & The companion talks to me, and I can answer. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three user stories at a glance.}
+  \label{tab:overview}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{User Story 1 --- Ranged combat support}
+% ------------------------------------------------------------------
+\begin{quote}
+\textbf{As a player, I want my companion to attack enemies on sight
+with a ranged weapon, so that I am not fighting alone and the
+companion feels useful in combat.}
+\end{quote}
+
+The companion is a fighter, not a decoration. The moment an enemy
+becomes a threat, the companion should act without being told. The
+story is deliberately silent on \textit{how} the companion aims,
+which weapon model it uses, or how much damage it deals --- those are
+implementation choices. What is fixed is the experience: the player
+sees the companion open fire on its own, from range, at the right
+target, and stop when the fight is over.
+
+\subsection{Acceptance criteria}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.86\textwidth}}
+    \toprule
+    \textbf{\#} & \textbf{Criterion (testable: pass / fail)} \\
+    \midrule
+    1.1 & The companion opens fire on any hostile enemy that enters
+      its line of sight within 25~m, without any player input. \\
+    1.2 & The companion uses only its ranged weapon: it never closes
+      to melee distance to attack, unless it is forced to move. \\
+    1.3 & The companion stops firing when the target dies, or when
+      the target has been out of line of sight for more than
+      3~seconds. \\
+    1.4 & The companion never attacks friendly NPCs, the player, or
+      neutral creatures. \\
+    1.5 & Every companion hit is visible to the player: a hit marker
+      or damage number appears, and the hit is shown in the combat
+      feed. \\
+    1.6 & If the line of sight is blocked, the companion repositions
+      to regain it instead of firing through cover. \\
+    1.7 & When several enemies are visible, the companion targets
+      the one attacking the player first. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Acceptance criteria for User Story 1.}
+  \label{tab:us1}
+\end{table}
+
+\subsection{Notes for implementation and QA}
+\textbf{Implementation:} a perception check (distance + line of
+sight) runs on a short tick; target priority is ``attacking the
+player'' first, then nearest. Ammunition is unlimited, so the story
+needs no reload or ammo system. \textbf{QA:} test 1.4 with a friendly
+NPC standing between the companion and an enemy; test 1.6 behind a
+wall and behind a pillar; test 1.7 by letting two enemies attack at
+different distances.
+
+% ------------------------------------------------------------------
+\section{User Story 2 --- Secret finder}
+% ------------------------------------------------------------------
+\begin{quote}
+\textbf{As a player, I want my companion to notice nearby secret
+items and point them out to me, so that I do not miss hidden rewards
+and exploring feels worthwhile.}
+\end{quote}
+
+Secrets only work if the player can find them without a guide, and
+the companion is the game's way of helping without breaking the
+fiction. The companion must draw attention to a secret the player
+has not found yet, clearly enough that the player understands
+\textit{where} it is, but it must not collect the secret itself ---
+the reward belongs to the player.
+
+\subsection{Acceptance criteria}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.86\textwidth}}
+    \toprule
+    \textbf{\#} & \textbf{Criterion (testable: pass / fail)} \\
+    \midrule
+    2.1 & The companion reacts to a secret item within 10~m that the
+      player has not collected yet. \\
+    2.2 & The companion points at the secret with a gesture, a short
+      voice line, and a world marker, so the player can locate it. \\
+    2.3 & Each secret is pointed out only once per play session. \\
+    2.4 & The companion never collects the secret itself; the player
+      must pick it up. \\
+    2.5 & The marker stays visible until the player collects the
+      item, then disappears. \\
+    2.6 & The companion does not point out secrets in areas the
+      player cannot reach yet (for example behind a locked door). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Acceptance criteria for User Story 2.}
+  \label{tab:us2}
+\end{table}
+
+\subsection{Notes for implementation and QA}
+\textbf{Implementation:} secrets carry a ``found'' flag; the
+companion scans for unflagged secrets in range and plays the point-out
+animation plus one voice line. \textbf{QA:} test 2.3 by walking away
+and back; test 2.6 from the far side of a locked door; test 2.5 by
+collecting the item and checking the marker is gone. Count the
+secrets found with and without the companion to check the story
+actually helps.
+
+% ------------------------------------------------------------------
+\section{User Story 3 --- Reactive dialogue}
+% ------------------------------------------------------------------
+\begin{quote}
+\textbf{As a player, I want my companion to talk to me when
+something new happens and let me answer with a small dialogue
+choice, so that the companion feels like a character and not a tool.}
+\end{quote}
+
+The companion should notice the world changing and say something
+about it: a new enemy type, a new area, the player nearly dying, a
+story moment. The player answers with a short choice --- two or three
+options --- and the choice is remembered, so the companion is not
+just a voice that repeats itself.
+
+\subsection{Acceptance criteria}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.86\textwidth}}
+    \toprule
+    \textbf{\#} & \textbf{Criterion (testable: pass / fail)} \\
+    \midrule
+    3.1 & When a new situation first occurs (new enemy type, new
+      area, player health below 25\%, story beat), the companion
+      speaks a line about it. \\
+    3.2 & After the line, the player is offered a dialogue choice
+      with two or three options. \\
+    3.3 & The player's choice is recorded and changes at least one
+      later companion line (the companion refers back to it). \\
+    3.4 & The same line is never repeated twice in the same level. \\
+    3.5 & The player can dismiss the dialogue without choosing, and
+      the game does not wait for an answer. \\
+    3.6 & Dialogue never blocks movement or combat: the player keeps
+      walking and fighting while the choice is on screen. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Acceptance criteria for User Story 3.}
+  \label{tab:us3}
+\end{table}
+
+\subsection{Notes for implementation and QA}
+\textbf{Implementation:} one trigger per situation type, fired on
+first occurrence; choices write a flag (for example an affinity or
+trust value) that later lines can read. \textbf{QA:} test 3.4 by
+triggering the same situation twice; test 3.3 by choosing opposite
+answers in two playthroughs and comparing the later lines; test 3.6
+by moving and attacking while the choice is open.
+
+% ------------------------------------------------------------------
+\section{What the stories do not cover}
+\label{sec:coverage}
+% ------------------------------------------------------------------
+Three stories cannot cover the whole design, and they do not try to.
+Deliberately left out:
+
+\begin{itemize}
+  \item \textbf{Choosing the companion:} the selection screen, the
+    differences between NPCs, and whether companions have different
+    stats or weapons.
+  \item \textbf{Companion progression:} levelling, equipment, or
+    upgrades for the companion.
+  \item \textbf{Companion death:} what happens if the companion is
+    defeated --- downed state, revive, or permanent loss.
+  \item \textbf{Balancing:} how much damage the companion should
+    deal, so that it helps without playing the game for the player.
+\end{itemize}
+
+Each of these is a story of its own, to be written when the team
+decides how the companion should work in those areas. Writing them
+now, before those decisions exist, would fix answers the team has
+not chosen yet.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The three stories describe one companion from three angles: a fighter
+that acts on its own, a guide that points out what the player would
+miss, and a character that reacts and remembers. Each story is
+written so that the implementer can choose \textit{how} to build it
+while the player experience stays fixed, and so that QA can test
+every criterion with a clear pass or fail. Together they turn the
+brief's design notes --- attack on sight, find secrets, talk to the
+player --- into work a team can build, test, and sign off.
+
+\begin{thebibliography}{9}
+\bibitem{cohn} Cohn, M. (2004). \textit{User Stories Applied: For
+Agile Software Development}. Addison-Wesley.
+\bibitem{scrum} Schwaber, K. \& Sutherland, J. (2020).
+\textit{The Scrum Guide: The Definitive Guide to Scrum: The Rules of
+the Game}. Scrum.org.
+\end{thebibliography}
+
+\end{document}
