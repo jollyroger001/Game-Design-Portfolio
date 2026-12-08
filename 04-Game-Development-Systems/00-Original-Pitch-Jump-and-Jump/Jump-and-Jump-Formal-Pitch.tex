@@ -1,0 +1,122 @@
+% ==================================================================
+%  JUMP & JUMP — Formal Pitch for New Mechanic
+%  Module 04: Game Development Systems — GD04, Assignment 03
+%  Rebuilt from scratch in LaTeX from the author's original draft
+%  (GD04_-_Assignment_3_-_Formal_Pitch_for_New_Mechanic.pages,
+%  June 2022) and following the shared portfolio template.
+%
+%  NOTE: This is the author's ORIGINAL formal pitch (June 2022) for
+%  the ball-maze game — titled JUMP & JUMP, built around the jump
+%  mechanic. It is NOT the same document as the Formal One-Pager
+%  already in the module (Dodge the Hole, February 2026): different
+%  title, different core mechanic, different target audience,
+%  different platform and different win/lose conditions. It is kept
+%  as a separate document — the original pitch that the ball-maze
+%  concept grew from — in folder 00-Original-Pitch-Jump-and-Jump.
+%
+%  Faithful rebuild: the author's words are kept exactly as written.
+%  Only two evident typos were corrected, both flagged in README.md:
+%  "Pc" -> "PC", "It will increases" -> "It will increase".
+%  "follows the star" is kept verbatim (ambiguous in the original —
+%  possibly "the ball") and flagged in README.md.
+%  No conclusion, table or diagram was added: the original has none.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template; module 04 accent:
+%     deep purple, as in the other Module 04 rebuilds) ---
+\definecolor{accent}{RGB}{90,50,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 04 --- Formal Pitch}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries JUMP \& JUMP\\[0.2cm]
+\Large ``Jump on the Top'' --- Formal Pitch for New Mechanic\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 04: Game Development Systems --- GD04}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{JUMP \& JUMP} is a third-person maze game in which
+the player, as a Ball, jumps on top of the maze obstacles to catch
+all the coins and complete the maze.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{JUMP \& JUMP} (2022)\\
+\textbf{Analysis level:} Formal pitch for a new mechanic\\
+\textbf{Source:} Author's original draft (June 2022), rebuilt from
+scratch in \LaTeX{} in December 2026. The author's words are kept
+exactly as written; only two evident typos were corrected (see
+README.md).
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Core Concept}
+% ------------------------------------------------------------------
+The player will impersonate a Ball, the player will complete the maze
+after he will have all the coins, the player will jump on the top of
+the obstacles of the maze to catch all the coins.
+
+% ------------------------------------------------------------------
+\section{Target Audience}
+% ------------------------------------------------------------------
+Age between 15/20 years old. Boys especially that love maze games.
+
+% ------------------------------------------------------------------
+\section{Platform}
+% ------------------------------------------------------------------
+PC
+
+% ------------------------------------------------------------------
+\section{Gameplay}
+% ------------------------------------------------------------------
+In ``JUMP \& JUMP'' The player will move the Ball into the maze.
+The player will move the Ball by keyboard, or maybe by a gamepad.
+
+% ------------------------------------------------------------------
+\section{Detailed Mechanics}
+% ------------------------------------------------------------------
+``JUMP \& JUMP'' it's a third person game.
+The camera is placed high, above the player's shoulders and follows
+the star.
+At the top, there is a score, it will increase based on the coins that
+the player caught. The game ends when the player will catch all the
+coins, when the player falls out of the maze and when the player
+falls in holes.
+
+\end{document}
