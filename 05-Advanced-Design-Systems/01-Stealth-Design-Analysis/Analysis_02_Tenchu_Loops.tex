@@ -1,0 +1,225 @@
+% ==================================================================
+%  Tenchu: Stealth Assassins
+%  Systemic Analysis: Onboarding and Mastery Loops
+%  Module 05 — Advanced Design Systems, ADS 01: Stealth Design
+%  Rebuilt from the author's original draft (February 2026) using
+%  the shared portfolio template (portfolio-template.tex).
+%  Author: Alessandro Paparo, Digital Bros Game Academy.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+% Per-assignment accent: dark blue, matching the original draft.
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Module 05 --- Tenchu: Onboarding and Mastery Loops}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Tenchu: Stealth Assassins\\[0.2cm]
+\Large\itshape Systemic Analysis: Onboarding and Mastery Loops\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 05: Advanced Design Systems --- GD05}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Tenchu: Stealth Assassins} (1998) teaches stealth
+through a complete onboarding chain: the choice between Rikimaru and
+Ayame defines the player's mechanical identity, the briefing and the
+objectives define the space and the goals, and a high-stakes item
+economy makes stealth a systemic necessity rather than a stylistic
+choice. The loop closes with the ranking system, which turns
+performance into quantifiable data and rewards high ranks with new
+tools --- driving the player toward the perfect stealth run.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Tenchu: Stealth Assassins} (Acquire, 1998)\\
+\textbf{Analysis level:} Systems analysis --- onboarding and mastery loops\\
+\textbf{Source:} Author's original draft (February 2026), rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Character Selection: Mechanical Identity}
+% ------------------------------------------------------------------
+The onboarding process begins with a binary choice between Rikimaru
+and Ayame. This selection defines the player's mechanical profile,
+influencing tactical agency from the start.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Assets/tenchu-protagonists.png}
+  \caption{The character selection screen in \textit{Tenchu: Stealth
+    Assassins} (Acquire, 1998): Rikimaru on the left, Ayame on the
+    right. The choice defines the player's mechanical profile.
+    Screenshot from the game, from the assignment's Assets folder.}
+  \label{fig:protagonists}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Topography and Objective Definition}
+% ------------------------------------------------------------------
+The briefing provides the essential spatial intelligence required to
+navigate the 3D environment. Objectives are defined through a dedicated
+interface, forcing the player to internalize goals without invasive HUD
+markers.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Assets/tenchu-map.png}
+    \caption{Mission briefing: the stage map gives the player the
+      spatial intelligence needed to navigate the level. Screenshot
+      from \textit{Tenchu: Stealth Assassins} (Acquire, 1998), from
+      the assignment's Assets folder.}
+    \label{fig:briefing}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Assets/tenchu-objectives.png}
+    \caption{Mission objectives for ``Punish The Evil Merchant'': the
+      player must internalize the goals, with no HUD markers to follow
+      in the level. Screenshot from \textit{Tenchu: Stealth Assassins}
+      (Acquire, 1998), from the assignment's Assets folder.}
+    \label{fig:objectives}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Onboarding stage} & \textbf{What it defines} \\
+    \midrule
+    Character selection & The player's mechanical profile (Rikimaru or Ayame). \\
+    Mission briefing & The spatial intelligence needed to navigate the 3D environment. \\
+    Objectives & The goals, internalized by the player without invasive HUD markers. \\
+    Items & The resource economy: limited items, lost upon death. \\
+    Ranking & The feedback that converts performance into data and drives mastery. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The onboarding chain in \textit{Tenchu: Stealth Assassins}:
+    each stage defines one part of the player's agency before the
+    mission starts.}
+  \label{tab:onboarding}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Resource Management: The Items System}
+% ------------------------------------------------------------------
+The preparation phase introduces a high-stakes economy. Items are
+limited resources lost upon death, making stealth a systemic necessity
+for resource preservation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/tenchu-items.png}
+  \caption{The items screen in \textit{Tenchu: Stealth Assassins}
+    (Acquire, 1998): the player equips a limited set of tools ---
+    here the Crimson Blade, a deadly thrown weapon --- before the
+    mission. Items are lost upon death. Screenshot from the game, from
+    the assignment's Assets folder.}
+  \label{fig:items}
+\end{figure}
+
+Because every item spent or lost is gone, the player cannot afford to
+fight through a level: open combat burns through the same resources
+needed to survive the next mission. Stealth is therefore not a playstyle
+the game suggests, but the rational strategy the economy enforces.
+
+% ------------------------------------------------------------------
+\section{The Mastery Loop: Feedback and Evaluation}
+% ------------------------------------------------------------------
+The gameplay loop is closed by the Ranking system. By converting player
+performance into quantifiable data, the game creates a feedback loop
+that drives the player toward mastery.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    \node[circle, draw=accent, thick, minimum size=2.7cm, align=center,
+      fill=white] (action) at (0,2.1)
+      {\textbf{ACTION}\\\scriptsize\color{gray}Stealth Infiltration};
+    \node[circle, draw=accent, thick, minimum size=2.7cm, align=center,
+      fill=white] (feedback) at (2.5,-1.1)
+      {\textbf{FEEDBACK}\\\scriptsize\color{gray}Performance Rank};
+    \node[circle, draw=accent, thick, minimum size=2.7cm, align=center,
+      fill=white] (reward) at (-2.5,-1.1)
+      {\textbf{REWARD}\\\scriptsize\color{gray}New Tools/Items};
+    \draw[->, very thick, accent] (action) to[bend left=18] (feedback);
+    \draw[->, very thick, accent] (feedback) to[bend left=18] (reward);
+    \draw[->, very thick, accent] (reward) to[bend left=18] (action);
+  \end{tikzpicture}
+  \caption{The Mastery Loop: systemic drive for excellence. Redrawn in
+    TikZ from the author's original diagram.}
+  \label{fig:mastery-loop}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/tenchu-rank.png}
+  \caption{The mission results screen in \textit{Tenchu: Stealth
+    Assassins} (Acquire, 1998): undetected kills, times spotted and
+    total score are converted into a rank --- here Grand Master. This
+    is the feedback that closes the mastery loop. Screenshot from the
+    game, from the assignment's Assets folder; the image was present in
+    the assignment's Assets but not used in the original draft.}
+  \label{fig:rank}
+\end{figure}
+
+\textbf{Analysis:} High ranks reward the player with unique items,
+which in turn expand mechanical possibilities, incentivizing the
+``perfect'' stealth run.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Tenchu} builds its stealth on a chain where every stage feeds
+the next. Character selection defines who the player is mechanically;
+the briefing and the objectives define where to go and what to do,
+without holding the player's hand inside the level; the item economy
+makes stealth the rational choice, because every lost tool is gone for
+good. The ranking system then closes the loop: it measures the run,
+rewards the best performances with new tools, and gives the player a
+reason to replay the same mission better. Onboarding and mastery are
+not two separate systems here --- they are the two ends of one loop,
+and the rank screen is where they meet.
+
+\end{document}

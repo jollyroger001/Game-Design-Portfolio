@@ -1,0 +1,223 @@
+% ==================================================================
+%  Metal Gear Solid (1998)
+%  Systemic Analysis: AI State Machines & Diegetic HUD
+%  Module 05 — Advanced Design Systems, ADS 01: Stealth Design
+%  Rebuilt from the author's original draft (February 2026) using
+%  the shared portfolio template (portfolio-template.tex).
+%  Author: Alessandro Paparo, Digital Bros Game Academy.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+% Per-assignment accent: deep red, matching the original draft.
+\definecolor{accent}{RGB}{139,26,26}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Module 05 --- Metal Gear Solid: AI State Machines}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Metal Gear Solid (1998)\\[0.2cm]
+\Large\itshape Systemic Analysis: AI State Machines \& Diegetic HUD\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 05: Advanced Design Systems --- GD05}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Metal Gear Solid} (1998) builds its stealth on a
+deterministic AI state machine: guards patrol, pursue the player when
+they detect him, and search the area before returning to patrol. This
+analysis deconstructs that loop --- the three cognitive states and the
+triggers that move the AI between them --- and shows how the game makes
+the AI's internal state readable to the player through the Soliton
+Radar and the (!) and (?) signifiers, closing with the inventory
+interface that keeps tactical flow intact under pressure.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Metal Gear Solid} (Konami, 1998)\\
+\textbf{Analysis level:} Systems analysis --- AI state machines and diegetic HUD\\
+\textbf{Source:} Author's original draft (February 2026), rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The Systemic Stealth Loop}
+% ------------------------------------------------------------------
+The gameplay core is a deterministic state machine. The AI alternates
+between three primary cognitive modes, creating a dynamic tension loop
+where player agency is tied to managing detection thresholds.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    % Light grid background, as in the original draft.
+    \draw[step=0.5cm, gray!20, very thin] (-5.6,-1.7) grid (5.6,4.3);
+    \node[draw=green!60!black, thick, rectangle, minimum width=3.4cm,
+      minimum height=1.1cm, align=center, fill=white] (inf) at (0,3.2)
+      {\textbf{INFILTRATION}\\\small\color{gray}BASELINE: PATROL};
+    \node[draw=red!70!black, thick, rectangle, minimum width=3.4cm,
+      minimum height=1.1cm, align=center, fill=white] (alert) at (-3.7,0)
+      {\textbf{ALERT MODE}\\\small\color{gray}TACTICAL PURSUIT};
+    \node[draw=orange, thick, rectangle, minimum width=3.4cm,
+      minimum height=1.1cm, align=center, fill=white] (evade) at (3.7,0)
+      {\textbf{EVASION / CAUTION}\\\small\color{gray}SEARCH \& COOLDOWN};
+    \draw[->, thick] (inf) -- (alert)
+      node[midway, above left, align=center, xshift=-0.4cm]
+      {\small\textbf{DETECTION}\\\scriptsize(Visual/Audio)};
+    \draw[->, thick] (evade) -- (inf)
+      node[midway, above right, align=center, xshift=0.4cm]
+      {\small\textbf{TIMER ZERO}};
+    \draw[->, thick] ([yshift=-5pt]alert.east) -- ([yshift=-5pt]evade.west)
+      node[midway, below=6pt] {\footnotesize\textbf{LOSE SIGHT}};
+    \draw[->, thick, dashed, red!70!black]
+      ([yshift=5pt]evade.west) -- ([yshift=5pt]alert.east)
+      node[midway, above=6pt] {\footnotesize\textbf{RE-DETECTION}};
+  \end{tikzpicture}
+  \caption{AI Behavioral Matrix: systemic transition triggers. Redrawn in
+    TikZ from the author's original diagram.}
+  \label{fig:ai-matrix}
+\end{figure}
+
+Detection (visual or audio) moves the AI from patrol to alert, where it
+pursues the player tactically. If the guard loses sight of the player,
+it falls back to evasion and searches the area; when the timer reaches
+zero it returns to its patrol route. Being spotted again during the
+search re-triggers the alert immediately.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.30\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{Cognitive state} & \textbf{Guard behaviour} & \textbf{Transition trigger} \\
+    \midrule
+    Infiltration (Patrol) & Baseline patrol route. & Detection (visual/audio) $\rightarrow$ Alert. \\
+    Alert Mode & Tactical pursuit of the player. & Lose sight $\rightarrow$ Evasion. \\
+    Evasion / Caution & Search and cooldown. & Timer zero $\rightarrow$ Patrol; re-detection $\rightarrow$ Alert. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three cognitive states of the guard AI and the triggers
+    that move it between them, as shown in Figure~\ref{fig:ai-matrix}.}
+  \label{tab:ai-states}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Visual Data: Soliton Radar}
+% ------------------------------------------------------------------
+The Soliton Radar translates 3D spatial threats into a highly readable
+2D format, allowing the player to manage enemy cones of vision and
+noise radius in real-time. This is the primary tool for ``Spatial
+Intelligence.''
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/soliton-radar.png}
+  \caption{The Soliton Radar HUD in \textit{Metal Gear Solid} (Konami,
+    1998): the green wireframe map shows the walls, the player's cone
+    of vision and the guards' positions. Screenshot from the game, from
+    the assignment's Assets folder.}
+  \label{fig:soliton-radar}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Cognitive States and AI Feedback}
+% ------------------------------------------------------------------
+Visual signifiers (!) and (?) communicate the AI's internal ``thought
+process,'' enabling emergent gameplay by allowing players to manipulate
+guard behavior.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.30\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Assets/cognitive-states01.png}
+    \caption{Alert state (!): the guard has spotted the player and
+      gives chase. Screenshot from \textit{Metal Gear Solid} (Konami,
+      1998), from the assignment's Assets folder.}
+    \label{fig:alert-state}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Assets/cognitive-states02.png}
+    \caption{Investigate state (?): the guard pauses and searches the
+      area where he heard a noise. Screenshot from \textit{Metal Gear
+      Solid} (Konami, 1998), from the assignment's Assets folder.}
+    \label{fig:investigate-state}
+  \end{minipage}
+\end{figure}
+
+The exclamation mark means the player has been seen: the state machine
+has switched to alert and the guard is pursuing. The question mark
+means the guard is suspicious --- he heard or glimpsed something and is
+investigating, but has not confirmed the player's position. Because
+these states are shown openly on screen, the player can read the AI's
+mind and play with it: making a noise to lure a guard away, or breaking
+line of sight to let the alert decay back into caution.
+
+% ------------------------------------------------------------------
+\section{Controls and UX Constraints}
+% ------------------------------------------------------------------
+The inventory system (HMI) is optimized for high-pressure situations.
+The sidebar overlay allows for near-instantaneous resource swapping,
+ensuring that tactical flow is never sacrificed for administrative
+management.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/mgs-inventory.png}
+  \caption{The inventory system in \textit{Metal Gear Solid} (Konami,
+    1998): items on the left, weapons along the bottom, and the
+    contextual help window in the centre. Screenshot from the game, from
+    the assignment's Assets folder.}
+  \label{fig:inventory}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Metal Gear Solid} turns stealth into a readable system. A
+three-state machine --- patrol, alert, evasion --- creates the tension
+loop, and every transition has a clear trigger the player can learn,
+provoke or avoid. The Soliton Radar gives the player the spatial
+information needed to plan, the (!) and (?) signifiers expose the AI's
+internal state in real time, and the inventory overlay keeps resource
+management fast enough not to break the flow. The result is stealth
+where the challenge is not guessing what the enemy knows, but managing
+what it knows --- and that readability is what makes the system fair,
+learnable and open to emergent play.
+
+\end{document}
