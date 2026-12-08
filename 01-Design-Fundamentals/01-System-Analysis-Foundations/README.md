@@ -20,7 +20,7 @@ The files now live at the module root, with images in the shared module-level `A
 
 ## Status
 
-✅ Complete — rebuilt December 2026 from the February 2026 original, uniform English, abstract/TOC/conclusion added; no content invented.
+✅ Complete — rebuilt December 2026 from the February 2026 original, uniform English, abstract and table of contents added; no conclusion added, no content invented.
 
 ---
 
