@@ -1,0 +1,417 @@
+% ==================================================================
+%  Module 13: Level Design — GD13
+%  Assignment 1: Worldbuilding Research
+%  The Sylvan Forest — The Fishing Barrack and the Elder's House
+%  Based on the portfolio template (God of War First Level Analysis).
+%  Accent: river teal.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: river teal accent for the Sylvan Forest river ---
+\definecolor{accent}{RGB}{14,106,106}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 13 --- Worldbuilding Research}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Worldbuilding Research\\[0.2cm]
+\Large The Fishing Barrack and the Elder's House\\[0.2cm]
+\large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 13: Level Design --- GD13}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report researches two buildings the player can explore in the
+Elder Village of the Sylvan Forest: the Fishing Barrack with its smokehouse
+on the pier of the crystalline river, and the Elder's House, the largest
+building in the village. Each structure is grounded in real historic
+reference --- the Norwegian \textit{rorbu} fishing cabins and stockfish
+drying racks of Lofoten, and the early medieval longhouse --- and then
+adapted to the fantasy world with magic that is functional, not decorative:
+smoke that preserves without fire, light that is stored from the Sacred
+Tree. The conclusion is that the two buildings work as a pair: one feeds
+the village, the other governs it, and both teach the player how this
+world survives.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{The Sylvan Forest} (level design, Module 12)\\
+\textbf{Analysis level:} Worldbuilding research --- GD13 Assignment 1\\
+\textbf{Source:} Built from the assignment brief at the author's request
+(8 December 2026), because this assignment had not been completed before.
+The village, the two buildings and their place in the level are the
+author's own work from Module 12; the historic research and the
+worldbuilding detail are new work prepared for this portfolio.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction: The Village}
+% ------------------------------------------------------------------
+The Elder Village stands at the end of a fairy-style forest, where the
+paths through the trees finally open into a valley. It is a small place:
+wooden houses with thatched roofs, a campfire at the centre where people
+gather, vegetable plots to the south, and to the east a crystalline river
+with a little pier where the villagers fish, surrounded by a couple of
+wooden fishing barracks. To the north the path continues towards the
+Sacred Tree, tall and glowing, which grows in the crater of a dormant
+volcano.
+
+The assignment brief asked for a fantasy version of an isolated fishing
+village of ancient Europe, and for two important structures to be
+researched and detailed: what they look like and what they are for, what
+distinctive items can be found inside them, how they are lit in the
+evening, and how magic --- in a world where some people can cast spells
+--- combines with that realism in a way that feels fitting and, more
+importantly, functional. Magic here is never decoration: every spell in
+these two buildings does a job that the village needs done.
+
+The two structures chosen already exist in the village from Module 12,
+so the research deepens places the player will actually visit instead of
+inventing new ones. The first is the building that feeds the village; the
+second is the building that governs it.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.32\textwidth}p{0.30\textwidth}}
+    \toprule
+    \textbf{} & \textbf{Fishing Barrack} & \textbf{Elder's House} \\
+    \midrule
+    Where & East pier, on the river & Centre-north, by the campfire \\
+    Built of & Wood, on stilts & Stone walls, thatch \\
+    Role & Food: catch, dry, smoke & Rule: council, lore, rest \\
+    Player finds & Food, gear, the river & Dialogue, the map, the words \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two researched structures at a glance.}
+  \label{tab:overview}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Structure 1: The Fishing Barrack and Smokehouse}
+% ------------------------------------------------------------------
+
+\subsection{Historic Reference: Rorbu and Stockfish}
+The reference is the Norwegian fishing village of the Lofoten Islands.
+For centuries, fishermen sailed to Lofoten every winter for the
+\textit{Lofotfiske}, the seasonal cod fishery, and lived in
+\textit{rorbu}: small wooden cabins built on stilts over the water, so
+that boats could be pulled underneath and the catch carried straight up
+into the house. The cabins were traditionally painted red with iron-oxide
+paint, the cheapest pigment available, which is why the red stilt houses
+of Reine and Hamn\o y are still the image of a northern fishing village
+today.
+
+The second reference is the \textit{hjell}, the wooden A-frame rack on
+which cod were hung head-down to dry in the cold wind. Stockfish ---
+air-dried cod, made with no salt at all --- was one of medieval Europe's
+great export goods: dried in the Arctic wind from February to May, it
+kept for years and was shipped from Bergen across the whole continent
+from the twelfth century onwards. The racks are still part of the Lofoten
+landscape, and they are the reason a fishing village smells of the sea
+even in the middle of winter.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/rorbu-lofoten.jpg}
+  \caption{Traditional red \textit{rorbu} fishing cabins on stilts at
+  Reine, Lofoten Islands, Norway, with wooden stockfish drying racks
+  behind them. Photograph via Tramundi (cdn.sanity.io); the racks and
+  the stilt construction are the direct reference for the Fishing
+  Barrack on the village pier.}
+  \label{fig:rorbu}
+\end{figure}
+
+\subsection{Appearance in the Game}
+The Fishing Barrack stands on the little pier east of the village,
+raised on wooden stilts above the crystalline river exactly like a
+\textit{rorbu}: the water runs underneath it, the fishing boats are
+tied below, and a plank walkway connects it to the shore. Its walls are
+weathered planks, tarred dark against the damp, with a steep shingled
+roof that sheds rain and snow. Outside, on the bank, stand two
+\textit{hjell} racks where the catch dries in the wind, and a rack of
+oars, nets and wicker creels leans against the wall.
+
+Inside, the barrack is one long room. The smokehouse occupies the far
+end: a low stone hearth under a wooden hood, with rows of rods above it
+from which split fish hang by the tail. The floor is bare planks,
+stained dark by years of brine. A workbench runs along the window wall
+with knives, hooks and coils of line, and barrels of salt stand in the
+corner --- salt is precious here, and the village uses it sparingly,
+because the wind does most of the preserving for free.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/smokehouse-interior.jpg}
+  \caption{Split salmon hanging from rods inside a traditional
+  smokehouse, with shafts of light cutting through the dark timber
+  interior. Photograph \copyright{} The Nature Conservancy (via
+  Nature United); the hanging fish, the rods and the soot-darkened
+  beams are the direct reference for the smokehouse end of the
+  Fishing Barrack.}
+  \label{fig:smokehouse}
+\end{figure}
+
+\subsection{Function}
+The barrack is the village's pantry and its workplace. Fishermen bring
+the catch in at dawn, gut and split it on the bench, and hang it to dry
+on the racks outside or to smoke inside. Dried and smoked fish is the
+food that lasts: it feeds the village through the winter, it is traded
+for grain and iron, and it is the ration the player carries into the
+forest. Gameplay-wise the barrack is a preparation space before the
+player leaves the village: the place to stock up, to find fishing gear,
+and to learn --- from the keeper --- that the river is not safe, that
+something in the water has changed since the corrupted came.
+
+\subsection{Distinctive Items}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Smoked river-fish} --- restores health; the player can
+  take a small stock here, and more can be bought or traded later.
+  \item \textbf{The keeper's gutting knife} --- a worn, bone-handled
+  knife; a quest item the keeper asks the player to find after it is
+  stolen, which leads to the abandoned barrack.
+  \item \textbf{Drying racks and creels} --- the racks outside are a
+  readable sign of the season: full racks mean a good catch, empty
+  racks mean the river is failing.
+  \item \textbf{Barrels of salt and tar} --- salt for the little
+  curing the village does, tar for the boats and the stilts.
+  \item \textbf{The tide-marks on the stilts} --- a visual record of
+  the river's moods; the highest mark is far above the normal water
+  line, and the keeper will explain why.
+\end{itemize}
+
+\subsection{Evening Light}
+Historically, a fishing cabin at night was lit by the hearth and by
+small oil lamps burning fish oil --- \textit{train oil} --- which gave
+a dim, yellow, smoky light and smelled of the sea. The barrack keeps
+exactly that: the hearth fire under the smoke hood, and two fish-oil
+lamps on the workbench. The light is low and warm, and it throws the
+hanging fish into long shadows across the beams. From outside, the
+barrack is the warmest thing on the pier: lamplight in the windows,
+smoke curling from the roof vent, the racks black against the river.
+
+\subsection{Functional Magic}
+The magic in the barrack does the work of preservation. The smoke that
+cures the fish is not ordinary smoke: the keeper burns river-reeds
+gathered where the Sacred Tree's roots touch the water, and the smoke
+they give off preserves the fish without heat and without fire risk ---
+the fish dry in cool, pale smoke that never burns the beams. The
+\textit{hjell} racks outside are strung with a thin charm that keeps
+the drying fish from rotting in damp weather, so the village can dry
+its catch even when the fog sits on the river for days. Neither effect
+is visible as sparkles: the player notices only that the smoke is cool
+to the touch, and that the fish on the racks never spoil. The magic is
+a tool, like salt, and the keeper treats it that way.
+
+% ------------------------------------------------------------------
+\section{Structure 2: The Elder's House}
+% ------------------------------------------------------------------
+
+\subsection{Historic Reference: The Longhouse}
+The reference is the early medieval longhouse of northern Europe: one
+long, low building under a single massive thatched roof, its walls of
+stone, earth or wattle-and-daub carried on great timber posts. The
+largest known example stood at Borg, in Lofoten --- an 83-metre Viking
+chieftain's hall, rebuilt today as the Lofotr Viking Museum --- but the
+same form, smaller, housed whole farming families across the north:
+people at one end, animals at the other, and a single open hearth in
+the middle with no chimney, the smoke escaping slowly through the
+thatch. Everything important in the community happened in that one
+room: meals, councils, storytelling, and sleep around the fire.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/longhouse-exterior.jpg}
+  \caption{Reconstructed early medieval longhouse: rough stone walls
+  under a single massive thatched roof, with low arched doorways.
+  Photograph \copyright{} Natur und Mensch Museum, Oldenburg
+  (dauerausstellung.naturundmensch.info); the stone base, the
+  thatch and the low entrances are the direct reference for the
+  Elder's House.}
+  \label{fig:longhouse}
+\end{figure}
+
+\subsection{Appearance in the Game}
+The Elder's House is the biggest building in the village, and the only
+one with stone walls: rough, irregular stones, whitewashed inside,
+carrying a thatched roof so thick and low that its eaves almost touch
+the ground at the gable ends. It stands just north of the central
+campfire, facing the path to the Sacred Tree, so that the Elders can
+see everyone who comes and goes. Its door is low and arched --- a
+visitor must duck to enter, which is the point: nobody storms into the
+Elder's House.
+
+Inside, it is a single hall. A long table runs down the centre, with
+benches on both sides; at the far end, behind the table, is the Elders'
+seat, a high-backed wooden chair carved with the branching pattern of
+the Sacred Tree. The hearth is open in the middle of the floor, as in
+the old longhouses, and the smoke rises through a vent in the thatch.
+Walls are hung with woven cloths dyed with river plants, and with the
+village's records: knotted cords and carved tallies that mark the
+years, the catches, and the days the Tree was petitioned.
+
+\subsection{Function}
+The Elder's House is where the village decides. The Elders meet here,
+the player is received here, and the dialogue that opens or closes the
+road to the Sacred Tree happens here --- it is the setting of the
+branching narrative in Assignment 2. It is also the village's memory:
+the tallies on the walls, the carved chair, the cloths are the only
+written history the village keeps. Gameplay-wise the house is a
+dialogue hub and a safe room: the player returns here to report, to
+rest by the hearth, and to receive the magic words that open the path
+to the Tree. Nothing here is looted; everything here is asked for.
+
+\subsection{Distinctive Items}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{The Elders' chair} --- carved with the Tree's branches;
+  sitting in it is not allowed, and the game says so.
+  \item \textbf{The tally cords} --- knotted cords recording catches,
+  petitions and years; reading them teaches the player the village's
+  history without a single line of forced exposition.
+  \item \textbf{The map of the crater} --- a hide map, drawn in
+  charcoal and berry dye, showing the valley, the river, the abandoned
+  village and the Tree; the player studies it before choosing the
+  road to the Tree or to the river.
+  \item \textbf{The words} --- the magic words the Elder pronounces to
+  open the path to the Tree; the player hears them here first, and
+  must remember them.
+  \item \textbf{The hearth-stone} --- a smooth river stone that sits in
+  the hearth and holds the fire's heat long after the flames die; see
+  below.
+\end{itemize}
+
+\subsection{Evening Light}
+A longhouse at night was lit by its hearth and by rushlights and
+tallow candles --- small, smoky, and never enough to light the whole
+hall, so the far corners stayed dark and the people gathered close to
+the fire. The Elder's House keeps that: the hearth is the only real
+light, and the Elders sit in its circle while the tally cords and the
+cloths hang in shadow. The difference is the hearth-stone. It is a
+river stone carried down from the Sacred Tree's crater, and it holds
+light the way other stones hold heat: by evening it glows faintly
+green-gold, enough to read by, and it never burns out. The hall is lit
+the way the Tree lights the valley --- softly, from one living source.
+
+\subsection{Functional Magic}
+The magic of the Elder's House is memory and permission. The
+hearth-stone stores the Tree's light so the hall can be lit without
+burning the thatch down --- a practical answer to a real danger of
+longhouses, where an open hearth under a straw roof was a constant
+fire risk. The tally cords are knotted with a small binding: when an
+Elder touches a knot, the cord remembers the voice of the person who
+tied it, and the hall can hear, for a moment, the year it records.
+And the door itself is warded, not with a lock but with a threshold
+rule the whole village respects: no one enters the Elder's House
+carrying a drawn weapon, and the ward simply will not let them. All
+three effects exist to do a job --- light without fire, memory without
+writing, peace without guards --- and none of them looks like magic
+from the outside.
+
+% ------------------------------------------------------------------
+\section{Synthesis: Two Buildings, One Village}
+% ------------------------------------------------------------------
+The two buildings are opposites that depend on each other. The Fishing
+Barrack is low, dark, smoky and practical; it stands on the water and
+it feeds people. The Elder's House is high, stone-built and quiet; it
+stands on the path to the Tree and it decides things. The player learns
+the village by moving between them: eat at the pier, ask at the hall.
+That is also how the level is paced --- the barrack is the last
+practical stop before the player leaves the village, and the house is
+the last social stop.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.33\textwidth}p{0.31\textwidth}}
+    \toprule
+    \textbf{} & \textbf{Fishing Barrack} & \textbf{Elder's House} \\
+    \midrule
+    Historic root & \textit{Rorbu}, \textit{hjell} (Lofoten) & Longhouse (early medieval north) \\
+    Material & Wood on stilts, tar, shingle & Stone walls, thatch \\
+    Light & Hearth, fish-oil lamps & Hearth, glowing hearth-stone \\
+    Magic & Cool smoke, drying charm & Light-storing stone, memory knots, threshold ward \\
+    Player learns & The river is failing & The road needs permission \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two structures compared: one feeds the village, the
+  other governs it.}
+  \label{tab:comparison}
+\end{table}
+
+The shared rule, in both buildings, is the one the brief asked for:
+magic enhances a function instead of replacing it. The smoke still
+smokes, the fish still dry in the wind, the hearth still burns and the
+tallies still have to be tied by hand. Magic only removes the failure
+--- rot, fire, forgetting --- that would have broken the building's
+purpose. That is what makes the village feel ancient rather than
+enchanted: the people here solved their problems the old way first,
+and only then asked the Tree for help.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Two buildings carry the worldbuilding of the Elder Village. The Fishing
+Barrack, modelled on the Lofoten \textit{rorbu} and the stockfish
+racks, gives the player food, gear and the first warning that the river
+is wrong; its cool smoke and drying charm show magic as a working tool.
+The Elder's House, modelled on the early medieval longhouse, gives the
+player dialogue, history and the permission to reach the Sacred Tree;
+its hearth-stone, memory knots and threshold ward show magic as law
+and memory. Together they make the village believable: a place that
+catches its own food, remembers its own years, and guards its own road
+to the Tree.
+
+% ------------------------------------------------------------------
+\section{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.5em]
+  \item Lofoten fishing culture and \textit{rorbu} cabins; stockfish
+  and the \textit{hjell} drying racks --- Norwegian Coastal
+  Administration and Lofoten tourist board histories; the dried-cod
+  trade from Bergen, 12th century onwards.
+  \item Lofotr Viking Museum, Borg, Lofoten --- the 83-metre Viking
+  chieftain's longhouse, the largest found in Norway.
+  \item Early medieval longhouse reconstruction, Natur und Mensch
+  Museum, Oldenburg (Figure~\ref{fig:longhouse}).
+  \item Reine, Lofoten Islands, Norway --- photograph of traditional
+  \textit{rorbu} cabins (Figure~\ref{fig:rorbu}), via Tramundi.
+  \item Traditional smokehouse interior, salmon drying (Figure~\ref{fig:smokehouse}),
+  photograph \copyright{} The Nature Conservancy, via Nature United.
+  \item Ale's own work: \textit{The Sylvan Forest} walkthrough and
+  level blockout, Module 12 of this portfolio --- the village, the
+  pier, the Elder's House and the Sacred Tree as designed there.
+\end{itemize}
+
+\end{document}
