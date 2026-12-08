@@ -1,0 +1,646 @@
+% ==================================================================
+%  LEVEL BLOCKOUT — THE SYLVAN FOREST
+%  Module 12: Level Design — GD12, Assignment 2
+%  Game-Design-Portfolio — built from the author's Walkthrough
+%  Document (Assignment 1, The Sylvan Forest). The author has not
+%  sent an Unreal Engine 4 project: this document presents the
+%  blockout layout, the greybox specifications and the build notes
+%  for Unreal Engine 4. No UE4 screenshots are invented and no UE4
+%  project is claimed to exist. The top-down greybox diagrams are
+%  redrawn in TikZ from the author's Inkarnate maps; dimensions are
+%  blockout guidance for the greybox, not measurements from an
+%  engine build.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: forest green, to match the level.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: forest green accent for the Sylvan Forest ---
+\definecolor{accent}{RGB}{34,100,60}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+% Greybox palette
+\definecolor{gbforest}{RGB}{120,170,90}
+\definecolor{gbpath}{RGB}{190,150,100}
+\definecolor{gbwater}{RGB}{110,170,200}
+\definecolor{gbrock}{RGB}{150,150,150}
+\definecolor{gbbuild}{RGB}{200,90,70}
+\definecolor{gbswamp}{RGB}{90,160,140}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 12 --- Level Blockout}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Level Blockout\\[0.2cm]
+\Large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 12: Level Design --- GD12, Assignment 2}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document blocks out \textit{The Sylvan Forest} in
+Unreal Engine 4, from the Walkthrough Document of Assignment 1.
+Every area of the walkthrough --- the Forest, the Village, the
+Abandoned Village, the Tree, the River and the Clear --- is blocked
+out here as a rough top-down greybox layout with basic shapes and
+colours: entrances and exits, key features and blockout volumes,
+spawn points, cover and sightlines, and the way the player is led
+from one area to the next. The level has two branches after the
+village --- the Sacred Tree and the Giant Birds, or the river and
+the jumping section --- and both branches meet again in the final
+boss arena, the Clear.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Level:} \textit{The Sylvan Forest}\\
+\textbf{Based on:} Walkthrough Document (GD12, Assignment 1)\\
+\textbf{Engine:} Unreal Engine 4 (blockout layout, greybox
+specifications and build notes; no UE4 project is included in the
+portfolio)\\
+\textbf{Source:} Built from the author's Walkthrough Document.
+The greybox diagrams are redrawn in TikZ from his Inkarnate maps;
+dimensions are blockout guidance, not measurements from an engine
+build.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+
+\subsection{Blockout Approach}
+
+The blockout follows the brief: rough layout and connections first,
+basic shapes and colours, no polished look. Each area is blocked
+out as a set of greybox volumes --- ground, paths, walls, buildings,
+rocks, water --- with markers for everything the walkthrough asks
+for: loot locations, enemy spawn points, the Elder's position, the
+boss arena and its cover rocks. A character is placed at every
+relevant point to check the scale, as the brief asks.
+
+The walkthrough maps, drawn by the author on Inkarnate, are the
+reference for every layout in this document. The blue arrows on the
+main-area map (Figure~\ref{fig:flow-map}) already show the two
+branches of the level: the direct road to the Sacred Tree, and the
+forced route across the river to the Clear.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/main-area-flow-map.jpg}
+  \caption{The author's main-area map, annotated with the two
+  routes: the direct road to the Sacred Tree (left, north) and the
+  river route to the Forest Clearing (right, east). Map by
+  Alessandro Paparo, made with Inkarnate.}
+  \label{fig:flow-map}
+\end{figure}
+
+\subsection{Scale Conventions}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+    \toprule
+    \textbf{Measure} & \textbf{Blockout value} \\
+    \midrule
+    Player height & 1.8 m (Unreal Mannequin scale). \\
+    Player walk speed & About 6 m/s; the forest paths must feel
+    walkable, not cramped. \\
+    Jump height & About 1.2 m; the flat rock in the Forest and the
+    river stones are jumpable at this height. \\
+    River stone gaps & 1.5--2.5 m, so every jump is possible but
+    must be timed while the elves shoot. \\
+    Boss height & About 10--12 m; the Clear must give him room to
+    charge, rush and jump. \\
+    Boss AoE warning & 3 s charge, red spot on the chest; cover
+    rocks must be within 2--3 s of running distance. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Scale conventions for the greybox. These are blockout
+  guidance for the UE4 build, derived from the walkthrough.}
+  \label{tab:scale}
+\end{table}
+
+\subsection{Level Flow}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=1.1cm,
+    box/.style={rectangle, draw=accent, thick, fill=gbforest!25,
+      minimum width=2.6cm, minimum height=0.9cm, align=center,
+      font=\small},
+    branch/.style={rectangle, draw=accent, thick, fill=loopfill!60,
+      minimum width=2.6cm, minimum height=0.9cm, align=center,
+      font=\small},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}]
+    \node[box] (forest) {The Forest};
+    \node[box, below=of forest] (village) {The Village};
+    \node[branch, below left=of village, xshift=-0.6cm] (tree) {The Tree\\+ Aviary};
+    \node[branch, below right=of village, xshift=0.6cm] (aband) {Abandoned\\Village};
+    \node[branch, below=of aband] (river) {The River};
+    \node[box, below=of river, yshift=-0.4cm] (clear) {The Clear\\(Boss)};
+    \node[box, below=of clear] (cave) {Mountain Cave\\(Exit)};
+    \draw[arrow] (forest) -- (village);
+    \draw[arrow] (village) -- (tree);
+    \draw[arrow] (village) -- (aband);
+    \draw[arrow] (aband) -- (river);
+    \draw[arrow] (river) -- (clear);
+    \draw[arrow] (tree) -- (clear);
+    \draw[arrow] (clear) -- (cave);
+    \node[right=0.2cm of tree, font=\footnotesize, align=left]
+      {if the village\\is saved};
+    \node[left=0.2cm of aband, font=\footnotesize, align=right]
+      {if the village\\is not saved};
+  \end{tikzpicture}
+  \caption{Level flow. The village battle decides the branch: the
+  direct road to the Tree, or the long way through the Abandoned
+  Village and the river. Both branches end in the Clear.}
+  \label{fig:flow}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{The Forest}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gbforest] (0,0) rectangle (10,6);
+    \draw[gbpath, line width=6pt] (5,0) -- (5,1.5) -- (3.5,3)
+      -- (5,4.5) -- (5,6);
+    \draw[gbpath, line width=6pt] (3.5,3) -- (1.5,4.5) -- (1.5,6);
+    \draw[gbpath, line width=6pt] (5,4.5) -- (7.5,5) -- (8.5,6);
+    \node[circle, draw, fill=white, minimum size=0.55cm] at (1.5,1.2) {1};
+    \node[circle, draw, fill=white, minimum size=0.55cm] at (3.2,2.2) {2};
+    \node[circle, draw, fill=white, minimum size=0.55cm] at (4.6,3.2) {3};
+    \node[circle, draw, fill=white, minimum size=0.55cm] at (8.2,4.2) {4};
+    \node[align=center] at (5,0.35) {ENTRANCE\\(start)};
+    \node[align=center] at (5,5.65) {EXIT\\to Village};
+    \node at (8.6,0.5) {Mountains};
+    \node at (1.2,5.6) {Mountains};
+  \end{tikzpicture}
+  \caption{The Forest: greybox layout. Green is forest ground,
+  the brown band is the winding path, and the numbered circles are
+  the four loot locations of the walkthrough.}
+  \label{fig:gb-forest}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 240 m $\times$ 180 m; valley floor
+    surrounded by mountain walls on the north, west and south. \\
+    Entrances / exits & Entrance south (after the starting
+    cutscene); exit east, where the village lights appear in the
+    distance. \\
+    Path & One winding dirt path, 3--4 m wide, with two side
+    branches; every branch rejoins the main path towards the
+    village. \\
+    Key volumes & 1: abandoned wooden barrack (small hut volume);
+    2: assaulted carriage (box + wheels, elf lookout on top);
+    3: flat rock, raised 2 m, reached by a jumping section;
+    4: abandoned tavern (hut volume, one dwarf guard). \\
+    Enemies & Corrupted Elves spawn from the tree line; Corrupted
+    Dwarves spawn from the ground near the loot spots. \\
+    Player guidance & Village lights and voices to the east;
+    midday light, warm atmosphere at the village end. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Forest: blockout specification.}
+  \label{tab:gb-forest}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Village}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gbforest] (0,0) rectangle (10,6);
+    \fill[gbpath!60] (1.5,0.5) rectangle (8.5,5.5);
+    \draw[gbpath, line width=5pt] (5,0.5) -- (5,5.5);
+    \fill[gbbuild] (4.2,4.6) rectangle (5.8,5.4);
+    \fill[gbbuild] (3.0,3.2) rectangle (4.0,4.0);
+    \fill[gbbuild] (6.0,3.2) rectangle (7.0,4.0);
+    \fill[gbbuild] (3.0,1.8) rectangle (4.0,2.6);
+    \fill[gbbuild] (6.0,1.8) rectangle (7.0,2.6);
+    \fill[yellow!70!orange] (5,3.3) circle (0.35);
+    \draw (5,3.3) circle (0.5);
+    \node at (5,5.0) {\scriptsize Elder's house};
+    \node at (5,3.3) {};
+    \node at (5,2.2) {\scriptsize campfire};
+    \draw[red, thick, -{Stealth[length=2mm]}] (1.0,3.0) -- (2.2,3.0);
+    \draw[red, thick, -{Stealth[length=2mm]}] (9.0,3.0) -- (7.8,3.0);
+    \node[red] at (1.0,2.5) {\scriptsize Spawn 1};
+    \node[red] at (9.0,2.5) {\scriptsize Spawn 2};
+    \node[align=center] at (5,0.25) {ENTRANCE (forest)};
+    \node[align=center] at (5,5.8) {EXIT (Sacred Tree)};
+    \node[circle, draw, fill=white, minimum size=0.5cm] at (5,4.3) {E};
+    \node at (8.9,0.8) {\scriptsize pier};
+  \end{tikzpicture}
+  \caption{The Village: greybox layout. Red squares are the
+  buildings (the Elder's house is the larger one to the north),
+  the yellow circle is the campfire, and the red arrows are the
+  two enemy spawn points. E marks the Elder's position on the
+  stone path.}
+  \label{fig:gb-village}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 90 m $\times$ 70 m; flat village ground,
+    mountains to the south, forest and mountains to the
+    north-west, crystalline river to the east. \\
+    Entrances / exits & Entrance south from the forest, guarded
+    by two guards; exit north towards the Sacred Tree (locked by
+    a blue magic wall if the village is not saved). \\
+    Key volumes & Five small wooden houses with thatched roofs;
+    Elder's house larger, stone walls, thatched roof; campfire
+    in the centre; vegetable plots south; fishing pier and
+    wooden barracks east. \\
+    Battle & Two spawn points in the trees, west and east. Spawn
+    1: 3 waves of 2 Elves and 3 Dwarves. Spawn 2: 3 waves ---
+    2 Dwarves, then 2 Elves, then 2 Elves. Fail state: more than
+    5 villagers killed. The two guards join the fight. \\
+    Player guidance & The Sacred Tree is visible to the north
+    from anywhere in the village; the stone path leads the eye
+    from the entrance to the Elder's house. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Village: blockout specification.}
+  \label{tab:gb-village}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Abandoned Village}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gbforest] (0,0) rectangle (10,6);
+    \fill[gbswamp] (5,3) ellipse (2.2 and 1.4);
+    \node at (5,3) {swamp};
+    \draw[gbrock, line width=3pt] (1.2,4.2) -- (2.6,4.2) -- (2.6,3.2);
+    \draw[gbrock, line width=3pt] (7.4,4.2) -- (8.8,4.2) -- (8.8,3.2);
+    \node at (1.9,4.7) {Ruin 1};
+    \node at (8.1,4.7) {Ruin 2};
+    \fill[brown!60] (4.5,5.2) rectangle (5.5,5.8);
+    \node at (5,5.5) {\scriptsize tent};
+    \node[circle, draw, fill=white, minimum size=0.55cm] at (5,4.9) {3};
+    \node[align=center] at (5,0.35) {ENTRANCE (Elder Village)};
+    \node[align=center] at (9.6,3) {river};
+    \node[align=center] at (5,5.95) {EXIT (Sacred Tree)};
+    \node at (0.6,3) {\scriptsize rock wall};
+  \end{tikzpicture}
+  \caption{The Abandoned Village: greybox layout. The green
+  ellipse is the smelly swamp in the centre, the grey lines are
+  the two stone ruins, and the brown square at the north is the
+  old tent with the dwarf enchanted helm.}
+  \label{fig:gb-abandoned}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 70 m $\times$ 55 m; foggy, obscure and
+    mysterious; afternoon light. \\
+    Entrances / exits & Entrance south from the Elder Village;
+    exit north to the Sacred Tree (opened by the Elder's magic
+    words, only if the village was saved); exit east towards the
+    river; west blocked by a high rock wall. \\
+    Key volumes & Central swamp (animated, green, bubbles and
+    sounds); two stone ruins with loot chests; old tent at the
+    north with the dwarf enchanted helm on a table. \\
+    Trigger & Collecting the helm spawns 3 enemy dwarves right
+    outside the tent. \\
+    Companion & If the village was saved, an Elder walks with
+    the player and opens the north gate. \\
+    Player guidance & The Sacred Tree stands over the valley to
+    the north and is visible above the fog; giant birds fly
+    overhead. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Abandoned Village: blockout specification.}
+  \label{tab:gb-abandoned}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Tree}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gbforest] (0,0) rectangle (10,6);
+    \fill[green!60!brown] (5,3) ellipse (3.2 and 2.2);
+    \node at (5,3) {hill};
+    \fill[brown!70] (4.7,2.2) rectangle (5.3,4.2);
+    \node at (5,3.2) {\scriptsize Tree};
+    \draw[accent, line width=2pt] (3.5,0.8) -- (6.5,0.8);
+    \node at (5,0.45) {gate (opened by the Elder)};
+    \node[align=center] at (5,5.7) {EXIT\\to the Aviary};
+    \node[align=center] at (1.0,3) {West\\mountains};
+    \node[align=center] at (9.0,3) {East\\forest, river};
+  \end{tikzpicture}
+  \caption{The Tree: greybox layout. The hill dominates the
+  valley, the giant tree stands at its centre, the gate at the
+  south is opened by the Elder, and the path to the Gigantic
+  Aviary leaves to the north.}
+  \label{fig:gb-tree}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 60 m $\times$ 60 m hill; the tree is the
+    tallest volume in the level, visible from the village and
+    the Abandoned Village. \\
+    Entrances / exits & Entrance south through the gate; exit
+    north to the Gigantic Aviary, following the giant birds. \\
+    Key volumes & Giant glowing tree (fluorescent light, bright
+    colours); buff trigger at the foot of the tree; aviary nest
+    volumes to the north. \\
+    Sequence & Cutscene of the tree; player reaches the tree
+    (buff gain, small cinematic); player follows the birds to
+    the nest; cutscene: player jumps on the bird and flies away. \\
+    Player choice & After the buffs, the player may walk back to
+    the Abandoned Village instead of flying, to avoid a gameplay
+    cut. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Tree: blockout specification.}
+  \label{tab:gb-tree}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The River}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/river-map.jpg}
+  \caption{The River: the author's top-down map of the crossing,
+  used here as the blockout reference. The jumping section is a
+  line of stones across the river; the red marks show the enemy
+  elf spawns and the enemy dwarves, and the wooden barrel (HP)
+  waits on the far bank. Map by Alessandro Paparo, made with
+  Inkarnate.}
+  \label{fig:river-ref}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gbforest] (0,0) rectangle (10,6);
+    \fill[gbwater] (4.2,0) rectangle (5.8,6);
+    \node[rotate=90] at (5,5.5) {river};
+    \fill[gbrock] (4.4,4.6) ellipse (0.5 and 0.35);
+    \fill[gbrock] (5.2,3.8) ellipse (0.5 and 0.35);
+    \fill[gbrock] (4.5,3.0) ellipse (0.5 and 0.35);
+    \fill[gbrock] (5.4,2.2) ellipse (0.5 and 0.35);
+    \fill[gbrock] (4.7,1.4) ellipse (0.5 and 0.35);
+    \node at (5,4.1) {\scriptsize 1};
+    \draw[red, thick] (3.2,4.2) -- (4.2,4.2);
+    \node[red] at (2.6,4.5) {\scriptsize bridge (cut)};
+    \node[red] at (2.2,2.0) {x elves};
+    \node[red] at (2.2,1.5) {o dwarves};
+    \fill[brown!60] (6.3,1.0) rectangle (6.8,1.5);
+    \node at (6.55,0.7) {\scriptsize barrel (HP)};
+    \node[align=center] at (2.0,5.5) {ENTRANCE\\(Abandoned Village)};
+    \node[align=center] at (8.0,0.6) {EXIT\\to the Clear};
+  \end{tikzpicture}
+  \caption{The River: greybox layout. The blue band is the river,
+  the grey ellipses are the jumping stones, the red marks are the
+  cut rope bridge and the enemy spawns, and the brown square is
+  the wooden barrel with life points on the far bank.}
+  \label{fig:gb-river}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 120 m $\times$ 80 m; foggy, sun obscured
+    by fog, creepy sounds. \\
+    Entrances / exits & Entrance west from the Abandoned
+    Village, guarded by 2 elves; exit east, the path clearing
+    towards the Clear. \\
+    Key volumes & River 12--15 m wide, running north to south;
+    cut rope bridge (two broken ends); 5--6 jumping stones,
+    gaps of 1.5--2.5 m; wooden barrel (HP) on the far bank. \\
+    Sequence & Cinematic: 2 dwarves cut the rope bridge. The
+    player defeats them, then takes the jumping section. During
+    the jumps, 2 elves spawn and shoot at the player. Falling
+    in the water restarts the section from the beginning. \\
+    Player guidance & After the crossing, no more enemies; the
+    path visibly clears of trees towards the Clear. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The River: blockout specification.}
+  \label{tab:gb-river}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Clear}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.85,
+    every node/.style={font=\footnotesize}]
+    \fill[gray!30] (0,0) rectangle (10,6);
+    \fill[gbrock] (2.0,4.6) circle (0.55);
+    \fill[gbrock] (5.0,5.0) circle (0.7);
+    \fill[gbrock] (8.0,4.4) circle (0.55);
+    \fill[gbrock] (3.0,1.2) circle (0.6);
+    \fill[gbrock] (7.0,1.0) circle (0.6);
+    \node at (2.0,4.6) {\scriptsize rock};
+    \node at (5.0,5.0) {\scriptsize rock};
+    \node at (8.0,4.4) {\scriptsize rock};
+    \node at (3.0,1.2) {\scriptsize rock};
+    \node at (7.0,1.0) {\scriptsize rock};
+    \fill[red!70] (5,2.8) circle (0.8);
+    \node[white] at (5,2.8) {BOSS};
+    \node[red] at (1.0,5.4) {elves};
+    \node[red] at (9.0,5.4) {elves};
+    \node[red] at (5,0.5) {dwarves};
+    \node[align=center] at (0.6,3) {West\\entrance};
+    \node[align=center] at (9.4,3) {East\\cave exit};
+    \node at (5,5.8) {North: mountains, cave entrance};
+  \end{tikzpicture}
+  \caption{The Clear: greybox layout of the boss arena. The red
+  circle is the boss spawn at the centre; the grey circles are
+  the cover rocks the player hides behind during the AoE attack;
+  elves spawn on the left and right borders, dwarves from the
+  ground. One entrance from the west, one exit to the east cave.}
+  \label{fig:gb-clear}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Blockout item} & \textbf{Specification} \\
+    \midrule
+    Area size & About 140 m $\times$ 110 m; open, flat, rocky,
+    lunar landscape; lower altitude, sides closed by rocks;
+    sunset light, red and warm colours. \\
+    Entrances / exits & Entrance west (from the forest path, or
+    by giant bird, dropped in the centre); exit east into a big
+    cave. The boss closes the west entrance with falling rock,
+    so the fight is restricted to the arena. \\
+    Key volumes & 5--6 large cover rocks, tall enough to hide
+    behind during the AoE; destructible rocks in the boss's
+    charge path; cave mouth to the north-east. \\
+    Boss attacks & AoE (3 s charge, red chest spot, dodge or
+    hide); Charged attack after 3/4 life (AoE, then 5 s power
+    up, then rush --- rocks in the way break); Short-range bite
+    (2 m); Jumping attack (20 m, circular shockwave); Weak
+    point: 7 s rest after every AoE, attack the red chest spot. \\
+    Spawns & Dwarves from the terrain every 2 minutes, groups
+    of 3. Elves on the borders, 2 groups of 2 (left and right),
+    4 in total per spawn. \\
+    Phase changes & 3/4 life: Charged Attack. Half life: 2
+    jumping attacks in sequence. 1/4 life: jumping attack that
+    destroys random parts of the arena floor. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Clear: blockout specification.}
+  \label{tab:gb-clear}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Branching and Triggers}
+% ------------------------------------------------------------------
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+    \toprule
+    \textbf{Trigger} & \textbf{Branch A: village saved} &
+    \textbf{Branch B: village not saved} \\
+    \midrule
+    Village battle & Fewer than 5 villagers killed &
+    5 or more villagers killed. \\
+    After the battle & Elder opens the direct road to the
+    Sacred Tree & Elders point to the meeting clear; the Tree
+    path is locked by a blue magic wall. \\
+    Route & Abandoned Village $\rightarrow$ Elder opens the
+    gate $\rightarrow$ Tree buffs $\rightarrow$ Aviary
+    $\rightarrow$ bird flight to the Clear &
+    Abandoned Village $\rightarrow$ defeat 2 elves
+    $\rightarrow$ River jumping section $\rightarrow$ path to
+    the Clear. \\
+    Arrival at the Clear & Bird drops the player in the centre;
+    friends are not there yet & Player walks in from the west;
+    the Clear is empty. \\
+    Ending & Same boss fight, friends arrive, all enter the
+    cave together & Same boss fight, friends arrive, all enter
+    the cave together. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two branches of the level and how they rejoin.}
+  \label{tab:branches}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Build Notes for Unreal Engine 4}
+% ------------------------------------------------------------------
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Greybox first.} Block out every area with BSP
+  brushes and basic static meshes before any detail work: ground
+  planes, mountain walls, path splines, building boxes, the
+  swamp volume, the river spline, the jumping stones and the
+  cover rocks. Check lines of sight from the player's entrance
+  to each exit, as the brief asks.
+  \item \textbf{Scale check.} Place the Unreal Mannequin at the
+  forest entrance, at the village campfire, on the flat rock, on
+  each river stone, and in the centre of the Clear, to check the
+  scale of every volume against the player.
+  \item \textbf{Lighting passes.} Midday in the Forest, early
+  afternoon in the Village, foggy afternoon in the Abandoned
+  Village and at the River, fluorescent glow at the Tree,
+  sunset red and warm colours in the Clear. Fog and
+  post-processing volumes carry most of the mood change between
+  areas.
+  \item \textbf{Triggers.} One trigger per branch decision (the
+  village battle result), one trigger for the helm in the tent
+  (3 dwarves), one trigger for the bridge cinematic at the river,
+  and the boss phase triggers at 3/4, 1/2 and 1/4 of the boss's
+  life.
+  \item \textbf{What is not here.} The UE4 project itself is not
+  part of this portfolio folder: this document is the blockout
+  layout and the build notes, so that the level can be blocked
+  out in Unreal Engine 4 from the walkthrough. No UE4
+  screenshots are included, because none were produced.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+
+The blockout shows that the whole level can be built from six rough
+greybox areas and one decision. The Forest teaches the player to
+explore and to loot; the Village tests whether the player protects
+the villagers; the Abandoned Village and the River are the price of
+failing that test; the Tree and the Aviary are its reward; and the
+Clear is where both routes end, in a boss arena designed around
+cover rocks, a three-second warning, and a seven-second weak point.
+Blocked out this way --- basic shapes, clear entrances and exits,
+spawn points and sightlines marked on every map --- the level is
+ready to be built in Unreal Engine 4 without losing any of the
+walkthrough's design.
+
+\end{document}
