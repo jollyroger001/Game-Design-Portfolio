@@ -1,33 +1,75 @@
-\documentclass[10pt,a4paper]{article}
+% Action Systems Deconstruction: Sekiro: Shadows Die Twice
+% Module 05 — Advanced Design Systems (GD05)
+% Game-Design-Portfolio, jollyroger001
+%
+% Author's original LaTeX, restyled to the shared portfolio template
+% (First Level Analysis: God of War (2018)): same title block, headers,
+% table of contents, abstract and conclusion. Content is the author's;
+% only the structure and layout were aligned.
+% Compile on Overleaf with pdfLaTeX.
+% Images are in Assets/ next to this file.
+%
+\documentclass[11pt,a4paper]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-\usepackage{geometry}
-\geometry{a4paper, margin=1in}
-\usepackage{xcolor}
-\usepackage{titlesec}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
 \usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
 
-% Palette Colori Sekiro
+% Palette Colori Sekiro (per-assignment accent, as in the template)
+\definecolor{accent}{HTML}{D35400}
 \definecolor{ashinaorange}{HTML}{D35400}
 \definecolor{shadowblack}{HTML}{1A1A1A}
 \definecolor{textgrey}{HTML}{4D4D4D}
 
-\titleformat{\section}{\color{ashinaorange}\normalfont\Large\bfseries}{\thesection}{1em}{}[\titlerule]
-\titleformat{\subsection}{\color{shadowblack}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{GD05 --- Action Systems Deconstruction}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Sekiro: Shadows Die Twice\\[0.2cm]
+\Large Action Systems Deconstruction\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 05: Advanced Design Systems --- GD05}
+\date{February 2026 --- restyled December 2026}
 
 \begin{document}
 
-\begin{flushright}
-    \textcolor{ashinaorange}{\Huge \textbf{Sekiro: Shadows Die Twice}} \\
-    \textcolor{textgrey}{\Large \textbf{Action Systems Deconstruction}} \\
-    \vspace{0.5cm}
-    \textbf{Alessandro Paparo} \\
-    February 2026
-\end{flushright}
+\maketitle
 
-\vspace{1cm}
+\begin{abstract}
+\noindent This is a deconstruction of the action systems of
+\textit{Sekiro: Shadows Die Twice}: the Posture system that replaces
+health depletion as the heart of combat, the Resurrection mechanic
+that turns death into a tactical resource, the Shinobi Arts
+progression, and the four endings that give the game its meta layer.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Sekiro: Shadows Die Twice} (2019)\\
+\textbf{Analysis level:} Action systems deconstruction\\
+\textbf{Source:} Author's original LaTeX, restyled to the shared
+portfolio template.
+
+\tableofcontents
+\vspace{0.5cm}
 
 \section{Introduction and Representation}
 Directed by Hidetaka Miyazaki, Sekiro is a third-person action-adventure with deep RPG elements. The player takes the role of the \textbf{"One-Armed Wolf"}, a shinobi on a quest to rescue his young lord and seek revenge.
@@ -74,5 +116,8 @@ Progression is handled via \textbf{5 Skill Trees} and Prosthetic Tools.
 
 \section{Meta: The Path of the Wolf}
 Sekiro features \textbf{4 distinct endings} (Shura, Immortal Severance, Purification, Return) based on player choices, incentivizing New Game Plus cycles where difficulty increases exponentially.
+
+\section{Conclusion}
+At its core, \textit{Sekiro} is a game about rhythm, not attrition: the Posture system makes every deflection a decision, Resurrection turns death into a resource, and the Shinobi Arts give the player the tools to master both. The four endings are the reward for that mastery --- the same journey, played four different ways, at a difficulty that keeps rising.
 
 \end{document}
