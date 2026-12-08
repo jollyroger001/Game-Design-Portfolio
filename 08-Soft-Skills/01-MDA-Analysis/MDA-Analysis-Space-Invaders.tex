@@ -1,0 +1,238 @@
+% ==================================================================
+%  MDA Breakdown — Space Invaders (IMPROVED REWRITE)
+%
+%  Module 08: Soft Skills — GD08 Assignment 1 (MDA Analysis)
+%
+%  At Alessandro Paparo's explicit request (8 December 2026 — "rifarlo
+%  anche da capo, cioè miglioralo in tutto"), this document is a
+%  complete professional rewrite of his original "GD08 MDA Breakdown"
+%  (GD08_MDA.pages, created 25 May 2022). It starts from HIS three
+%  observations and develops them properly:
+%    (1) Mechanics — the aliens move together, die with one shot,
+%        the player can shoot, the shelters wear out, and being hit
+%        by an alien means death.
+%    (2) Dynamics — the player targets the lowest enemies first,
+%        because the game ends when an alien touches the bottom; a
+%        behaviour no rule writes down, created by the defeat
+%        conditions and the alien movement.
+%    (3) Aesthetics — a pastime and a challenge, with a score ranking
+%        in every match.
+%  Added by the rewrite (not in the original): abstract, introduction
+%  to the MDA framework with its reference (Hunicke, LeBlanc & Zubek,
+%  2004 — the paper the brief asked to read), full development of the
+%  three MDA layers, the Mechanics → Dynamics → Aesthetics table,
+%  conclusion and references. All game facts are the real mechanics
+%  of Space Invaders (Taito, 1978): 55 aliens in 5 rows of 11,
+%  10/20/30 points by row, mystery ship worth 50–300 points, one
+%  player bullet on screen at a time, four destructible shelters,
+%  formation speed rising as aliens are destroyed, extra life at
+%  1,500 points, game over when an alien reaches the bottom.
+%
+%  The faithful rebuild of the author's original 165 words is kept
+%  untouched in this folder as
+%  MDA-Analysis-Space-Invaders-faithful.tex/.pdf.
+%  Images are the author's own, from his original document.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 08 --- MDA Analysis: Space Invaders}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries MDA Breakdown\\[0.2cm]
+\Large Space Invaders --- MDA Framework\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 08: Soft Skills --- GD08}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Space Invaders} (Taito, 1978) is one of the purest examples of the MDA framework in action: a handful of simple rules produces a game that grows more tense with every shot fired, and that tension is the whole experience. This analysis breaks the game down into its Mechanics --- a single cannon, a marching formation of 55 aliens, four destructible shelters and a mystery ship ---, its Dynamics --- the behaviours those rules create when they run, from targeting the lowest aliens first to the famous acceleration of the formation ---, and its Aesthetics --- the challenge, the sensation of the quickening march, and the simple pleasure of one more game. The result shows why the game still works: nothing in it is complicated, but everything in it is connected.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Space Invaders} (Taito, 1978), designed by Tomohiro Nishikado\\
+\textbf{Analysis level:} MDA Framework --- Mechanics, Dynamics, Aesthetics\\
+\textbf{Source:} Author's original document (GD08\_MDA.pages, ``GD08 MDA Breakdown'', 25 May 2022), rebuilt from scratch in \LaTeX{} and improved at the author's request, December 2026.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction: The MDA Framework}
+% ------------------------------------------------------------------
+
+The MDA framework --- Mechanics, Dynamics, Aesthetics --- was proposed by Robin Hunicke, Marc LeBlanc and Robert Zubek as a formal way to talk about games \cite{mda}. Its central idea is that a game is not one thing but three, seen from two opposite directions.
+
+Mechanics are the rules: the components, the actions the player can take, and the systems that decide what happens. Dynamics are what happens when those rules run: the behaviour of the system over time, and the strategies the player develops in response. Aesthetics are what the player feels: the emotional responses the game is designed to produce. The designer works from mechanics towards aesthetics, building rules in the hope of creating a feeling; the player works in the opposite direction, experiencing the feeling first and only later understanding the rules behind it. \textit{Space Invaders} is an ideal case for this lens: it has almost nothing in it --- one cannon, one formation, four shelters --- yet the feeling it produces is unmistakable, and it comes entirely from how those few rules interact.
+
+% ------------------------------------------------------------------
+\section{The Game}
+% ------------------------------------------------------------------
+
+\textit{Space Invaders} was released by Taito in Japan in 1978, designed and programmed by Tomohiro Nishikado. The player controls a laser cannon that slides left and right along the bottom of the screen, defending Earth against a descending formation of aliens. The premise is minimal and the presentation is minimal too: white sprites on a black field, a four-note bass figure that repeats for the whole game, and a score at the top of the screen.
+
+The formation holds 55 aliens in five rows of eleven. It marches sideways across the screen, and every time it reaches an edge it steps down one line and reverses direction. The game ends in one of two ways: the player loses all lives, or a single alien reaches the bottom of the screen.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{Assets/space-invaders-gameplay.jpg}
+  \caption{Space Invaders gameplay: the alien formation, the green shelters and the player's cannon at the bottom. Screenshot \textcopyright{} Taito (1978), from the author's original document.}
+  \label{fig:gameplay}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Mechanics}
+% ------------------------------------------------------------------
+
+The rules of \textit{Space Invaders} can be listed in a few lines, and that is the point: the design is a small set of rules with no exceptions.
+
+\subsection{The formation}
+
+The 55 aliens move together as a single body. They advance sideways at a fixed step, drop one line when they touch the edge of the screen, and march on in the opposite direction. Each alien is destroyed by a single shot. The rows are worth different points: the bottom two rows are worth 10 points each, the middle two rows 20, and the top row 30. As the formation is destroyed, the survivors move faster --- in the original hardware this happened because the processor had fewer sprites to draw, and the game kept the effect because it made the game better.
+
+\subsection{The cannon}
+
+The player moves the cannon left and right and fires upward. Only one player bullet can be on the screen at a time: the next shot cannot be fired until the current one has hit something or left the top of the screen. The cannon has three lives. A life is lost when the cannon is hit by an alien bomb, and the game ends immediately, whatever lives remain, if any alien reaches the bottom of the screen.
+
+\subsection{The shelters}
+
+Four green shelters stand between the cannon and the formation. They are the only cover in the game, and they wear out: every hit, from an alien bomb above or from the player's own shot below, eats a piece of them away. They protect the player, but they are a resource that is consumed by being used.
+
+\subsection{The mystery ship}
+
+At intervals a red mystery ship --- the UFO --- crosses the top of the screen. Shooting it is worth 50, 100, 150 or 300 points, depending on how many shots the player has fired in that wave: the 23rd shot, and then every 15th shot after it, is worth the full 300 --- a secret the game never explains, and one that expert players learned to count for.
+
+\subsection{Score and lives}
+
+Points are the game's memory. Every alien destroyed and every mystery ship hit adds to the score, and the score is ranked at the end of every match. Reaching 1,500 points awards an extra life. Clearing a whole formation starts a new, faster wave, slightly lower on the screen, so the game never truly ends --- it only gets harder.
+
+% ------------------------------------------------------------------
+\section{Dynamics}
+% ------------------------------------------------------------------
+
+Dynamics are what the rules do when they run. None of the behaviours in this section is written in any rule; each one is a consequence of the rules working together.
+
+\subsection{Targeting the lowest aliens first}
+
+The most important dynamic in the game is also the simplest. The player will try to hit the lowest enemies first, because the game ends when an alien touches the bottom of the screen. Nothing forces this choice --- no rule says which alien to shoot --- but the defeat condition and the downward movement of the formation together make it the only sensible one. The player reads the formation not as 55 targets but as a descending wall, and the bottom row becomes the front line.
+
+\subsection{The quickening march}
+
+As the player destroys aliens, the formation moves faster and the four-note bass figure that accompanies it plays faster with it. The game therefore gets harder precisely because the player is succeeding: every kill removes one enemy but speeds up all the rest. The last few aliens move at a sprint, and the end of a wave --- when the player should feel safest --- is the most dangerous moment in the game. This rising tempo is the game's difficulty curve, and it needs no settings or levels: it is built into the act of playing well.
+
+\subsection{Shelter erosion and the cover trade-off}
+
+The shelters create a constant negotiation. Hiding behind them keeps the cannon safe, but every alien bomb chews a hole in the cover, and the player's own shots fired from underneath chew holes from below. The player is therefore always deciding how much cover to spend, and where.
+
+\subsection{One bullet, one decision}
+
+Because only one player bullet can exist at a time, every shot is a commitment. A missed shot is not free: while the bullet is travelling, the cannon cannot fire again, and the formation keeps marching. The player learns to wait for the shot that matters instead of firing constantly. The same rule turns the mystery ship into a genuine risk: the bullet spent chasing 300 points is a bullet that cannot be spent stopping the alien about to reach the bottom.
+
+\subsection{The UFO gamble}
+
+The mystery ship adds a second game on top of the first. It is worth far more than any alien, but it is far away, it moves fast, and shooting at it costs the one bullet the player has. Chasing it is a bet: points and pride against safety. Because its value depends on the shot count, experienced players turn the bet into arithmetic, counting shots so that the decisive one lands on the ship. The game never explains any of this. The depth is there for players who look for it, and invisible to players who do not.
+
+% ------------------------------------------------------------------
+\section{Aesthetics}
+% ------------------------------------------------------------------
+
+Hunicke, LeBlanc and Zubek list eight kinds of aesthetic experience a game can offer --- sensation, fantasy, narrative, challenge, fellowship, discovery, expression and submission \cite{mda}. \textit{Space Invaders} delivers mainly three of them, and delivers them with unusual purity.
+
+\subsection{Challenge}
+
+Challenge is the game's dominant aesthetic. The threat is always visible, always approaching, and always faster than it was a minute ago. The player is never safe: the formation never stops, the bombs never stop, and the only way to survive is to play better. The score ranking at the end of every match turns that challenge into a comparison --- against the machine, against the previous game, and against whoever played before. The ranking is the reason a lost game is immediately followed by another one.
+
+\subsection{Sensation}
+
+Sensation is the sound and the movement. The four-note bass figure is the game's heartbeat: slow and almost calm at the start of a wave, fast and urgent by the end, it tells the player how much danger they are in without a single word. The aliens' two-frame walk, the flash of a shot, the crumbling of a shelter --- the whole screen communicates through rhythm and motion, and the acceleration of the march is felt in the body before it is understood in the mind.
+
+\subsection{Submission}
+
+Submission is the pleasure of the pastime itself: a game that asks nothing of the player except to play it, and that can be picked up and put down in minutes. \textit{Space Invaders} has no story to follow and no world to learn. Its fantasy --- defending Earth --- is a single sentence, and its narrative is the wave itself. That simplicity is why the game works as a pastime: it is always the same game, and it is never the same game twice.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.13\textwidth]{Assets/space-invaders-alien.png}
+  \caption{Space Invaders alien sprite, from the author's original document. Screenshot \textcopyright{} Taito (1978).}
+  \label{fig:alien}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Mechanics, Dynamics and Aesthetics: The Map}
+% ------------------------------------------------------------------
+
+Table \ref{tab:mda} brings the three layers together. Each row starts from one rule, follows the behaviour that rule creates in play, and ends with the feeling that behaviour produces. Read from left to right it is the designer's view; read from right to left it is the player's.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{p{0.28\textwidth}p{0.32\textwidth}p{0.30\textwidth}}
+    \toprule
+    \textbf{Mechanics} & \textbf{Dynamics} & \textbf{Aesthetics} \\
+    \midrule
+    The formation marches sideways and steps down at each edge; the game ends if an alien reaches the bottom. & The player targets the lowest aliens first and reads the formation as a descending wall. & Challenge: a visible, approaching threat that must be stopped. \\
+    \midrule
+    Aliens die with one shot; the formation speeds up as aliens are destroyed; the bass figure quickens with it. & Success makes the game harder; the last aliens move at a sprint and the end of a wave is the most dangerous moment. & Sensation and challenge: rising tempo felt as urgency. \\
+    \midrule
+    Only one player bullet can be on screen at a time. & Every shot is a commitment; the player waits for the shot that matters and leads the formation. & Challenge: discipline and timing under pressure. \\
+    \midrule
+    Four shelters wear out from hits above and below. & The player negotiates how much cover to spend and where; a hole in the wrong place leaves the cannon exposed. & Challenge: constant trade-off between safety and firepower. \\
+    \midrule
+    The mystery ship crosses the top, worth 50--300 points by shot count. & The player bets the one available bullet on a distant, fast target; experts count shots for 300 points. & Challenge and discovery: a hidden depth for players who look for it. \\
+    \midrule
+    Score is ranked at the end of every match; 1,500 points awards an extra life. & The player replays to beat the last score and to earn the extra life. & Submission and challenge: one more game, every time. \\
+    \bottomrule
+  \end{tabular}
+  \caption{How each mechanic of Space Invaders produces a dynamic, and how each dynamic produces an aesthetic experience.}
+  \label{tab:mda}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+
+\textit{Space Invaders} is a demonstration of what the MDA framework was made to describe. Its mechanics could be written on a single page: one cannon, one bullet at a time, 55 aliens in formation, four shelters that wear out, a mystery ship, and a score. Nothing in that list is remarkable on its own. What is remarkable is what happens when the list runs: the formation that speeds up as it is destroyed, the player who learns to shoot the lowest alien first without ever being told to, the shelters that disappear exactly because they were useful, the single bullet that makes every shot a decision.
+
+The game is still played, almost fifty years later, because that chain has no weak link. The mechanics are simple enough to learn in a minute, the dynamics they create are deep enough to reward years of play, and the aesthetics --- challenge, sensation, and the pleasure of one more game --- are their direct result. The lesson is general: a game does not need many rules. It needs rules that talk to each other.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{mda} Hunicke, R., LeBlanc, M. \& Zubek, R. (2004). \textit{MDA: A Formal Approach to Game Design and Game Research}. Proceedings of the AAAI Workshop on Challenges in Game AI, San Jose, CA.
+\bibitem{taito} Taito Corporation (1978). \textit{Space Invaders}. Arcade game. Designed by Tomohiro Nishikado.
+\end{thebibliography}
+
+\end{document}

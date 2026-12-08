@@ -1,0 +1,112 @@
+% ==================================================================
+%  MDA Breakdown — Space Invaders
+%
+%  Module 08: Soft Skills — GD08 Assignment 1 (MDA Analysis)
+%  The author's own document (GD08_MDA.pages, "GD08 MDA Breakdown",
+%  Alessandro Paparo; file created 25 May 2022), rebuilt from scratch
+%  in LaTeX in the shared portfolio template. Text, order and
+%  structure are the author's own, unchanged; only the layout follows
+%  the template (title block, header/footer, table of contents,
+%  figures with captions). The original is in English.
+%  Images are the author's own, taken from his original document.
+%
+%  CORRECTIONS (typo level only, as in the module 07 precedent):
+%  1. "..., But it is a result..." -> "..., but it is a result..."
+%     (capital B mid-sentence in the original).
+%  2. "...in every matches.*" -> "...in every match."
+%     (grammar slip in the original; the trailing "*" has no
+%     footnote in the original file, so it was removed).
+%  3. No other wording changed.
+%
+%  NOT ADDED (flagged as missing, not invented):
+%  - No abstract: the original has no summary sentence.
+%  - No conclusion: the original ends with the Aesthetics section.
+%  - No table: the original has none.
+%  - No MDA reference list: the brief asked to read "MDA — A Formal
+%    Approach to Game Design and Game Research" (Hunicke, LeBlanc,
+%    Zubek), but the original cites no sources.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 08 --- MDA Analysis: Space Invaders}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries MDA Breakdown\\[0.2cm]
+\Large Space Invaders --- MDA Framework\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 08: Soft Skills --- GD08}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Space Invaders} (Taito, 1978)\\
+\textbf{Analysis level:} MDA Framework --- Mechanics, Dynamics, Aesthetics\\
+\textbf{Source:} Author's original document, rebuilt from scratch in \LaTeX{}.
+
+\tableofcontents
+\vspace{0.5cm}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/space-invaders-gameplay.jpg}
+  \caption{Space Invaders gameplay: the alien formation, the green shelters and the player's cannon at the bottom. Screenshot \textcopyright{} Taito (1978), from the author's original document.}
+  \label{fig:gameplay}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.13\textwidth]{Assets/space-invaders-alien.png}
+  \caption{Space Invaders alien sprite, from the author's original document.}
+  \label{fig:alien}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{RULES (MECHANICS)}
+% ------------------------------------------------------------------
+
+In SPACE INVADERS, the fact that aliens all move together and that they can be killed with one shot, but also the ability to shoot, the shelters that wear out and the rule that if the player is hit by one of the aliens, the player dies, these are all game mechanics.
+
+% ------------------------------------------------------------------
+\section{GAMEPLAY (DYNAMICS)}
+% ------------------------------------------------------------------
+
+Taking a simple example, a typical dynamic in Space Invaders is that the player will try to hit the enemies below first, because the game ends when an alien touches the bottom of the screen.
+
+This behavior is not written in any of the rules (there is nothing that forces the player to hit an alien or another), but it is a result of some basic rules (conditions of defeat + movement of aliens), so it is a dynamic that is created from some basic mechanics.
+
+% ------------------------------------------------------------------
+\section{ENGAGEMENT (AESTHETICS)}
+% ------------------------------------------------------------------
+
+As for the aesthetic sector, the game presents a pastime and a challenge, there is the presence of a ranking based on the score in every match.
+
+\end{document}
