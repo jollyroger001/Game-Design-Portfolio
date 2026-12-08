@@ -1,0 +1,160 @@
+% ==================================================================
+%  Endless Runner — Pitch Document: Marbles Run
+%  "Run over and over"
+%
+%  Module 07: Endless Runner — GD07 Assignment 2
+%  Based on the author's own Single Mechanic Pitch
+%  Single_Mechanic_Pitch.docx): MARBLES RUN, a marble race in
+%  which the player taps to jump over obstacles and rival marbles,
+%  collects coins, buys power-ups and one-use items, and unlocks
+%  new marbles. Developed here into the GD07 pitch document the
+%  brief asks for: a name, the key features, a target audience.
+%  The Plot, Gameplay and Target Audience sections are the author's
+%  own words from his pitch, unchanged. The "Additions to the Base
+%  Project" section is clearly marked as a draft: proposals for
+%  Ale to change, connecting the pitch to the Unity base project
+%  built for GD07 Assignment 1. No new game name, no new theme,
+%  no invented characters.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 07 --- Endless Runner Pitch: Marbles Run}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Endless Runner --- Pitch Document\\[0.2cm]
+\Large Marbles Run --- ``Run over and over''\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 07: Endless Runner --- GD07}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent MARBLES RUN is a game in which the player will impersonate a marble.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Marbles Run} --- ``Run over and over''\\
+\textbf{Genre:} Endless runner, behind-view action 3D\\
+\textbf{Target audience:} Young people, between the ages of 10 and 20\\
+\textbf{Source:} Author's Single Mechanic Pitch, developed into the GD07 pitch document.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Plot}
+% ------------------------------------------------------------------
+MARBLES RUN is a game in which the player will impersonate a marble. The aim of the game is to finish first in the standings in a race between multiple marbles. Along the way there are coins to collect but also obstacles to avoid. Beware of the other marbles that will do anything to cut your way!
+
+% ------------------------------------------------------------------
+\section{Gameplay}
+% ------------------------------------------------------------------
+MARBLES RUN, is a behind view action 3D game. The marble goes down the way automatically and the player only interacts by tapping. This is done to jump over obstacles and the other marbles. The game only ends when the player fall down in a hole for three times or when he hits an obstacle for three times. While running the player can collect coins, which award additional points and can be used to buy items (both power-ups that randomly appear during play, and one-use items that the player can use at any time after buying) and unlock new marbles from the in-game store. The game also has a number of ``objectives'' (achievements) which the player can try to attain, such as reaching a specific minimum score during a run.
+
+% ------------------------------------------------------------------
+\section{Key Features}
+% ------------------------------------------------------------------
+The features below are the ones in my pitch, in one place.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Feature} & \textbf{What it is} \\
+    \midrule
+    You are the marble & The player impersonates a marble racing against multiple rival marbles. \\
+    One-touch controls & The marble runs automatically; the player only taps to jump over obstacles and other marbles. \\
+    Rival marbles & The other marbles race with you and will do anything to cut your way. \\
+    Coins & Collected while running; they award additional points and are the currency of the in-game store. \\
+    Power-ups and one-use items & Power-ups appear randomly during play; one-use items can be bought and used at any time. \\
+    Unlockable marbles & New marbles to play with, unlocked from the in-game store with coins. \\
+    Objectives & Achievements to chase, such as reaching a specific minimum score during a run. \\
+    Three strikes & The run ends when the player falls down in a hole three times, or hits an obstacle three times. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Key features of Marbles Run, from my Single Mechanic Pitch.}
+  \label{tab:key-features}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.6cm,
+    box/.style={draw=loopborder, fill=loopfill, text=looptext, font=\bfseries, minimum width=2.6cm, minimum height=1cm, align=center, rounded corners=2pt},
+    arrow/.style={-{Stealth[length=3mm]}, thick, color=accent}
+  ]
+    \node[box] (run) {RUN};
+    \node[box, right=of run] (jump) {JUMP};
+    \node[box, right=of jump] (collect) {COLLECT};
+    \node[box, below=of collect] (spend) {SPEND};
+    \node[box, below=of run] (race) {RACE AGAIN};
+    \draw[arrow] (run) -- (jump);
+    \draw[arrow] (jump) -- (collect);
+    \draw[arrow] (collect) -- (spend);
+    \draw[arrow] (spend) -- (race);
+    \draw[arrow] (race) -- (run);
+  \end{tikzpicture}
+  \caption{The core loop of Marbles Run: run, jump over obstacles and rivals, collect coins, spend them on items and new marbles, then race again.}
+  \label{fig:core-loop}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Target Audience}
+% ------------------------------------------------------------------
+Young people, between the ages of 10 and 20.
+
+% ------------------------------------------------------------------
+\section{Additions to the Base Project (Draft)}
+% ------------------------------------------------------------------
+\noindent\textit{This section is a draft proposal, written to connect this pitch to the Unity base project built for GD07 Assignment 1. It is for me to change before the game is final.}
+
+The base project gives Marbles Run its endless track: the marble runs automatically, the ground is generated endlessly ahead of the player, the speed increases as the run goes on, and a game over screen with a restart takes the player back to the start. On top of that base, the pitch adds:
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Endless track, rising speed.} The track never ends and gets faster the longer a run lasts, so every run eventually ends and every run can beat the last one.
+  \item \textbf{Score on screen.} Coins and distance add up to a visible score during the run, so the player always knows how close the next objective is.
+  \item \textbf{My three-strikes rule, kept.} The run ends after three falls into a hole or three hits on an obstacle, exactly as in my pitch --- not on the first hit.
+  \item \textbf{Rival marbles on the track.} The other marbles run beside the player and can be jumped over, so the race feeling of the pitch is in the game from the start.
+  \item \textbf{The in-game store.} Coins collected in a run are spent between runs on power-ups, one-use items and new marbles, so every run feeds the next one.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Marbles Run is my endless runner: one marble, one tap to jump, a race against rival marbles, coins to collect and spend, and objectives to chase. The pitch keeps the idea from my Single Mechanic Pitch and turns it into a game that can be built on the Unity base project, one run at a time --- run over and over.
+
+\end{document}
