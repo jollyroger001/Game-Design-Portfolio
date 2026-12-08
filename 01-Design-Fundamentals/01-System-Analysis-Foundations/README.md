@@ -12,7 +12,7 @@ An engineering-focused deconstruction of an electromechanical IoT system. I anal
 
 ## Files
 
-- [Smart-Lock-System-Analysis.pdf](../Smart-Lock-System-Analysis.pdf) (PDF, 4 pages)
+- [Smart-Lock-System-Analysis.pdf](../Smart-Lock-System-Analysis.pdf) (PDF, 2 pages)
 - [Smart-Lock-System-Analysis.tex](../Smart-Lock-System-Analysis.tex) (LaTeX source)
 - Image used: [../Assets/smart_lock_layout.png](../Assets/smart_lock_layout.png) — smart lock with fingerprint reader, keypad, LED ring, and app audit trail.
 
