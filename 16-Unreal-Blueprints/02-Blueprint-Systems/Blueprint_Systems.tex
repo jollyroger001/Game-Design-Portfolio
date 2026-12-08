@@ -1,0 +1,594 @@
+% ==================================================================
+%  BLUEPRINT SYSTEMS — Unreal Engine 4.27
+%  Module 16: Unreal Blueprints — GD16, Assignment 2
+%  Game-Design-Portfolio — reconstructed from the GD16 lecture
+%  transcriptions by Derek Hartin (lectures L00–L07 and recap).
+%  The author's original Blueprints were lost with the level
+%  Content; the systems here are rebuilt from what the lectures
+%  show, node by node. No editor screenshots are invented: the
+%  systems are described with node tables and flow diagrams.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: Unreal blue.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: Unreal blue accent ---
+\definecolor{accent}{RGB}{20,70,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+\definecolor{nodefill}{RGB}{235,242,250}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 16 --- Blueprint Systems}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Blueprint Systems\\[0.2cm]
+\Large Simple Indoor Level --- Unreal Engine 4.27\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 16: Unreal Blueprints --- GD16, Assignment 2}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document reconstructs the five Blueprint systems
+taught in the GD16 lecture series, as built inside the
+\textit{Simple Indoor Level} project: two test scripts in the Third
+Person Character, a door that opens and closes with a Timeline, a
+health system with a fire damage zone, and a health bar widget
+bound to the player's health. Each system is described node by
+node, with the exact events, variables and values the lectures
+use, and with the mistakes the lecturer made and fixed on screen.
+The original Blueprints were lost with the level Content, so these
+systems are reconstructions from the lecture transcriptions ---
+declared as such, and never presented as screenshots of the lost
+work.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Simple Indoor Level} (Unreal Engine 4.27, 2022)\\
+\textbf{Analysis level:} Systems deconstruction --- Blueprints\\
+\textbf{Source:} Reconstructed from the GD16 lecture
+transcriptions by Derek Hartin (L00--L07 and recap). The author's
+original Blueprints were lost; no editor screenshots exist or are
+invented.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview: How Blueprints Work}
+% ------------------------------------------------------------------
+Blueprints are Unreal's visual scripting system: the same
+structures as text-based scripting --- events, variables,
+conditionals, functions --- drawn as nodes and wires instead of
+written as code (L00). A Blueprint only runs if it is in the level
+or called from something in the level (L02); a Blueprint sitting
+in the Content Browser does nothing on its own. That rule explains
+the most common bug in the whole series, in the health bar
+lecture: a widget that is never created is never shown.
+
+Three habits run through every lecture and are worth stating once:
+
+\begin{itemize}
+  \item \textbf{Compile and save, every time.} After any structural
+  change, compile the Blueprint; the editor reports whether it is
+  good to go or has a mistake to debug (L02).
+  \item \textbf{Comment the graph.} Select nodes and press C to wrap
+  them in a comment box (``Shooting'', ``Player Location'',
+  ``Health Damage''). Graphs get messy fast, and comments are what
+  keeps them readable (L03).
+  \item \textbf{Check the flow.} If a system does not work, first
+  check that every node is actually connected: a broken flow is the
+  usual cause, before any logic error (L07).
+\end{itemize}
+
+The editor also distinguishes two kinds of graph. The
+\textbf{Construction Script} runs before the game starts and is
+for setup; the \textbf{Event Graph} runs during play and is where
+all five systems in this document live (L02). Variables are
+colour-coded by type --- float, boolean, vector, rotator,
+transform --- so a wrong connection is visible at a glance, and
+the editor converts between compatible types automatically (a
+vector into a string, a float into a percent) where it can.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+    \toprule
+    \textbf{Blueprint} & \textbf{Role} \\
+    \midrule
+    Third Person Character & Player: test scripts, Health
+    variable, damage handling, widget creation. \\
+    BP\_Door (Actor) & Door and frame, overlap box, Timeline
+    animation, collision. \\
+    Blueprint Effect Fire & Fire particle system and audio, plus
+    the FireDamageBox and the damage timer. \\
+    WBP\_Healthbar (Widget) & Progress bar bound to the player's
+    Health, added to the viewport on Begin Play. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four Blueprints of the project and what each one owns.}
+  \label{tab:blueprints}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{System 1: Test Scripts (L03)}
+% ------------------------------------------------------------------
+The first two scripts are deliberately trivial: they exist to
+prove that the Event Graph works, inside the Third Person
+Character Blueprint.
+
+\subsection{Shooting placeholder: ``PEW''}
+Pressing the left mouse button prints ``PEW'' on screen. It shoots
+nothing; it is a placeholder for a future shooting system, and its
+only job is to show that an input event reaches the graph.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node} & \textbf{What it does} \\
+    \midrule
+    InputAction Shoot / Left Mouse Button & Event: pressed and
+    released pins. Fires when the player clicks. \\
+    Print String & Prints a debug string on screen. In String:
+    ``PEW''; Duration 2 s (later 5 s); colour selectable; Print
+    to Log optional. \\
+    Variable ``PEW'' (String) & The In String pin promoted to a
+    variable, so the text can be changed in one place. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The ``PEW'' test script (L03).}
+  \label{tab:pew}
+\end{table}
+
+The lecture also shows the better way to wire inputs: in Project
+Settings $\rightarrow$ Input, add an \textbf{Action Mapping}
+called ``Shoot'' bound to the left mouse button, then use the
+Input Action event ``Shoot'' instead of the raw key. One action
+can then carry many keys --- Space, gamepad, VR triggers --- as
+the Jump action already does. For the test scripts the lecturer
+kept the raw key visible, so the cause and effect stay obvious.
+
+\subsection{Player location: P key}
+Pressing P prints the player's position vector on screen, for five
+seconds, in a dark colour so it reads against the sky.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node} & \textbf{What it does} \\
+    \midrule
+    Key P (pressed) & Event: fires when P is pressed. \\
+    Get Actor Location & Target: Self (the Third Person
+    Character). Returns a Vector. \\
+    Print String & Receives the vector; the editor converts it to
+    a string automatically. Duration 5 s. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The player-location test script (L03).}
+  \label{tab:location}
+\end{table}
+
+\textbf{What was learned:} right-click to add any node; events
+(BeginPlay, key presses, overlaps) start a flow; Print String is
+the ``Hello, World'' of Blueprints; values can be typed into a
+node, fed from another node, or promoted to a variable.
+
+% ------------------------------------------------------------------
+\section{System 2: The Door (L04)}
+% ------------------------------------------------------------------
+The door is the classic scripting task of the series: walk up to
+a door, press a button, open it --- and then make it feel right.
+It lives in its own Blueprint, \textbf{BP\_Door}, parent class
+Actor: it is not possessed and does not walk, so it needs nothing
+more than Actor. (A Pawn is an Actor that can be possessed; a
+Character is a Pawn that walks --- the hierarchy the lecture
+explains before creating the class.)
+
+\subsection{Components}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+    \toprule
+    \textbf{Component} & \textbf{What it is} \\
+    \midrule
+    Static Mesh ``DoorFrame'' & Starter-content mesh
+    SM\_DoorFrame. The frame the door swings in. \\
+    Static Mesh ``Door'' & Starter-content mesh SM\_Door, moved
+    into the frame (grid snapping lowered to 1 to place it).
+    Pivot at the bottom-left corner, so rotation swings the door
+    on its hinge. \\
+    Box Component ``Door Box Collider'' & Scaled to cover the
+    space in front of the door. Hidden in game. Detects the
+    player. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Components of BP\_Door (L04).}
+  \label{tab:doorcomp}
+\end{table}
+
+\subsection{Opening and closing}
+The default Event Graph events (Begin Play, Actor Begin Overlap,
+Tick) are deleted. The flow is built from the collision box
+instead:
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm,
+    box/.style={draw, fill=nodefill, rounded corners=2pt,
+      minimum width=2.6cm, minimum height=0.7cm, align=center,
+      font=\footnotesize},
+    >=Stealth]
+    \node[box] (a) {OnComponent\\BeginOverlap};
+    \node[box, right=of a] (b) {Cast to\\ThirdPersonCharacter};
+    \node[box, right=of b] (c) {Enable Input\\(Get Player Controller)};
+    \node[box, below=of b] (d) {E key};
+    \node[box, below=of c] (e) {FlipFlop};
+    \node[box, below=of d] (f) {Set Relative Rotation\\Door: 130$^{\circ}$};
+    \node[box, below=of e] (g) {Set Relative Rotation\\Door: 0$^{\circ}$};
+    \draw[->] (a) -- (b);
+    \draw[->] (b) -- (c);
+    \draw[->] (d) -- (e);
+    \draw[->] (e) -- (f);
+    \draw[->] (e) -- (g);
+    \node[font=\footnotesize] at (5.6,-1.55) {A};
+    \node[font=\footnotesize] at (8.4,-1.55) {B};
+  \end{tikzpicture}
+  \caption{Flow of the first version of the door: overlap enables
+  input, E toggles the rotation between 130$^{\circ}$ and
+  0$^{\circ}$ (L04).}
+  \label{fig:doorflow}
+\end{figure}
+
+The Cast checks that the overlapping actor really is the player:
+only the Third Person Character gets input enabled. The E key is
+chosen because it is the usual action key in games. The
+\textbf{FlipFlop} node (Flow Control) alternates its A and B
+outputs starting with A, so the first press opens and the second
+closes. \textbf{Set Relative Rotation} is used, not world
+rotation, so the door stays inside its frame.
+
+\subsection{Making it smooth: the Timeline}
+Snapping to 130$^{\circ}$ works but looks bad, so the rotation is
+replaced by a \textbf{Timeline} --- a keyframe animation inside
+the Blueprint:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Timeline step} & \textbf{Value} \\
+    \midrule
+    Track & Float track, ``Door Animation''. \\
+    Key 1 & Time 0 s, value 0 (closed). \\
+    Key 2 & Time 2 s, value 130 (open). \\
+    Length & 2 s (was 5 s; the extra 3 s would sit still). \\
+    Curve & Eased (Auto/User tangents): slow start, faster
+    middle, slow stop --- not linear. \\
+    Wiring & FlipFlop A $\rightarrow$ Play; FlipFlop B
+    $\rightarrow$ Reverse. Update pin $\rightarrow$ split the
+    rotator pin on Set Relative Rotation, connect the float to Z
+    only. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The door Timeline (L04).}
+  \label{tab:timeline}
+\end{table}
+
+Pressing E mid-animation works: the Timeline simply continues
+from wherever the curve has reached. The float track gives one
+value, while a rotation needs three (X, Y, Z); splitting the
+rotator pin and wiring only Z is the neat solution the lecture
+chooses over building a whole new rotator.
+
+\subsection{Collision, and the door problem}
+The door mesh ships with \textbf{no collision}: the player could
+walk straight through the closed door. The fix is made in the
+Static Mesh Editor --- Collision $\rightarrow$ Add Box Collision
+(simple collision, shown as a green outline) --- and saved on the
+mesh. But collision on a swinging door creates its own problems,
+which the lecture discusses honestly rather than solving:
+
+\begin{itemize}
+  \item The collision box is wider than the door, so the open door
+  still blocks the player from walking through.
+  \item The door always opens in the same direction, whichever
+  side the player stands on; opening it from the wrong side means
+  stepping back first.
+  \item A closing door can push the camera and the player in odd
+  ways, because it is now a physical object.
+\end{itemize}
+
+The lecture's design answer is a question, not a fix: does the
+door need to close at all? Sliding doors avoid the side problem
+entirely, at the cost of needing a wall to slide into. Doors are,
+in the lecturer's words, ``notoriously awkward'' --- a design
+problem as much as a scripting one.
+
+\textbf{What was learned:} Blueprint classes and inheritance;
+components and static meshes; overlap events and casting; Enable
+Input; FlipFlop; Timelines with eased curves; adding collision to
+a mesh; and that a working system can still be a bad design.
+
+% ------------------------------------------------------------------
+\section{System 3: Health and Damage (L05--L06)}
+% ------------------------------------------------------------------
+The fire zone teaches damage in two halves: the fire applies
+damage, and the player subtracts it from Health.
+
+\subsection{The fire and its damage box}
+The fire is the starter-content \textbf{Blueprint Effect Fire}:
+a particle system (P\_Fire) plus a fire audio component. On its
+own it is only light, sound and smoke --- it cannot hurt anyone.
+The damage comes from a component added to it, exactly as the
+door's detection did:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node / component} & \textbf{What it does} \\
+    \midrule
+    Box Component ``FireDamageBox'' & Scaled to the fire area.
+    Detects the player standing in the flames. \\
+    OnComponentBeginOverlap & Fires when the player enters the
+    box. \\
+    Cast to ThirdPersonCharacter & Confirms the overlap is the
+    player, as with the door. \\
+    Apply Damage & Base Damage 10. Return value (float)
+    $\rightarrow$ Print String, red, so the damage is visible. \\
+    \bottomrule
+  \end{tabular}
+  \caption{First version: damage on entry only (L05).}
+  \label{tab:fire1}
+\end{table}
+
+Two bugs are found live in the lecture. First, the damage prints
+but the player takes nothing: the \textbf{Damaged Actor} pin of
+Apply Damage was left unconnected. Connecting the player fixes
+it. Second, the player takes 10 damage once on entry and can then
+stand in the fire forever: overlap fires only at the moment of
+entry. The fix is damage over time.
+
+\subsection{Damage over time: the timer}
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm,
+    box/.style={draw, fill=nodefill, rounded corners=2pt,
+      minimum width=2.4cm, minimum height=0.7cm, align=center,
+      font=\footnotesize},
+    >=Stealth]
+    \node[box] (a) {BeginOverlap};
+    \node[box, right=of a] (b) {Set Timer\\by Event};
+    \node[box, right=of b] (c) {Custom Event\\``Player Fire Damage''};
+    \node[box, below=of c] (d) {Apply Damage\\10, every 1 s, loop};
+    \node[box, below=of a] (e) {EndOverlap};
+    \node[box, below=of b] (f) {Clear and Invalidate\\Timer by Handle};
+    \draw[->] (a) -- (b);
+    \draw[->] (b) -- (c);
+    \draw[->] (c) -- (d);
+    \draw[->] (e) -- (f);
+    \draw[->] (b) -- (f);
+  \end{tikzpicture}
+  \caption{Damage over time: the timer loops while the player is
+  inside the fire box and is cleared when they leave (L05).}
+  \label{fig:timerflow}
+\end{figure}
+
+\textbf{Set Timer by Event} needs a delegate, so a \textbf{Custom
+Event} called ``Player Fire Damage'' is created and wired to the
+timer: Time 1 s, Looping. Every tick applies 10 damage. Leaving
+the box must stop the timer, or the player keeps taking damage
+outside the fire --- so \textbf{OnComponentEndOverlap} calls
+\textbf{Clear and Invalidate Timer by Handle}, fed with the timer
+handle returned by Set Timer by Event. Enter the fire: 10 damage
+per second. Leave it: the damage stops.
+
+\subsection{Subtracting the damage: Event AnyDamage}
+The player's side of the system lives in the Third Person
+Character Blueprint. A new float variable, \textbf{Health},
+default 100, is created first (100 is chosen deliberately: it
+converts to a 0--1 percent by multiplying by 0.01, which the
+health bar needs later).
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node} & \textbf{What it does} \\
+    \midrule
+    Event AnyDamage & Fires whenever the character takes any
+    damage; carries the Damage value. \\
+    Get Health & Reads the Health float. \\
+    Float $-$ Float & Health $-$ Damage. \\
+    Set Health & Writes the result back to the Health variable. \\
+    Print String & Shows the new Health value, green (damage is
+    red, health is green). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Health subtraction in the Third Person Character (L06).}
+  \label{tab:anydamage}
+\end{table}
+
+One gap is noted and left open: nothing stops Health going below
+zero. The lecture suggests capping it --- if Health is below zero,
+set it to zero --- but does not implement it, because this is
+still only playing with variables. Killing the character at zero
+health is listed in the recap as an extension to build later.
+
+\textbf{What was learned:} giving an actor a variable (Health as
+a float, not a boolean); Apply Damage and its Damaged Actor pin;
+timers and custom events; clearing a timer on End Overlap; and
+that a system can be correct and still incomplete.
+
+% ------------------------------------------------------------------
+\section{System 4: Healthbar UI (L07)}
+% ------------------------------------------------------------------
+Debug text is not a game interface, so the last system puts
+Health on screen. It is a Widget Blueprint, a different kind of
+Blueprint with its own editor: a \textbf{Designer} mode (the
+canvas) and a \textbf{Graph} mode (the same node editor).
+
+\subsection{The widget}
+\textbf{WBP\_Healthbar} is created in the My Blueprints folder
+(User Interface $\rightarrow$ Widget Blueprint). A \textbf{Progress
+Bar} is dragged onto the canvas and anchored to the top right, so
+it stays in the corner at any resolution. Its fill is set to a
+vibrant green, and its Percent is set to 1 (full) to start.
+
+\subsection{Binding the bar to Health}
+The Percent property is bound to a function: Bind $\rightarrow$
+Create Binding opens the graph with a Get Percent node and a
+Return node.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node} & \textbf{What it does} \\
+    \midrule
+    Get Player Pawn & Returns the player pawn the widget belongs
+    to. \\
+    Cast to ThirdPersonCharacter & The widget is not part of the
+    character, so it must cast to reach it. \\
+    Get Health & Reads Health (0--100). \\
+    Float $\times$ Float 0.01 & Converts 0--100 to 0--1, the
+    range a Percent needs. \\
+    Return Node & Returns the result as the bar's Percent. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The Percent binding of WBP\_Healthbar (L07).}
+  \label{tab:binding}
+\end{table}
+
+\subsection{Showing the widget}
+A widget that is never created is never shown --- the rule from
+L02, met again. In the Third Person Character Blueprint, an
+\textbf{Event BeginPlay} runs once when the game starts:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Node} & \textbf{What it does} \\
+    \midrule
+    Event BeginPlay & Fires once, when play starts. \\
+    Create Widget & Class: WBP\_Healthbar. Owning Player: Get
+    Player Controller. \\
+    Add to Viewport & Puts the created widget on screen. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Creating the health bar when play begins (L07).}
+  \label{tab:createwidget}
+\end{table}
+
+The first test shows an empty bar: the binding's flow was not
+fully connected. The lecturer's debugging rule --- check the
+connections first --- finds it in seconds. After the fix, the bar
+appears full and green, and stepping into the fire drains it.
+Below zero the bar simply stays empty, because Percent clamps to
+0--1; with the debug text off, the player would never know Health
+had gone negative, which is exactly why the death condition
+belongs in the next step.
+
+\textbf{What was learned:} Widget Blueprints, Designer vs Graph
+mode, anchors, Progress Bars, property binding, Create Widget and
+Add to Viewport, and the habit of checking the flow before
+suspecting the logic.
+
+% ------------------------------------------------------------------
+\section{Systems Summary}
+% ------------------------------------------------------------------
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.20\textwidth}p{0.22\textwidth}p{0.18\textwidth}p{0.28\textwidth}}
+    \toprule
+    \textbf{System} & \textbf{Lecture} & \textbf{Key nodes} &
+    \textbf{Result} \\
+    \midrule
+    Test scripts & L03 & Print String, Get Actor Location &
+    ``PEW''; position on P. \\
+    Door & L04 & Overlap, Cast, FlipFlop, Timeline, Set Relative
+    Rotation & Door opens 130$^{\circ}$ in 2 s, closes on E. \\
+    Fire damage & L05 & Apply Damage, Set Timer by Event,
+    Clear Timer & 10 damage per second inside the fire. \\
+    Health & L06 & Event AnyDamage, Float $-$ Float, Set Health
+    & Health 100 $\rightarrow$ 0, shown in green. \\
+    Health bar & L07 & Bind Percent, $\times$ 0.01, Create Widget,
+    Add to Viewport & Green bar drains as Health falls. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The five systems of the module at a glance.}
+  \label{tab:summary}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{What I Learned, and What Comes Next}
+% ------------------------------------------------------------------
+The recap (L08) lists what the series actually taught: reading
+and writing a visual graph --- events, variables, flow control,
+casting, timers, binding --- well enough to script whole games
+without a programming course, and well enough to recognise the
+same structures from text scripting. The lecturer's own
+assessment is that Blueprints stay valid into Unreal Engine 5,
+with only small quality-of-life improvements, so the knowledge
+carries forward.
+
+The extensions the recap suggests are the natural next steps for
+this project, and none of them is built yet:
+
+\begin{itemize}
+  \item \textbf{Health powerups:} a pickup that adds Health back,
+  reusing the Set Health node with a plus instead of a minus.
+  \item \textbf{Death at zero health:} a Branch on Health
+  $\leq$ 0 that stops the game or respawns the player --- the cap
+  the lecture left out.
+  \item \textbf{A full building:} more doors and windows from the
+  same BP\_Door, and more UI elements bound the same way as the
+  health bar.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Five small systems, each built in one lecture and each depending
+on the one before: test scripts prove the graph works; the door
+adds components, overlap and animation; the fire adds damage and
+timers; Health gives the player something to lose; the widget
+gives the player something to see. The Blueprints themselves were
+lost with the level, but the lectures record every node, every
+value and every mistake, so the systems can be rebuilt exactly as
+taught --- and the next step, a character that dies at zero
+health, is already written in the recap.
+
+\end{document}
