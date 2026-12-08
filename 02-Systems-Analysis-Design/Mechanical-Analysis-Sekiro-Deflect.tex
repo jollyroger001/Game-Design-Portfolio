@@ -1,0 +1,237 @@
+% ==================================================================
+%  Mechanical Analysis: Sekiro
+%  Deconstructing the Deflect System
+%
+%  Module 02: Systems Analysis & Experience Design --- GD02
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (Mechanical-Analysis-Sekiro-Deflect.pdf, February 2026),
+%  following the shared portfolio template. Content and wording are
+%  the author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: Sekiro accent (orange), rest as the portfolio template ---
+\definecolor{accent}{RGB}{211,84,0}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 02 --- Mechanical Analysis: Sekiro}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Mechanical Analysis: Sekiro\\[0.2cm]
+\Large Deconstructing the Deflect System\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 02: Systems Analysis \& Experience Design --- GD02}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This analysis deconstructs the Deflect mechanic in
+\textit{Sekiro: Shadows Die Twice} (FromSoftware, 2019) using Atomic
+Design principles. Deflect represents a paradigm shift from passive
+defense to an active, rhythm-based engagement, where defensive timing
+is transformed into an offensive resource: Posture Damage. The mechanic
+works because it is strict, transparent and honest --- its timing
+window is fixed, its feedback is immediate, and failure is always
+readable as the player's own mistiming, never as a fault of the system.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Sekiro: Shadows Die Twice}
+(FromSoftware, 2019)\\
+\textbf{Analysis level:} Mechanical analysis --- \\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+This analysis deconstructs the Deflect mechanic in \textit{Sekiro:
+Shadows Die Twice} using Atomic Design principles. This mechanic
+represents a paradigm shift from passive defense to an active,
+rhythm-based engagement where defensive timing is transformed into an
+offensive resource: Posture Damage.
+
+In most action games, blocking is a way to wait: the player holds a
+button, absorbs damage and looks for an opening. In \textit{Sekiro},
+defense is the attack. Every perfectly timed deflect damages the
+enemy's Posture, and a broken Posture opens the enemy to a Deathblow.
+The player who only attacks will lose; the player who masters the
+rhythm of deflecting will win.
+
+% ------------------------------------------------------------------
+\section{Mechanical Breakdown}
+% ------------------------------------------------------------------
+The Deflect mechanic is governed by specific systemic variables:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Activation Window:} A temporal gate of approx.\ 30
+    frames (at 60\,fps) for a ``Perfect Deflect''.
+  \item \textbf{Spam Penalty:} An algorithmic reduction of the active
+    window for consecutive inputs without a registered hit.
+  \item \textbf{Systemic Result:} The mechanic targets the
+    aggressor's Posture Bar, leading to a ``Stagger'' state.
+\end{itemize}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Systemic variable} & \textbf{Behaviour} \\
+    \midrule
+    Activation window & Approx.\ 30 frames (at 60\,fps) for a Perfect Deflect. \\
+    Spam penalty & Consecutive inputs without a registered hit shrink the active window. \\
+    Systemic result & Damages the aggressor's Posture Bar; a full bar leads to Stagger. \\
+    Win condition & A broken Posture opens the enemy to a Deathblow. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The systemic variables governing the Deflect mechanic.}
+  \label{tab:deflect-vars}
+\end{table}
+
+The Spam Penalty is the key anti-exploit rule of the system: mashing
+the deflect button does not work, because each input without a
+registered hit makes the next window smaller. The game therefore
+rewards reading the enemy's rhythm instead of pressing faster.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/sekiro_feedback.png}
+  \caption{Kinesthetic feedback: bright orange sparks provide visual
+  validation of a Perfect Deflect. The two panels show Wolf deflecting
+  an enemy's attack, with the burst of sparks and the Posture bar at
+  the bottom of the screen confirming the successful timing. Gameplay
+  screenshots from \textit{Sekiro: Shadows Die Twice} (FromSoftware,
+  2019), from the assignment's Assets folder.}
+  \label{fig:feedback}
+\end{figure}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.7cm,
+  every node/.style={draw, fill=loopfill, text=looptext, rounded corners=2pt, minimum width=2.5cm, minimum height=0.8cm, align=center, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, thick, color=loopborder}
+]
+  \node (attack) {Enemy attack};
+  \node[right=of attack] (deflect) {Deflect \\ (30-frame window)};
+  \node[right=of deflect] (posture) {Posture damage};
+  \node[below=of posture] (stagger) {Stagger};
+  \node[below=of deflect] (deathblow) {Deathblow};
+  \draw[arrow] (attack) -- (deflect);
+  \draw[arrow] (deflect) -- (posture);
+  \draw[arrow] (posture) -- (stagger);
+  \draw[arrow] (stagger) -- (deathblow);
+  \draw[arrow] (deathblow) -- (attack);
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\small\textit{Figure 2: The Deflect loop --- an enemy attack met inside
+the timing window becomes Posture damage, a broken Posture becomes a
+Stagger, and a Stagger opens the Deathblow. Diagram redrawn by the
+author in TikZ from the analysis above.}
+\end{center}
+
+% ------------------------------------------------------------------
+\section{Experience and Flow State}
+% ------------------------------------------------------------------
+The mechanic facilitates a Flow State by demanding high-risk proximity.
+The player transitions from ``Vulnerability'' to ``Mastery'' through
+rhythmic synchronization with enemy patterns.
+
+Deflecting requires standing close to the enemy and committing to the
+exact moment of the incoming strike. That proximity is the risk, and
+the reward is the rhythm itself: once the player internalizes an
+enemy's attack pattern, the exchange of blows becomes a dialogue, and
+the feeling of vulnerability turns into the feeling of mastery.
+
+% ------------------------------------------------------------------
+\section{Effectiveness and UI Representation}
+% ------------------------------------------------------------------
+The game provides absolute transparency through UI. Failure is
+perceived not as a systemic flaw, but as a human calibration error.
+
+The Posture bar is always visible, the sparks and the sound of a
+Perfect Deflect are unmistakable, and a mistimed input is answered
+immediately by chip damage and a visibly smaller window next time.
+Nothing about the outcome is hidden, so the player never blames the
+game: the feedback loop makes it clear that the timing was theirs to
+get right.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/sekiro_posture.png}
+  \caption{System state: the Posture bar acts as the primary
+  win-condition. Wolf deflects a spear thrust in the snow (the
+  ``Mikiri Counter'' prompt is visible on the left), with the enemy's
+  Posture bar shown at the top centre of the screen. Gameplay
+  screenshot from \textit{Sekiro: Shadows Die Twice} (FromSoftware,
+  2019), from the assignment's Assets folder.}
+  \label{fig:posture}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Proposed Improvements}
+% ------------------------------------------------------------------
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Adaptive Haptic Feedback:} Varied vibration
+    frequencies to differentiate attack ``weight''.
+  \item \textbf{Dynamic UI Tutorials:} A ``Timing Gauge'' in training
+    areas to visualize the active frame-window.
+\end{enumerate}
+
+The first proposal makes the weight of an attack readable through the
+controller, so that a heavy strike feels different from a light one
+before it lands. The second gives new players a visible representation
+of the 30-frame window while they practise, shortening the time it
+takes to learn the timing without changing the mechanic itself.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The Deflect system works because it turns defense into the core skill
+of the game and then refuses to compromise on it. The timing window is
+fixed, the Spam Penalty punishes button mashing, the Posture bar makes
+progress visible at all times, and the feedback --- orange sparks,
+sound, a full bar --- tells the player exactly when they got it right.
+The result is a mechanic that teaches rhythm through failure, and that
+turns the moment of greatest vulnerability, standing in front of an
+incoming blade, into the moment of greatest mastery. The two
+improvements proposed here --- haptic differentiation of attack weight
+and a visible timing gauge in training --- would make that learning
+curve more readable without softening the system that makes
+\textit{Sekiro} what it is.
+
+\end{document}

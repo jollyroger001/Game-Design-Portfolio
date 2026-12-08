@@ -1,0 +1,221 @@
+% ==================================================================
+%  Experience Design Analysis
+%  Mapping Mechanics to Emotional Response
+%
+%  Module 02: Systems Analysis & Experience Design --- GD02
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (Experience-Design-Analysis-ThreeGames.pdf, February 2026),
+%  following the shared portfolio template. Content and wording are
+%  the author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 02 --- Experience Design: Three Games}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Experience Design Analysis\\[0.2cm]
+\Large Mapping Mechanics to Emotional Response\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 02: Systems Analysis \& Experience Design --- GD02}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent The relationship between atomic mechanics and player
+experience is the core of game design. This analysis maps one key
+mechanic of three games --- \textit{Slay the Spire}, \textit{Resident
+Evil 4} and \textit{Hades} --- to the emotion it is designed to elicit:
+strategic anticipation through the Intent System, oppressive
+vulnerability through limited inventory, and mastery and flow through
+dash-strike combat. In each case the emotion is not produced by the
+story or the art direction, but by a specific mechanical constraint.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Games:} \textit{Slay the Spire} (Mega Crit, 2019),
+\textit{Resident Evil 4} (Capcom, 2005), \textit{Hades} (Supergiant
+Games, 2020)\\
+\textbf{Analysis level:} Experience design --- \\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Experience Mapping Overview}
+% ------------------------------------------------------------------
+The relationship between atomic mechanics and player experience is the
+core of game design. By isolating specific design elements, we can
+observe how they elicit deliberate emotional responses.
+
+The method is the same for each game: identify one core mechanic,
+describe what it constrains or reveals, and name the emotion that
+constraint produces in the player. Table~\ref{tab:mapping} summarizes
+the three mappings analysed in this document.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.24\textwidth}p{0.32\textwidth}p{0.34\textwidth}}
+    \toprule
+    \textbf{Game} & \textbf{Core Experience} & \textbf{Key Design Element} \\
+    \midrule
+    Slay the Spire & Strategic Anticipation & The Intent System \\
+    Resident Evil 4 & Oppressive Vulnerability & Inventory Management \\
+    Hades & Mastery and Flow & Dash-Strike Mechanics \\
+    \bottomrule
+  \end{tabular}
+  \caption{Experience mapping overview: each game, the emotion it
+  targets, and the mechanic that produces it.}
+  \label{tab:mapping}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Case Studies}
+% ------------------------------------------------------------------
+
+\subsection{Slay the Spire: Calculated Risk}
+% ------------------------------------------------------------------
+The Intent System removes the frustration of hidden information. This
+mechanical transparency creates a sense of ``Strategic Anticipation,''
+where the player feels in control of the challenge even in high-stakes
+encounters.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Assets/sts_combat_nemesis.png}
+  \caption{Information symmetry: the Silent faces Nemesis on the 40th
+  floor of \textit{Slay the Spire}. The tooltip spells out the enemy's
+  intent (``Aggressive: this enemy intends to attack for 30 damage'')
+  together with its active statuses (Poison, Weakened, Intangible), so
+  the player can plan the turn with full information. Gameplay
+  screenshot from \textit{Slay the Spire} (Mega Crit, 2019), from the
+  assignment's Assets folder.}
+  \label{fig:sts-intent}
+\end{figure}
+
+\subsection{Resident Evil 4: Survival Pressure}
+% ------------------------------------------------------------------
+The Limited Inventory forces a state of constant vulnerability. Every
+item represents a survival choice, building psychological dread through
+mechanical constraints and spatial management.
+
+The attach\'e case is a grid with a fixed number of cells: every weapon,
+every box of ammunition and every healing item occupies physical space.
+Picking up a new weapon can mean leaving ammunition behind, and keeping
+a powerful weapon can mean having no room for herbs. The dread of
+\textit{Resident Evil 4} is therefore not only in its enemies, but in
+the inventory screen itself --- a moment of safety in which the player
+must decide what they are willing to give up to survive the next room.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/re_inventory.png}
+  \caption{Spatial management: the attach\'e case inventory of
+  \textit{Resident Evil 4}. Weapons, ammunition, grenades and healing
+  items occupy fixed cells on a grid, so every item kept is space that
+  cannot hold something else. Gameplay screenshot from \textit{Resident
+  Evil 4} (Capcom, 2005), from the assignment's Assets folder.}
+  \label{fig:re-inventory}
+\end{figure}
+
+\subsection{Hades: Kinesthetic Satisfaction}
+% ------------------------------------------------------------------
+The Dash-Strike maneuver and its visual feedback provide immediate
+satisfaction. The lack of friction in movement leads to a ``Flow
+State,'' where the player feels absolute mastery over the character's
+combat rhythm.
+
+In \textit{Hades}, dashing is not an escape tool with a cost: it is the
+core of the combat rhythm. Dash into an enemy, strike, dash out before
+the counterattack, and the game answers every input with instant visual
+and audio feedback. The loop is short, readable and repeatable, so the
+player stops thinking about the controls and starts thinking only about
+positioning --- the condition in which flow appears.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/hades_flow.png}
+  \caption{Flow dynamics: Zagreus dashes through a chamber in
+  \textit{Hades}, leaving the spectral trail of the dash-strike
+  maneuver. The frictionless movement and immediate visual feedback
+  are what keep the combat loop in a state of flow. Gameplay screenshot
+  from \textit{Hades} (Supergiant Games, 2020), from the assignment's
+  Assets folder.}
+  \label{fig:hades-flow}
+\end{figure}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.8cm,
+  every node/.style={draw, fill=loopfill, text=looptext, rounded corners=2pt, minimum width=2.4cm, minimum height=0.8cm, align=center, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, thick, color=loopborder}
+]
+  \node (dash) {Dash};
+  \node[right=of dash] (strike) {Strike};
+  \node[right=of strike] (feedback) {Visual feedback};
+  \node[below=of feedback] (flow) {Flow state};
+  \node[below=of dash] (mastery) {Mastery};
+  \draw[arrow] (dash) -- (strike);
+  \draw[arrow] (strike) -- (feedback);
+  \draw[arrow] (feedback) -- (flow);
+  \draw[arrow] (flow) -- (mastery);
+  \draw[arrow] (mastery) -- (dash);
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\small\textit{Figure 4: The continuous mastery loop in Hades --- dash,
+strike, immediate feedback, flow, mastery, and back to the dash.
+Diagram redrawn by the author in TikZ from the analysis above.}
+\end{center}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The three case studies show the same principle from three different
+angles: emotion in games is engineered through mechanics, not added on
+top of them. \textit{Slay the Spire} produces strategic anticipation by
+showing the player everything the enemy will do; \textit{Resident Evil
+4} produces oppressive vulnerability by making every item a spatial
+choice; \textit{Hades} produces flow by removing friction from movement
+and answering every input with immediate feedback. A designer who wants
+a specific emotion in the player should therefore start from the
+mechanic that constrains or reveals information in the right way ---
+because the feeling follows the system.
+
+\end{document}

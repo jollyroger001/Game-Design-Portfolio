@@ -1,38 +1,43 @@
-# Module 02: Systems & Experience Design
+# Module 02: Systems and Experience Design
 
-This module focuses on the transition from general design principles to the technical deconstruction of video games. It covers **Atomic Design**, **Emotional Experience**, and **Player Psychology**.
+This module focuses on the transition from general design principles to the technical deconstruction of video games. It covers atomic design, emotional experience, mechanical analysis, and player psychology — the point where I moved from identifying design atoms to analysing the human-system interaction.
 
-## 🎯 Learning Objectives
-- **Atomic Deconstruction:** Breaking down complex games into their fundamental building blocks (Mechanics, Rules, Resources, States).
-- **Experience Design:** Analyzing how specific design choices elicit visceral and emotional responses in players.
-- **Mechanical Analysis:** Deep-diving into a single core mechanic to evaluate its effectiveness and systemic impact.
-- **Player Profiling:** Critically evaluating player archetypes using models like the Bartle Taxonomy.
+## Assignments
+
+### 01 — Atomic Systems Analysis: Slay the Spire
+
+[Slay-the-Spire-Atomic-Breakdown.pdf](./Slay-the-Spire-Atomic-Breakdown.pdf) · [Slay-the-Spire-Atomic-Breakdown.tex](./Slay-the-Spire-Atomic-Breakdown.tex) — ✅ Complete, 5 pages
+
+I break *Slay the Spire* down into its fundamental components — atoms combining into molecules and systems — to show how the Intent System, hero-specific starting configurations, and the procedural map as a directed graph create a balanced roguelike experience.
+
+### 02 — Experience Design Analysis: Three Games
+
+[Experience-Design-Analysis-ThreeGames.pdf](./Experience-Design-Analysis-ThreeGames.pdf) · [Experience-Design-Analysis-ThreeGames.tex](./Experience-Design-Analysis-ThreeGames.tex) — ✅ Complete, 4 pages
+
+A comparative study of *Hades*, *Resident Evil 4*, and *Slay the Spire*, mapping one key mechanic of each game to the emotion it is designed to elicit: flow and mastery in *Hades*, oppressive vulnerability through the attaché-case inventory in *Resident Evil 4*, and strategic anticipation through information transparency in *Slay the Spire*.
+
+### 03 — Mechanical Analysis: Sekiro, the Deflect System
+
+[Mechanical-Analysis-Sekiro-Deflect.pdf](./Mechanical-Analysis-Sekiro-Deflect.pdf) · [Mechanical-Analysis-Sekiro-Deflect.tex](./Mechanical-Analysis-Sekiro-Deflect.tex) — ✅ Complete, 4 pages
+
+A deep dive into the core mechanical loop of *Sekiro: Shadows Die Twice*: I analyse the 30-frame deflect window, the proposed Spam Penalty algorithm, and Posture as a win condition, showing how a defensive action is recontextualised as an offensive resource.
+
+### 04 — Player Psychology: Bartle Types
+
+[Bartle-Types-Psychological-Analysis.pdf](./Bartle-Types-Psychological-Analysis.pdf) · [Bartle-Types-Psychological-Analysis.tex](./Bartle-Types-Psychological-Analysis.tex) — ✅ Complete, 3 pages
+
+A critical evaluation of the Bartle Taxonomy of player types, including my own Explorer/Achiever hybrid profile from my test result, a critique of the framework's limits, and proposals for dynamic profiling and multidimensional behavioural tracking.
+
+## Format
+
+Each assignment is provided as a LaTeX source file (`.tex`) and a compiled PDF (`.pdf`), typeset to the portfolio template (11pt, abstract, table of contents, captioned figures, conclusion). Images used across the module are collected in the shared [Assets/](./Assets/) folder at the module root.
+
+## Notes
+
+This module is complete: all four assignments are finished, with no missing content. It is the strongest module in the portfolio, and it established my working method: treating game design as a balance between technical precision and psychological impact.
 
 ---
 
-## 📂 Project Index
+Alessandro Paparo — Digital Bros Game Academy (DBGA) — February 2026, rebuilt to the portfolio template December 2026
 
-- [x] **01. Atomic Systems Analysis:** [Slay the Spire: A Systems Analysis](./01-Atomic-Systems-STS/Slay-the-Spire-Atomic-Breakdown.pdf) - *Status: Completed*
-    > Deconstruction of a rogue-like system into directed graphs, initial configurations, and the deterministic logic of the Intent System.
-
-- [x] **02. Experience Design Analysis:** [Emotional Response Mapping](./02-Experience-Design-Analysis/Experience-Design-Analysis-ThreeGames.pdf) - *Status: Completed*
-    > Comparative analysis of emotional responses: spatial tension in *Resident Evil*, "flow" in *Hades*, and strategic anticipation in *Slay the Spire*.
-
-- [x] **03. Mechanical Analysis:** [Sekiro: The Deflect System](./03-Mechanical-Analysis-Sekiro/Mechanical-Analysis-Sekiro-Deflect.pdf) - *Status: Completed*
-    > Deconstruction of the frame-perfect parry system: analysis of timing windows, "spam penalties," and Posture management as an offensive resource.
-
-- [x] **04. Player Psychology:** [Bartle Type Critique](./04-Bartle-Types-Analysis/Bartle-Types-Psychological-Analysis.pdf) - *Status: Completed*
-    > Critical evaluation of the Bartle Taxonomy: analysis of a personal Explorer/Achiever profile and proposals for dynamic profiling via telemetry.
-
----
-
-### 🎯 Module 02 Takeaway
-In this module, I transitioned from identifying design atoms to analyzing the **Human-System interaction**. By deconstructing *Sekiro's* mechanics and mapping emotional responses in *Resident Evil*, I've established a workflow that treats game design as a balance between technical precision and psychological impact.
-
----
-
-## 🛠 Engineering Insights
-Applying an engineering mindset to this module means looking at a game as a **dynamic system**. 
-- **System States:** Analyzing how the game engine handles transitions between player actions and environmental responses.
-- **Deterministic Logic:** Evaluating how transparent information (like the Intent System) removes frustration and rewards player agency.
-- **Human Factors:** Bridging the gap between technical mechanics (frames, collision) and the psychological impact on the user (UX).
+Licensed under CC BY-NC 4.0 — see LICENSE

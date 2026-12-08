@@ -1,0 +1,246 @@
+% ==================================================================
+%  Atomic Systems Analysis: Slay the Spire
+%  Deconstructing Roguelike Mechanics through Atomic Design
+%
+%  Module 02: Systems Analysis & Experience Design --- GD02
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (Slay-the-Spire-Atomic-Breakdown.pdf, February 2026), following
+%  the shared portfolio template. Content and wording are the
+%  author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 02 --- Atomic Systems: Slay the Spire}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Atomic Systems Analysis: Slay the Spire\\[0.2cm]
+\Large Deconstructing Roguelike Mechanics through Atomic Design\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 02: Systems Analysis \& Experience Design --- GD02}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document provides a technical breakdown of \textit{Slay the
+Spire} (Mega Crit, 2019) using the principles of Atomic Design. The
+objective is to isolate the core components of the game system,
+categorizing them into functional modules to understand how they
+interact to create a balanced roguelike experience. The analysis shows
+that the game's balance rests on two pillars: the Intent System, which
+removes hidden information from combat, and the directed graph of the
+act map, which turns progression into a strategic choice.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Slay the Spire} (Mega Crit, 2019)\\
+\textbf{Analysis level:} Atomic systems analysis --- \\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+This document provides a technical breakdown of \textit{Slay the Spire}
+using the principles of Atomic Design. The objective is to isolate the
+core components of the game system, categorizing them into functional
+modules to understand how they interact to create a balanced
+rogue-like experience.
+
+Atomic Design treats a game as a hierarchy of parts: small mechanics
+(atoms) combine into larger loops (molecules and systems). Applied to
+\textit{Slay the Spire}, this means separating what the player controls
+(cards, energy, health) from what the game controls (enemy intents,
+map structure, events), and then observing how the two sides interact
+turn after turn.
+
+% ------------------------------------------------------------------
+\section{Player Representation \& Starting Configurations}
+% ------------------------------------------------------------------
+In system terms, each hero (Ironclad, Silent, Defect, Watcher)
+represents a \textbf{Starting Configuration} defined by:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Health Pool (HP):} The primary indicator of system
+    integrity.
+  \item \textbf{Specialized Card Database:} A unique set of potential
+    interactions (mechanics) available to that specific system
+    instance.
+\end{itemize}
+
+Each hero therefore starts the run with a different set of tools and a
+different margin for error, but all four share the same underlying
+rules: the same energy economy, the same hand of cards, and the same
+map.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/sts_combat.png}
+  \caption{Combat sub-system in \textit{Slay the Spire}: the Ironclad
+  faces three Spheric Guardians. The interface shows Energy (1/3),
+  the hand of cards (Thunderclap highlighted), the hero's health
+  (79/79) and the enemies' health bars. Gameplay screenshot from
+  \textit{Slay the Spire} (Mega Crit, 2019), from the assignment's
+  Assets folder.}
+  \label{fig:combat}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Core Mechanics: The Intent System}
+% ------------------------------------------------------------------
+The system operates on turn-based, deterministic logic. The standout
+mechanic is the Intent System, which provides full transparency of
+enemy actions. It removes ``hidden information'' noise, transforming
+combat into a precise risk-assessment puzzle.
+
+Because the player can see exactly what each enemy intends to do ---
+attack, defend, apply a debuff --- every card played is a calculated
+decision rather than a guess. The challenge shifts from reacting to
+the unknown to optimizing a known situation with limited resources:
+energy, cards in hand, and health.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{System atom} & \textbf{Role in the system} \\
+    \midrule
+    Starting Configuration & Hero (Ironclad, Silent, Defect, Watcher): health pool and specialized card database. \\
+    Energy & Resource spent to play cards; refills each turn. \\
+    Hand & The set of cards available to the player this turn. \\
+    Intent System & Full transparency of enemy actions; removes hidden information from combat. \\
+    Map node & A system event: Combat, Elite, Rest or Shop. \\
+    Immediate goal & Reduce enemy HP to zero in the current encounter. \\
+    Ultimate goal & Ascend all acts and defeat the final boss to complete the run. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The atoms of the \textit{Slay the Spire} system and their
+  role, as identified in this analysis.}
+  \label{tab:atoms}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Game Space: The Directed Graph}
+% ------------------------------------------------------------------
+The game space is structured as a \textbf{2D Directed Graph}. Each
+node represents a system event such as Combat, Elite, Rest, or Shop.
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Pathfinding Strategy:} The player must optimize their
+    trajectory to maximize resource acquisition while minimizing the
+    probability of system failure.
+\end{itemize}
+
+The map is therefore not decoration: it is the strategic layer of the
+game. Choosing a path means choosing which resources to gain (a Rest
+site to heal, a Shop to buy cards and relics, an Elite for a powerful
+reward at high risk) and which threats to face, before the next combat
+even begins.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.58\textwidth]{Assets/sts_map.png}
+  \caption{Progression logic: the act map of \textit{Slay the Spire}
+  as a directed graph. The branching paths connect event nodes
+  (combat, elite, rest, shop, unknown) from the bottom of the act to
+  the boss at the top; the player chooses one path per floor.
+  Gameplay screenshot from \textit{Slay the Spire} (Mega Crit, 2019),
+  from the assignment's Assets folder.}
+  \label{fig:map}
+\end{figure}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.6cm,
+  every node/.style={draw, fill=loopfill, text=looptext, rounded corners=2pt, minimum width=2.1cm, minimum height=0.8cm, align=center, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, thick, color=loopborder}
+]
+  \node (start) {Start};
+  \node[right=of start] (combat) {Combat};
+  \node[right=of combat] (elite) {Elite};
+  \node[right=of elite] (boss) {Boss};
+  \node[below=of combat] (rest) {Rest};
+  \node[below=of elite] (shop) {Shop};
+  \draw[arrow] (start) -- (combat);
+  \draw[arrow] (combat) -- (elite);
+  \draw[arrow] (elite) -- (boss);
+  \draw[arrow] (combat) -- (rest);
+  \draw[arrow] (rest) -- (shop);
+  \draw[arrow] (shop) -- (boss);
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\small\textit{Figure 3: The act map as a directed graph --- nodes are
+system events (Combat, Elite, Rest, Shop) and edges are the paths the
+player can choose. Diagram redrawn by the author in TikZ from the
+analysis above.}
+\end{center}
+
+% ------------------------------------------------------------------
+\section{Objectives and Success Conditions}
+% ------------------------------------------------------------------
+The system defines two tiers of success:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Immediate Goal:} Resolve the current combat encounter
+    by reducing enemy HP to zero.
+  \item \textbf{Ultimate Goal:} Ascend all acts and defeat the final
+    boss to complete the system cycle (the ``Run'').
+\end{enumerate}
+
+The two tiers are linked: every immediate goal survived preserves the
+resources (health, gold, cards) needed for the ultimate goal, and every
+path chosen on the map is a bet on which resources the run will need
+next.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Deconstructing \textit{Slay the Spire} through Atomic Design shows a
+system in which every part has a clear, readable function. The hero is
+a starting configuration, the hand and the energy are the resources,
+the Intent System removes hidden information so that combat becomes a
+precise risk-assessment puzzle, and the map is a directed graph that
+turns progression into a strategic choice between resources and risk.
+The balance of the game comes from this transparency: the player always
+knows what the system will do next, and the challenge is to answer it
+with the limited tools the run has provided so far.
+
+\end{document}

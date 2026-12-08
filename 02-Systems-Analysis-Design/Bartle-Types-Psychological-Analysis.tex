@@ -1,0 +1,188 @@
+% ==================================================================
+%  Player Archetypes: Bartle Types
+%  Psychological Analysis and Systemic Social Dynamics
+%
+%  Module 02: Systems Analysis & Experience Design --- GD02
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (Bartle-Types-Psychological-Analysis.pdf, February 2026),
+%  following the shared portfolio template. Content and wording are
+%  the author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 02 --- Player Archetypes: Bartle Types}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Player Archetypes: Bartle Types\\[0.2cm]
+\Large Psychological Analysis and Systemic Social Dynamics\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 02: Systems Analysis \& Experience Design --- GD02}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent The Bartle Taxonomy is a fundamental framework for
+categorizing player behaviour. This analysis evaluates the four primary
+archetypes (Achievers, Explorers, Socializers, and Killers) and their
+interaction with game systems. The author's own assessment identifies a
+dominant Explorer/Achiever profile. The framework remains useful, but
+it has limits --- behaviour shifts between genres, and it has no place
+for modern archetypes such as Content Creators or Streamers --- so this
+analysis closes with two proposals for modernizing player profiling:
+dynamic profiling through real-time telemetry, and multidimensional
+personality webs.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Subject:} The Bartle Taxonomy of player types
+(Richard Bartle, 1996)\\
+\textbf{Analysis level:} Player psychology --- \\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+The Bartle Taxonomy is a fundamental framework for categorizing player
+behavior. This analysis evaluates the four primary archetypes
+(Achievers, Explorers, Socializers, and Killers) and their interaction
+with game systems.
+
+The taxonomy maps players along two axes: what they act on (the world
+or other players) and how they relate to it (acting on it, or
+interacting with it). Each quadrant of that map is one archetype, and
+each archetype wants something different from the same game.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.30\textwidth}p{0.38\textwidth}}
+    \toprule
+    \textbf{Archetype} & \textbf{Position on the axes} & \textbf{What the player acts on} \\
+    \midrule
+    Achievers & Acting on the world & Goals, points and progression in the game world. \\
+    Explorers & Interacting with the world & The systems and secrets of the game world. \\
+    Socializers & Interacting with players & Relationships with other players. \\
+    Killers & Acting on players & Other players, through competition and dominance. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four Bartle archetypes and their position on the
+  taxonomy's two axes (acting/interacting, players/world), as shown in
+  Figure~\ref{fig:bartle-result}.}
+  \label{tab:bartle}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Personal Profile: Explorer/Achiever Hybrid}
+% ------------------------------------------------------------------
+My personal assessment identifies a dominant \textbf{Explorer/Achiever}
+profile. This reflects a professional focus on mapping system logic and
+optimizing performance within defined rulesets.
+
+The two halves of the profile reinforce each other: the Explorer maps
+how a system works, and the Achiever uses that map to perform better
+inside it. For a game designer, this is a working method as much as a
+preference --- understand the rules first, then optimize within them.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Assets/bartle-test-result.png}
+  \caption{Bartle Taxonomy: personal assessment confirming a bias
+  towards systemic interaction. The result (marked ``MY RESULT'') falls
+  in the Achievers quadrant, on the border with the Explorers quadrant,
+  on the axes Acting/Interacting (vertical) and Players/World
+  (horizontal). Diagram from the author's own Bartle test result, from
+  the assignment's Assets folder.}
+  \label{fig:bartle-result}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Critical Evaluation}
+% ------------------------------------------------------------------
+Despite its importance, the framework presents limitations such as
+context dependency (behavior shifts between genres) and the lack of
+modern archetypes like Content Creators or Streamers.
+
+A player who is a Killer in a competitive shooter can be a Socializer
+in a cooperative game and an Explorer in an open world: the taxonomy
+describes a behaviour in a context, not a fixed identity. And the
+landscape it was built for has changed --- players who stream, create
+content or moderate communities play for an audience, a motivation the
+original four quadrants do not capture.
+
+% ------------------------------------------------------------------
+\section{Proposed Systemic Enhancements}
+% ------------------------------------------------------------------
+To modernize player profiling, I propose:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Dynamic Profiling:} Utilizing real-time telemetry to
+    track behavioral shifts during play sessions.
+  \item \textbf{Multidimensional Webs:} Moving to a
+    personality-based representation for more granular design
+    targeting.
+\end{itemize}
+
+Dynamic profiling would stop treating the archetype as a label assigned
+once: telemetry can observe how a player's behaviour changes during a
+session and across genres, and update the profile as it goes.
+Multidimensional webs would replace the four fixed quadrants with a
+personality-based representation, so that a design team can target
+combinations of motivations --- exploration, competition, sociability,
+creation --- instead of forcing each player into a single box.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The Bartle Taxonomy remains a fundamental tool for thinking about who
+plays a game and why: its two axes still explain, in one diagram, why
+the same system satisfies an Achiever and frustrates a Killer, or why
+an Explorer and a Socializer can love the same world for opposite
+reasons. My own profile --- Explorer/Achiever, confirmed by the test
+result in Figure~\ref{fig:bartle-result} --- reflects the way I approach
+games as a designer: map the system, then optimize within it. But the
+framework is thirty years old, and it should be used as a starting
+point, not as a fixed classification. Behaviour shifts between genres,
+and modern players create and stream as well as play. Profiling that
+updates itself through telemetry, and that represents players as
+multidimensional webs rather than single quadrants, is the direction a
+modern version of Bartle's idea should take.
+
+\end{document}
