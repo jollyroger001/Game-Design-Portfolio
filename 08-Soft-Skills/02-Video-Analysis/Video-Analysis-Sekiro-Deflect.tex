@@ -1,0 +1,234 @@
+% ==================================================================
+%  VIDEO ANALYSIS — Sekiro: Shadows Die Twice — The Deflect Mechanic
+%  Module 08: Soft Skills — GD08
+%  Alessandro Paparo — Digital Bros Game Academy (DBGA)
+%
+%  STATUS: Draft prepared from the assignment brief (December 2026).
+%  The video itself is NOT included here: it must be recorded by
+%  Alessandro Paparo, in one take, under 5 minutes, following
+%  VIDEO-SCRIPT.md and RECORDING-GUIDE.md in this folder.
+%  This document is the written companion to that video.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+% Sekiro accent: orange, as in the Action Systems Deconstruction (ADS 02).
+\definecolor{accent}{RGB}{211,84,0}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 08 --- Video Analysis}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Video Analysis\\[0.2cm]
+\Large Sekiro: Shadows Die Twice --- The Deflect Mechanic\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 08: Soft Skills --- GD08}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Sekiro: Shadows Die Twice} (FromSoftware, 2019) is built
+around a single defensive action: the deflect. Pressing guard in the
+half-second before an enemy strike lands turns defence into offence,
+damaging the enemy's posture until a Deathblow becomes possible. This
+analysis breaks the mechanic down, explains why it works, and presents
+the structure of the accompanying video analysis, recorded in one take
+in under five minutes.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Sekiro: Shadows Die Twice} (FromSoftware, 2019)\\
+\textbf{Mechanic analysed:} Deflect and the posture system\\
+\textbf{Video:} One take, under 5 minutes (recorded separately --- see
+\texttt{VIDEO-SCRIPT.md} and \texttt{RECORDING-GUIDE.md})\\
+\textbf{Source:} Draft prepared from the assignment brief, December 2026.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{Sekiro: Shadows Die Twice} is an action game set in a
+reimagined Sengoku-period Japan. The player controls Wolf, a shinobi
+armed with a katana, and the combat has one clear rule: do not run
+from the enemy's blade --- meet it. Where most action games treat
+blocking as a way to survive until an opening appears, \textit{Sekiro}
+makes the block itself the main weapon. The deflect is the mechanic
+the whole game is tuned around, and it is the reason the game was
+chosen for this analysis: it is a single input, easy to describe, but
+its consequences reach every other system in the game, from posture
+to boss design.
+
+% ------------------------------------------------------------------
+\section{The Mechanic: Deflect and Posture}
+% ------------------------------------------------------------------
+\subsection{How a deflect works}
+A deflect is a timed guard. Pressing the guard button just before an
+enemy attack lands --- within a window of roughly half a second ---
+produces a deflect: the attack is stopped without damage to Wolf, a
+bright spark and a metallic clang mark the success, and posture
+damage is dealt to the attacker. Holding guard instead simply blocks:
+the blow is stopped, but Wolf's own posture bar fills, and if it
+breaks, Wolf is staggered and left open.
+
+\subsection{Posture: the second health bar}
+Every enemy has two bars: vitality and posture. Attacks reduce
+vitality; deflects and attacks fill posture. When an enemy's posture
+bar is full, the enemy is staggered and a red dot appears: the
+Deathblow, a single finishing strike. Vitality damage slows posture
+recovery, so the two bars work together --- wearing an enemy down
+makes the posture break arrive sooner. Posture recovers over time,
+for Wolf and for enemies alike, so backing off lets an enemy recover:
+the system rewards sustained pressure and punishes hesitation.
+
+\subsection{Why mashing does not work}
+Repeatedly tapping guard narrows the deflect window. The game
+detects the spam and makes each successive attempt less forgiving,
+so the player cannot brute-force timing by pressing the button as
+fast as possible. The mechanic demands reading the enemy: each
+attack has its own wind-up, speed and rhythm, and the deflect must
+match it.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/sekiro-posture.jpg}
+  \caption{The posture bar above an enemy's vitality bar in
+  \textit{Sekiro: Shadows Die Twice}. Filling it opens the Deathblow.
+  Screenshot \textcopyright{} FromSoftware; image reused from the
+  Module 09 System Interaction analysis in this portfolio.}
+  \label{fig:posture}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+    \toprule
+    \textbf{Response} & \textbf{What happens} & \textbf{Cost / risk} \\
+    \midrule
+    Deflect (timed guard) & No damage; posture damage to the enemy & Mistimed by a fraction, it becomes a block \\
+    Block (held guard) & No vitality damage; Wolf's posture fills & A full posture bar staggers Wolf \\
+    Dodge / step back & Avoids the hit entirely & Enemy posture recovers; pressure is lost \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three basic responses to an incoming attack, and what
+  each one costs.}
+  \label{tab:responses}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/posture-deathblow.jpg}
+  \caption{A posture break opening the Deathblow. The red dot is the
+  game's clearest piece of feedback: the reward for sustained,
+  well-timed defence. Screenshot \textcopyright{} FromSoftware;
+  image reused from the Module 05 Action Systems Deconstruction in
+  this portfolio.}
+  \label{fig:deathblow}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Analysis: Why the Mechanic Is Effective}
+% ------------------------------------------------------------------
+\subsection{Readable feedback}
+The deflect is effective because its feedback is immediate and
+unmistakable: a distinct sound, a spark, a visible chunk of the
+posture bar. The player never has to guess whether a deflect worked.
+That readability is what makes the mechanic teachable in a video of
+under five minutes --- the viewer can see the cause and the effect
+in the same second.
+
+\subsection{Risk and reward in one input}
+A deflect is both the safest and the most aggressive option at the
+same time. It avoids damage, and it advances the fight towards the
+Deathblow. The risk is entirely in the timing: half a second early
+and it is a block; half a second late and the hit lands. This
+compression of risk and reward into one input is what gives the
+combat its rhythm --- fights become duels of timing rather than
+exchanges of damage.
+
+\subsection{Depth without complication}
+The input never changes, but the situations do. Faster enemies,
+delayed swings, multi-hit combinations and perilous attacks (which
+cannot be deflected and must be countered differently) keep the
+same button meaningful for the whole game. The depth comes from
+reading the enemy, not from learning new controls. Boss fights act
+as examinations of the mechanic: Genichiro Ashina, fought roughly
+halfway through the game, is essentially a test of whether the
+player has learned to deflect rather than to dodge.
+
+\subsection{The experience it creates}
+The mechanic produces tension and mastery in sequence. Early on,
+every deflect feels like a gamble; later, a clean series of deflects
+against a fast boss feels like playing an instrument. The experience
+is one of earned control: the game never becomes easier, the player
+becomes more precise.
+
+% ------------------------------------------------------------------
+\section{Structure of the Video Analysis}
+% ------------------------------------------------------------------
+The video presents this analysis in one take, under five minutes,
+following the talking points in \texttt{VIDEO-SCRIPT.md}. Its
+structure mirrors the assignment brief: introduction, breakdown,
+analysis, summary.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.38\textwidth}p{0.18\textwidth}p{0.34\textwidth}}
+    \toprule
+    \textbf{Section} & \textbf{Time} & \textbf{On screen} \\
+    \midrule
+    Introduction: the game and the mechanic & 0:00--0:30 & Title screen / Wolf idle \\
+    Breakdown: how the deflect works & 0:30--1:50 & Posture bar; deflect in slow motion \\
+    Analysis: why it is effective & 1:50--2:55 & Boss fight footage (Genichiro) \\
+    Evidence: deflect vs.\ block vs.\ dodge & 2:55--3:20 & Side-by-side clips \\
+    Summary & 3:20--3:45 & Deathblow, closing line \\
+    \bottomrule
+  \end{tabular}
+  \caption{Planned structure of the video, about 4 minutes in total.}
+  \label{tab:video-structure}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The deflect works because it is simple to explain and hard to
+master: one timed input, clear feedback, and consequences that reach
+every fight in the game. It turns defence into the main offensive
+tool, teaches through its own feedback rather than through tutorials,
+and makes skill visible --- to the player, and to anyone watching.
+That is why it is the right mechanic for a short video analysis:
+in under five minutes, a viewer can understand what it is, see it
+work, and understand why it matters.
+
+\end{document}
