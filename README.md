@@ -112,11 +112,30 @@ User stories for a companion NPC and a Scrum report on changing priorities mid-s
 Indie launch strategy and project report for The Sylvan Forest.
 
 [View Module →](./15-Release-Strategies)
+
+### Module 16: Unreal Blueprints — Status: Completed
+
+Simple indoor level and Blueprint systems in Unreal Engine 4.27 (door, fire damage, health bar).
+
+[View Module →](./16-Unreal-Blueprints)
+
 ### Module 17: Specialist Platforms — Status: Completed
 
 Promo experience pitch: Scoop Rush, a three-minute browser game for Icy Bros.
 
 [View Module →](./17-Specialist-Platforms)
+
+### Module 18: Testing — Status: Completed
+
+Bug reports for Sisters of Abadon: a shop-corner crash and a blocked main quest.
+
+[View Module →](./18-Testing)
+
+### Module 19: Career Prep — Status: In Progress
+
+Updated CV for a Junior Game Designer role and preparation for a 3-minute design interview video.
+
+[View Module →](./19-Career-Prep)
 
 ## Format
 
