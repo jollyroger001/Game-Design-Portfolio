@@ -1,0 +1,388 @@
+% ==================================================================
+%  PROMO EXPERIENCE PITCH — SCOOP RUSH (ICY BROS)
+%  Module 17: Specialist Platforms — GD17, Assignment 1
+%  Game-Design-Portfolio — built from scratch from the assignment
+%  brief, December 2026. The author did not submit his own work for
+%  this module, so the pitch below was written from the brief: the
+%  client is Icy Bros, the local ice-cream franchise named in the
+%  brief; the game concept, the mechanics, the flavour names and the
+%  voucher scheme were invented for the pitch, as the brief itself
+%  asks ("feel free to use your imagination for flavours and flavour
+%  names"). No screenshot is invented: the document uses only TikZ
+%  diagrams.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: raspberry pink.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: raspberry pink accent ---
+\definecolor{accent}{RGB}{190,40,95}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 17 --- Promo Experience Pitch}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Promo Experience Pitch\\[0.2cm]
+\Large Scoop Rush --- a three-minute game for Icy Bros\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 17: Specialist Platforms --- GD17}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Scoop Rush} is a three-minute browser game for
+Icy Bros, a local ice-cream franchise: the player runs the
+counter, serves the right scoops to a queue of customers, and
+wins a voucher worth 10\%, 15\% or 20\% off in store. One input,
+no installation, no way to lose --- the game is a menu the
+player reads while playing, and the voucher is the reason to
+walk into the shop. This document pitches the game to Icy Bros,
+explains why every mechanic is there, and gives a six-week
+delivery plan ending in mid-spring.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Scoop Rush} --- promotional browser game for Icy Bros\\
+\textbf{Analysis level:} Pitch --- specialist platforms (web promo experience)\\
+\textbf{Source:} Built from scratch from the assignment brief,
+December 2026. The author did not submit his own work for this
+module; the client (Icy Bros), the game, the mechanics, the
+flavour names and the voucher scheme were invented for the pitch,
+as the brief asks.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The client and the goal}
+% ------------------------------------------------------------------
+Icy Bros is a local ice-cream franchise. It does not need a game;
+it needs customers in its shops in early spring, when the season
+starts and the first warm days bring people out. The brief is
+exact about what the experience must do: live on the company's
+own website, be playable in a web browser, last a few minutes,
+have a low amount of challenge, promote the ice-cream range, and
+let the player win a voucher --- 10\%, 15\% or 20\% off in local
+stores. Above all, it must be produced quickly and cheaply, and
+be on the website by the middle of spring.
+
+That last line is the real design constraint. A promotional game
+is not judged by how deep it is, but by how fast a stranger can
+understand it, finish it, and decide to visit a shop. Everything
+in this pitch follows from that: one input, three minutes, no
+failure, and the product itself --- the flavours --- as the
+content of the game.
+
+% ------------------------------------------------------------------
+\section{The game: Scoop Rush}
+% ------------------------------------------------------------------
+\textit{Scoop Rush} puts the player behind the counter of an Icy
+Bros shop on a busy spring afternoon. Customers queue up, each
+one with an order: a cone with one or two scoops of specific
+flavours, shown as a picture above their head. The player taps
+the flavour tubs to stack the scoops on the cone, then taps the
+customer to serve. Serve the right scoops before the customer's
+patience runs out, and the customer leaves happy; serve the
+wrong scoop, and the cone is wasted --- the player simply starts
+a fresh cone, with no penalty beyond lost time.
+
+A round lasts three minutes. The queue never stops, the orders
+get slightly busier (two-scoop orders appear after the first
+minute), and the score at the end decides the voucher: serve 3
+customers for 10\%, 6 for 15\%, 9 or more for 20\%. Everybody
+who finishes the round gets a voucher --- the tiers only decide
+how big it is. There is no game over screen, no lives, no
+leaderboard. The game ends with a voucher code and a map to the
+nearest Icy Bros shop.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.7cm,
+    box/.style={rectangle, rounded corners, draw=loopborder, fill=loopfill, text=looptext, font=\small, align=center, minimum width=3.4cm, minimum height=0.85cm},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+    \node[box] (a) {Customer arrives\\with an order};
+    \node[box, below=of a] (b) {Player taps the\\flavour tubs};
+    \node[box, below=of b] (c) {Scoops stack\\on the cone};
+    \node[box, below=of c] (d) {Serve --- or start\\a fresh cone};
+    \node[box, below=of d] (e) {Happy customer:\\+1 served};
+    \node[box, below=of e] (f) {3 minutes up:\\voucher by score};
+    \draw[arrow] (a) -- (b);
+    \draw[arrow] (b) -- (c);
+    \draw[arrow] (c) -- (d);
+    \draw[arrow] (d) -- (e);
+    \draw[arrow] (e) -- (f);
+    \draw[arrow] (e.east) -- ++(1.2,0) |- (a.east);
+    \node[font=\small\itshape, color=accent] at (5.6,-3.4) {next customer};
+  \end{tikzpicture}
+  \caption{The core loop of \textit{Scoop Rush}: one order, one
+  cone, one happy customer --- repeated for three minutes until
+  the voucher is earned. Diagram by the author.}
+  \label{fig:loop}
+\end{figure}
+
+The whole game is one screen: the counter at the bottom, the
+flavour tubs in a row, the queue of customers above. It runs in
+any browser, on desktop and on phone, with a single input ---
+click or tap. There is nothing to install, nothing to download,
+and nothing to learn before the first order: the first customer
+wants one scoop, and the tub it points at is highlighted.
+
+% ------------------------------------------------------------------
+\section{Mechanics --- and why each one is there}
+% ------------------------------------------------------------------
+Icy Bros is an ice-cream company, not a game studio, so every
+mechanic below is justified by what it does for the client, not
+by what it does for the game. Nothing is in the pitch because it
+is fun alone; it is in because it sells ice cream, brings people
+into the shop, or keeps the cost down.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.64\textwidth}}
+    \toprule
+    \textbf{Mechanic} & \textbf{Why it is there (for Icy Bros)} \\
+    \midrule
+    One input only (tap / click) & Anyone can play --- including
+    customers who never play games, on any phone. No tutorial,
+    no learning curve, no one gives up before the first order. \\
+    Three-minute round & Fits a scroll break. Short enough that
+    a customer finishes it, long enough to read six flavours.
+    It also caps the cost: every play costs the same three
+    minutes of attention. \\
+    Customer patience bar & Creates mild urgency without
+    failure. The queue moves, the pace stays brisk, and the
+    player sees many orders --- which means many flavours. \\
+    Orders as pictures & The player reads the menu while
+    playing: every order is a flavour from the real range,
+    shown and named. The game is an advert the player chooses
+    to read. \\
+    Wrong scoop = fresh cone, no punishment & Low challenge,
+    as the brief asks. Nobody loses a voucher for a mistake,
+    so nobody leaves angry at the brand. \\
+    Serve streaks (3 in a row) & Rewards attention and gives a
+    reason to replay: a better streak is the honest way to
+    reach the 20\% voucher. \\
+    Voucher tiers by score & The better you play, the bigger
+    the discount --- and the tiers cap what the franchise
+    gives away. A 20\% voucher is earned, not handed out. \\
+    Share-your-score button & Word of mouth, free. A shared
+    score carries the Icy Bros name and the voucher offer to
+    the player's friends, with no media spend. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Every mechanic in \textit{Scoop Rush}, and the reason
+  it serves the client.}
+  \label{tab:mechanics}
+\end{table}
+
+What is deliberately \textit{not} in the game: no lives, no
+leaderboard, no accounts, no in-app purchases, no second level.
+A leaderboard would reward the few players who are good at
+games and bore everyone else; an account wall would lose half
+the visitors before the first scoop. The game is a shop window,
+not a hobby.
+
+% ------------------------------------------------------------------
+\section{The flavours}
+% ------------------------------------------------------------------
+The flavours are the product, so they carry the promotion. Each
+order in the game shows a real flavour from the Icy Bros range,
+under an invented name that makes it memorable --- the brief
+explicitly asks for imagination here, and the names do the
+advertising work that a plain list cannot.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.30\textwidth}p{0.30\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{Flavour (in-game name)} & \textbf{What it is} &
+    \textbf{Why it is in the game} \\
+    \midrule
+    Volcano Fudge & Dark chocolate, chilli, fudge lava swirl &
+    The signature: dramatic, the one customers photograph. \\
+    Midnight Stracciatella & Black cocoa stracciatella &
+    The classic, renamed so regulars notice it again. \\
+    Cloud Nine Pistachio & Pistachio, meringue clouds &
+    The premium scoop; justifies the higher price tier. \\
+    Sunset Spritz & Blood orange, spritz-style sorbet &
+    The spring flavour --- the reason the game launches
+    in spring. \\
+    Nonna's Lemon Garden & Amalfi lemon, fresh basil &
+    The local story: Amalfi lemons, a family recipe. \\
+    Berry Avalanche & Mixed berries, white chocolate chunks &
+    The colourful one; the tub customers point at first. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The six flavours in \textit{Scoop Rush}. Each name is
+  invented for the pitch; each flavour maps to a real product in
+  the Icy Bros range, to be confirmed with the client before
+  launch.}
+  \label{tab:flavours}
+\end{table}
+
+Six flavours is a deliberate number: enough to make orders
+varied (one-scoop and two-scoop combinations), few enough that a
+three-minute game teaches all of them. The player who finishes
+a round has seen the whole range, and the flavour they liked
+most is the one they will ask for in the shop --- which is the
+entire point of the exercise.
+
+% ------------------------------------------------------------------
+\section{The voucher scheme}
+% ------------------------------------------------------------------
+The voucher is the bridge between the website and the shop. It
+must feel generous to the player and safe to the franchise, so
+the scheme is simple and its limits are stated up front.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.22\textwidth}p{0.48\textwidth}}
+    \toprule
+    \textbf{Customers served} & \textbf{Voucher} &
+    \textbf{What it means} \\
+    \midrule
+    3--5 & 10\% off & Everyone who finishes a round wins
+    something: the visit is rewarded, not the skill. \\
+    6--8 & 15\% off & A good round. The player served the queue
+    well and earns a visibly better discount. \\
+    9 or more & 20\% off & A great round. Rare enough to feel
+    earned, common enough to be worth chasing. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Voucher tiers in \textit{Scoop Rush}. One voucher per
+  play; the best score of the day counts.}
+  \label{tab:vouchers}
+\end{table}
+
+\textbf{How it works.} At the end of the round the player sees
+a unique code on screen and can have it sent by e-mail. The
+code is valid for 14 days in any Icy Bros shop, for one ice
+cream per visit, and is checked at the till against a short
+list of issued codes. \textbf{Anti-abuse, kept simple:} one
+voucher per e-mail address per week, codes are single-use, and
+the score thresholds are tuned so the 20\% tier needs a genuinely
+good round, not a lucky one. No accounts, no app, no personal
+data beyond an e-mail the player chooses to give --- the
+friction stays low, and the franchise still knows how many
+vouchers were issued, redeemed, and in which shop.
+
+The cost is bounded by design: the franchise decides in advance
+how many codes to issue per week, and the game stops issuing new
+codes when the week's batch is gone (the player is told, and
+invited to try again next week --- which is itself a reason to
+come back).
+
+% ------------------------------------------------------------------
+\section{Delivery schedule}
+% ------------------------------------------------------------------
+The brief's hardest requirement is the deadline: on the website
+by the middle of spring, produced quickly and cheaply. The plan
+below is six weeks, with the game first playable at the end of
+week 2 --- early enough that Icy Bros can try it, change the
+flavours, and still hit spring.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.16\textwidth}p{0.40\textwidth}p{0.36\textwidth}}
+    \toprule
+    \textbf{When} & \textbf{What is delivered} &
+    \textbf{Who checks it} \\
+    \midrule
+    Week 1 & Prototype: one screen, two flavours, one customer,
+    timer running. & Designer + developer: does the tap feel
+    right? \\
+    Week 2 & \textbf{First playable:} full loop, six flavours,
+    patience bars, score. & Icy Bros plays it: flavours and
+    names approved here. \\
+    Week 3 & Voucher system: tiers, unique codes, e-mail
+    delivery, till list. & Franchise: codes tested in one shop. \\
+    Week 4 & Playtest with 10 real customers (friends, staff,
+    regulars): is it clear in 10 seconds? & Fixes only --- no
+    new mechanics after this week. \\
+    Week 5 & Polish: sounds, animations, share button, mobile
+    check on old phones. & Final client approval. \\
+    Week 6 & \textbf{Launch, mid-spring:} embedded on the Icy
+    Bros website, QR codes in shops. & Live: codes issued and
+    redeemed counted daily. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Delivery schedule: six weeks from prototype to launch,
+  first playable at the end of week 2.}
+  \label{tab:schedule}
+\end{table}
+
+The schedule is short because the game is small. One designer
+and one developer, one screen, one input, six flavours, no
+server beyond a code list. Anything that would take longer ---
+accounts, leaderboards, a second game mode --- is cut before it
+is discussed, because the deadline is the product: a game that
+arrives after spring is worth nothing to an ice-cream franchise.
+
+% ------------------------------------------------------------------
+\section{Costs and risks}
+% ------------------------------------------------------------------
+\textbf{Costs.} Small by design: a two-person team for six
+weeks, a single HTML5 game (no engine licence, no app-store
+fees), hosted on the website Icy Bros already has. The only
+ongoing cost is the vouchers themselves, and those are bounded
+by the weekly batch and by the fact that every redeemed voucher
+is a customer already inside a shop, buying an ice cream.
+
+\textbf{Risks, and how they are handled.} \textit{Voucher
+fraud:} single-use codes, one per e-mail per week, weekly cap
+(see Section 5). \textit{Flavours do not match the real range:}
+the client approves names and flavours in week 2, before any
+art is finalised. \textit{Nobody plays:} the game is embedded
+on the homepage and on a QR code at the till --- the player is
+already a customer, not a stranger on the internet. \textit{The
+game feels cheap:} it is simple, but it is finished and
+polished in its one screen; a small polished game beats a big
+unfinished one, especially when the deadline is spring.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Scoop Rush} is not a game that happens to be about ice
+cream; it is an ice-cream shop that happens to be playable.
+Three minutes, one input, six flavours the player learns by
+serving them, and a voucher that turns a website visit into a
+walk into the shop. It is cheap because it is small, it is fast
+because it is one screen, and it is on the website by
+mid-spring because the plan puts the first playable version in
+the client's hands in week 2. For Icy Bros, the measure of
+success is not how many people play --- it is how many vouchers
+come back through the till.
+
+\end{document}
