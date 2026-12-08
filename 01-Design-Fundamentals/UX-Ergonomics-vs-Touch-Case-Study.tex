@@ -1,0 +1,202 @@
+% ==================================================================
+%  UX Case Study: Ergonomics vs. Minimalism
+%  Analysis of Haptic Feedback and Anatomical Alignment in HMI
+%
+%  Module 01: Design Fundamentals --- GD01
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (UX-Ergonomics-vs-Touch-Case-Study.pdf, 14 February 2026),
+%  following the shared portfolio template. Content and wording are
+%  the author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 01 --- UX: Ergonomics vs.\ Minimalism}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries UX Case Study: Ergonomics vs.\ Minimalism\\[0.2cm]
+\Large Analysis of Haptic Feedback and Anatomical Alignment in HMI\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 01: Design Fundamentals --- GD01}
+\date{14 February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This case study compares two human-machine interfaces
+that made opposite trade-offs: the vertical mouse, which sacrifices
+the familiar flat form factor for anatomical alignment, and the
+glass touch-control stovetop, which sacrifices tactile feedback for
+visual minimalism. One succeeds because it respects the body; the
+other fails because it removes the haptic cues a high-stakes task
+depends on. The lesson for game and interface design is direct:
+minimalism is only good design when it does not take away the
+feedback the user needs to act safely and confidently.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Subject:} Ergonomics vs.\ minimalism in
+human-machine interfaces (HMI)\\
+\textbf{Analysis level:} UX case study\\
+\textbf{Source:} Author's original draft (14 February 2026), rebuilt
+from scratch in \LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Positive UX: The Vertical Mouse}
+% ------------------------------------------------------------------
+The core experience focuses on providing a comfortable and ergonomic
+interface for extended digital interaction. Unlike traditional mice,
+the vertical design allows the wrist to remain in a neutral
+``handshake'' position, reducing muscular strain.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Designer's Intent:} Prioritizing long-term physical
+    health over the traditional flat form factor.
+  \item \textbf{System Success:} It addresses the rising issue of
+    Repetitive Strain Injuries (RSI) through anatomical alignment.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/vertical_mouse.png}
+  \caption{A vertical ergonomic mouse (Logitech MX Vertical): the
+  upright body holds the hand in the neutral ``handshake''
+  position, with the thumb rest and scroll wheel on the side.
+  Product photograph from the assignment's Assets folder
+  (\texttt{vertical\_mouse.png}), as used in the original PDF.}
+  \label{fig:mouse}
+\end{figure}
+
+The vertical mouse is positive UX because it changes the form to
+fit the body, not the body to fit the form. It looks unusual next
+to a flat mouse, and that is exactly the point: the familiar shape
+was the problem. By rotating the grip by roughly 57 degrees, the
+design removes the forearm pronation that a flat mouse forces on
+the wrist for hours at a time, and it does so without asking the
+user to learn a new interaction --- clicking and scrolling work
+exactly as before.
+
+% ------------------------------------------------------------------
+\section{Negative UX: Glass Touch-Control Stovetop}
+% ------------------------------------------------------------------
+These interfaces often prioritize a sleek, modern aesthetic at the
+expense of tactile feedback. If the surface is wet or the user's
+hands are greasy, the sensors frequently fail to register input.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Critical Failure:} The lack of physical knobs
+    requires constant visual focus, creating a hazard in high-speed
+    environments.
+  \item \textbf{Designer's Intent:} Sacrificing immediate usability
+    for ease of cleaning and visual minimalism.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/touch_stovetop.jpg}
+  \caption{A glass induction stovetop with flat touch controls: a
+  smooth black surface with printed cooking zones and a touch
+  slider in place of physical knobs. Product photograph from the
+  assignment's Assets folder (\texttt{touch\_stovetop.jpg}), as
+  used in the original PDF.}
+  \label{fig:stovetop}
+\end{figure}
+
+The stovetop fails on two counts at once. First, the interface is
+fragile in its real context of use: a kitchen is wet and greasy,
+and capacitive sensors do not work reliably with wet or greasy
+hands. Second, and more seriously, the flat surface removes the
+one feedback channel a cook relies on most --- touch. With a knob,
+the hand knows the setting without looking; with a glass panel, the
+eye must do all the work, in an environment where the eye is
+already busy watching hot food. What was sold as minimalism is, in
+practice, a transfer of effort from the hand to the eye, at the
+exact moment the user can least afford it.
+
+% ------------------------------------------------------------------
+\section{Ergonomics vs.\ Minimalism: The Comparison}
+% ------------------------------------------------------------------
+The two cases are mirror images of the same decision: what to
+sacrifice, and what to protect.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+    \toprule
+    \textbf{} & \textbf{Vertical mouse} & \textbf{Touch stovetop} \\
+    \midrule
+    What was sacrificed & The familiar flat form factor &
+      Physical knobs and tactile feedback \\
+    What was protected & Anatomical alignment, long-term health &
+      Ease of cleaning, visual minimalism \\
+    Feedback channels & Unchanged (click, scroll, grip) &
+      Reduced to vision alone \\
+    Failure mode & Looks unusual & Fails with wet or greasy hands;
+      demands constant visual focus \\
+    Verdict & Positive UX & Negative UX \\
+    \bottomrule
+  \end{tabular}
+  \caption{The same trade-off, made in opposite directions: the
+  mouse gives up familiarity to protect the body, the stovetop
+  gives up feedback to protect the look.}
+  \label{tab:comparison}
+\end{table}
+
+The difference is not that one product is minimalist and the other
+is not --- both are. The difference is what the minimalism cost.
+The mouse removes visual familiarity and keeps every feedback
+channel intact; the stovetop removes the feedback channel itself.
+Aesthetic minimalism is a legitimate goal, but only while the
+interface still tells the user, by touch as well as by sight, what
+is happening.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The vertical mouse and the touch-control stovetop show that
+ergonomics and minimalism are not enemies, but they are not the
+same thing either. Good design sacrifices the familiar to protect
+the body, as the mouse does; bad design sacrifices feedback to
+protect the look, as the stovetop does. For game design the lesson
+is the same one that runs through the whole module: an interface
+must confirm the user's action through the senses the task actually
+uses. When a high-stakes interaction loses its haptic cues, no
+amount of visual polish can make it safe --- or good.
+
+\end{document}

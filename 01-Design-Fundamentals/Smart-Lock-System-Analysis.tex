@@ -1,0 +1,92 @@
+% ==================================================================
+%  System Analysis: Smart Lock Series
+%  Electromechanical Interface & IoT Ecosystem Deconstruction
+%
+%  Module 01: Design Fundamentals --- GD01
+%  The author's original assignment (Smart-Lock-System-Analysis.pdf,
+%  14 February 2026), typeset as-is in the shared portfolio template.
+%  Text, order and wording are the author's own, unchanged; only the
+%  layout follows the template (title block, header/footer, table of
+%  contents). The abstract below is the author's own opening sentence.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 01 --- Smart Lock System Analysis}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries System Analysis: Smart Lock Series\\[0.2cm]
+\Large Electromechanical Interface \& IoT Ecosystem Deconstruction\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 01: Design Fundamentals --- GD01}
+\date{14 February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent A Smart Lock is an electromechanical system designed to bridge physical security with the digital IoT ecosystem.
+\end{abstract}
+
+\tableofcontents
+
+\section{System Overview}
+A Smart Lock is an electromechanical system designed to bridge physical security with the digital IoT ecosystem. It executes locking operations upon receiving encrypted cryptographic keys via wireless protocols such as Bluetooth or Wi-Fi. From an engineering perspective, it represents the strategic transition of a legacy mechanical interface into a networked asset.
+
+\section{Core Components}
+The system architecture is divided into two primary interfaces:
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Physical Interface:} The internal thumb-turn and the mechanical deadbolt mechanism.
+  \item \textbf{Digital Interface:} Proximity sensors and the dedicated smartphone application.
+  \item \textbf{Connectivity Layer:} Bluetooth Low Energy (BLE) and Wi-Fi bridges for remote telemetry and access control.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Assets/smart_lock_layout.png}
+  \caption{System Layout: The circular form factor acts as a primary interface for both manual and digital interaction.}
+  \label{fig:system-layout}
+\end{figure}
+
+\section{Affordances and Signifiers}
+Following the principles of Don Norman, the device utilizes specific design cues to guide user interaction:
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Affordance:} The prominent circular shape of the interior casing invites a rotation movement, providing an intuitive manual override.
+  \item \textbf{Signifier:} The integrated LED ring uses universal color coding to communicate system status: Red (Locked) and Blue (Pairing/Activity).
+\end{itemize}
+
+\section{The Feedback Loop}
+The system employs a multi-channel feedback system to ensure user certainty:
+\begin{enumerate}[leftmargin=1.2em]
+  \item \textbf{Haptic:} Tactile resistance felt when the bolt successfully engages the strike plate.
+  \item \textbf{Auditory:} The distinct mechanical sound of the motor confirming a state transition.
+  \item \textbf{Visual:} Immediate push notifications sent to the smartphone, closing the loop between physical events and digital confirmation.
+\end{enumerate}
+
+\end{document}

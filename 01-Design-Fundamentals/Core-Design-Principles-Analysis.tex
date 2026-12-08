@@ -1,0 +1,225 @@
+% ==================================================================
+%  Design Principles Analysis
+%  From Dieter Rams to Modern Game Systems
+%
+%  Module 01: Design Fundamentals --- GD01
+%  Rebuilt from scratch in LaTeX from the author's original PDF
+%  (Core-Design-Principles-Analysis.pdf, February 2026), following
+%  the shared portfolio template. Content and wording are the
+%  author's own; language made uniform English, structure
+%  completed (abstract, table of contents, conclusion).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 01 --- Core Design Principles Analysis}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Design Principles Analysis\\[0.2cm]
+\Large From Dieter Rams to Modern Game Systems\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 01: Design Fundamentals --- GD01}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This analysis applies Dieter Rams' ten principles of
+``Good Design'' to modern game systems. Three principles are
+examined in depth: innovation, through the Intent System of
+\emph{Slay the Spire}; aesthetics, through the environmental
+storytelling of \emph{Journey}; and understandability, through the
+health bar as a universal visual signifier. The thread running
+through all three is Rams' ``Less, but better'': functional clarity
+and minimalism reduce the player's cognitive load, so that attention
+goes to the decisions that matter.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Subject:} Dieter Rams' principles of good design,
+applied to game systems\\
+\textbf{Analysis level:} Design principles analysis\\
+\textbf{Source:} Author's original draft (February 2026), rebuilt
+from scratch in \LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The Legacy of Dieter Rams: The T3 Radio}
+% ------------------------------------------------------------------
+The Braun T3 Radio, designed by Dieter Rams, is the epitome of the
+principle ``Less, but better''. Its minimalist aesthetic and focus
+on a single, prominent circular interface directly inspired the
+first generation of the Apple iPod. Both devices prioritize
+functional clarity, reducing the cognitive load required to interact
+with complex technology.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/braun_t3.jpg}
+  \caption{The Braun T3 Radio (1958), designed by Dieter Rams: a
+  single prominent circular tuning dial beside the speaker grille,
+  and nothing else on the face of the device. Photograph from the
+  assignment's Assets folder (\texttt{braun\_t3.jpg}), as used in
+  the original PDF.}
+  \label{fig:braun}
+\end{figure}
+
+The T3 is the foundation of this analysis because it proves the
+point in a single object: one control, clearly signified, does the
+whole job. The sections that follow test the same idea --- that
+removing noise makes the essential decision clearer --- against
+three of Rams' principles, each paired with a game system.
+
+% ------------------------------------------------------------------
+\section{Principle 01: Good Design is Innovative}
+% ------------------------------------------------------------------
+Innovation in game design often comes from the hybridization of
+established systems. \emph{Slay the Spire} innovated by merging
+deck-building strategy with rogue-like procedural generation. The
+standout feature is the Intent System: by showing exactly what the
+enemy will do, the game removes ``noise'' and focuses entirely on
+strategic calculation.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.1cm,
+      box/.style={draw=loopborder, fill=loopfill, text=looptext,
+        rounded corners, align=center, minimum width=2.9cm,
+        minimum height=0.9cm, font=\small},
+      arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+    ]
+    \node[box] (intent) {Enemy intent\\is shown};
+    \node[box, right=of intent] (read) {Player reads\\the intent};
+    \node[box, below=of read] (decide) {Strategic\\decision};
+    \node[box, below=of intent] (act) {Action,\\no guesswork};
+    \draw[arrow] (intent) -- (read);
+    \draw[arrow] (read) -- (decide);
+    \draw[arrow] (decide) -- (act);
+    \draw[arrow] (act) -- (intent);
+  \end{tikzpicture}
+  \caption{The Intent System loop, redrawn in TikZ from the
+  analysis: showing the enemy's next move removes hidden
+  information, so the player's turn becomes pure strategic
+  calculation.}
+  \label{fig:intent}
+\end{figure}
+
+The Intent System is innovative precisely because it subtracts
+rather than adds. Most games hide the enemy's next move and ask the
+player to guess; \emph{Slay the Spire} shows it openly, and the
+challenge moves entirely to the decision itself. That is Rams'
+innovation: not a new feature for its own sake, but a hybridization
+of two established systems --- deck-building and rogue-like
+generation --- refined until only the meaningful choice remains.
+
+% ------------------------------------------------------------------
+\section{Principle 02: Good Design is Aesthetic}
+% ------------------------------------------------------------------
+In \emph{Journey}, the aesthetic is functional. The use of color,
+light, and vast proportions guides the player instinctively toward
+the mountain. This visual harmony creates an emotional experience
+through pure form, fulfilling Rams' idea that an object's beauty is
+integral to its usefulness.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/journey_aesthetic.jpg}
+  \caption{The traveller crossing the desert toward the distant
+  mountain in \emph{Journey} (thatgamecompany, 2012): color, light,
+  and vast proportions guide the player without a single word of
+  instruction. Screenshot from the assignment's Assets folder
+  (\texttt{journey\_aesthetic.jpg}), as used in the original PDF.
+  Screenshot \textcopyright{} thatgamecompany.}
+  \label{fig:journey}
+\end{figure}
+
+Nothing in the image needs to be explained. The mountain is the
+goal, the light marks the way, and the scale of the landscape makes
+the direction obvious. \emph{Journey} shows that aesthetics in
+games is not decoration: when beauty carries information, it does
+the work of a tutorial, a map, and a compass at once.
+
+% ------------------------------------------------------------------
+\section{Principle 03: Good Design is Understandable}
+% ------------------------------------------------------------------
+The Health Bar is a primary visual signifier. It utilizes universal
+color coding (Green/Red) and a linear scale to communicate critical
+system information. It requires no tutorial; the intuitive
+``emptying'' of the bar provides immediate feedback on the player's
+state and priority.
+
+The health bar is the T3 dial of game interfaces: one element, one
+meaning, readable in a fraction of a second. A player who has never
+seen the game before still understands green as safe, red as danger,
+and a shrinking bar as urgency --- because the signifier borrows
+from conventions the player already knows. Understandable design is
+design that does not need to introduce itself.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}}
+    \toprule
+    \textbf{Rams principle} & \textbf{Game example} &
+      \textbf{What it shows} \\
+    \midrule
+    Innovative & \emph{Slay the Spire} Intent System & Removing hidden
+      information focuses play on strategic calculation. \\
+    Aesthetic & \emph{Journey} environmental storytelling & Beauty that
+      carries information guides the player without words. \\
+    Understandable & Health bar & A universal signifier needs no
+      tutorial. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three principles examined, with the game system each
+  one is tested against.}
+  \label{tab:principles}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+From the Braun T3 to \emph{Slay the Spire}, \emph{Journey}, and the
+health bar, the same lesson repeats: good design removes noise so
+that the essential decision, direction, or state stands out. Rams'
+``Less, but better'' is not a style preference, it is a functional
+strategy --- fewer elements, each one clearly signified, means less
+cognitive load and more room for the player to think, feel, and act.
+That is why a radio dial from 1958 still explains how a modern game
+interface should work.
+
+\end{document}
