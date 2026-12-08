@@ -1,0 +1,274 @@
+% ==================================================================
+%  GD18 — Testing: Bug Report — Sisters of Abadon
+%  Built from scratch from the assignment brief, December 2026.
+%  Template: portfolio-template.tex (God of War First Level Analysis).
+%  Accent: sober testing red.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: sober testing red (per-assignment accent) ---
+\definecolor{accent}{RGB}{150,40,40}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 18 --- Bug Report}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Bug Report\\[0.1cm]
+\Large Sisters of Abadon --- Level 4, ``Return to Isendar''\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 18: Testing --- GD18}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report turns a tester's weekend conversation into two
+detailed, reproducible bug reports for \textit{Sisters of Abadon}, in
+the standard format discussed in the live sessions. The first bug is a
+crash: crouching and standing rapidly in the back corner of the shop
+on Level 4 while wearing the Cape of Shrouding crashes the game in
+most attempts. The second bug blocks progression: once the Cape has
+been worn, the shopkeeper ignores the player permanently, so the quest
+``Fortune Seeker'' can never be handed in and the level cannot be
+finished. Both bugs come only from what the tester reported --- nothing
+has been added, and everything the conversation did not say is marked
+as unknown rather than guessed.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Sisters of Abadon} (fictional game from the assignment brief)\\
+\textbf{Level:} 4 --- ``Return to Isendar''\\
+\textbf{Source:} Built from scratch from the assignment brief,
+December 2026. The only source of facts is the tester's conversation
+quoted in the brief.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Method}
+% ------------------------------------------------------------------
+The assignment brief gives no bug reports --- only a conversation with
+a tester who played \textit{Sisters of Abadon} over the weekend and
+found a serious issue. This document converts that conversation into
+bug reports in the standard format from the live sessions: every report
+has a title, build, environment, severity, priority, numbered steps to
+reproduce, expected result, actual result, frequency, and notes.
+
+Two rules were followed throughout. First, \textbf{only facts from
+the conversation were used}: anything the tester did not say --- the
+exact build number, the platform, the hardware --- is recorded as
+unknown, not invented. Second, \textbf{the two bugs are kept
+separate}, even though they share a trigger (the Cape of Shrouding),
+because they are different defects with different consequences: one
+crashes the game, the other silently blocks the main quest line.
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{p{0.11\textwidth}p{0.33\textwidth}p{0.15\textwidth}p{0.13\textwidth}p{0.18\textwidth}}
+    \toprule
+    \textbf{ID} & \textbf{Title} & \textbf{Severity} & \textbf{Priority} & \textbf{Frequency} \\
+    \midrule
+    SOA-001 & Crash when crouching rapidly in the shop corner while wearing the Cape of Shrouding & Critical & Highest & 4/5 Valkyrie, 3/5 Hag \\
+    SOA-002 & Shopkeeper ignores the player permanently after the Cape of Shrouding has been worn --- ``Fortune Seeker'' cannot be handed in & High (progression-blocking) & High & Consistent once the Cape has been worn \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary of the two bugs reported in this document.}
+  \label{tab:summary}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Bug SOA-001 --- Crash in the Shop Corner}
+% ------------------------------------------------------------------
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.25\textwidth}p{0.65\textwidth}}
+    \toprule
+    \textbf{Field} & \textbf{Detail} \\
+    \midrule
+    ID & SOA-001 \\
+    Title & Game crashes when crouching and standing rapidly in the back corner of the shop while wearing the Cape of Shrouding \\
+    Build / Version & Build in test (the conversation gives no build number) \\
+    Environment & Level 4, ``Return to Isendar'' --- inside the shop, back corner. Characters: Valkyrie and Hag. Item equipped: Cape of Shrouding \\
+    Severity & \textbf{Critical} --- the game crashes to desktop \\
+    Priority & \textbf{Highest} --- a crash on a common action in a main-path location \\
+    Frequency & 4 out of 5 attempts as the Valkyrie (80\%); 3 out of 5 attempts as the Hag (60\%) \\
+    Reported by & Tester (weekend play session, via conversation) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Bug SOA-001 --- header fields.}
+  \label{tab:soa001}
+\end{table}
+
+\subsection{Steps to reproduce}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.2cm]
+  \item Start Level 4, ``Return to Isendar'', playing as the Valkyrie (the crash was also reproduced as the Hag).
+  \item Equip the Cape of Shrouding. Note: in this build the item is misspelled in-game as ``Cape of Shroudinh''.
+  \item Enter the shop.
+  \item Move to the back corner of the shop.
+  \item Crouch, then stand up, rapidly --- at least 5 times in quick succession.
+  \item Observe the result.
+\end{enumerate}
+
+\subsection{Expected result}
+The player crouches and stands freely, as anywhere else in the game.
+Nothing unusual happens.
+
+\subsection{Actual result}
+The game crashes. On some occasions an error code is shown instead:
+\texttt{QQ909B}.
+
+\subsection{Notes and observations}
+\begin{itemize}[leftmargin=1.2cm]
+  \item The crash happens \textbf{only} in that corner. The tester tried the same action elsewhere and nothing happened.
+  \item The crash happens \textbf{only} while wearing the Cape of Shrouding.
+  \item The tester found this crash while trying to reproduce a related behaviour: pickpocketing the shopkeeper while wearing the Cape without being noticed, even when not stealthed (see Bug SOA-002).
+  \item The misspelling of the item name (``Cape of Shroudinh'') is a separate, minor text defect in this build, noted here because it helps identify the item; it is not filed as its own bug.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Bug SOA-002 --- Shopkeeper Ignores the Player}
+% ------------------------------------------------------------------
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.25\textwidth}p{0.65\textwidth}}
+    \toprule
+    \textbf{Field} & \textbf{Detail} \\
+    \midrule
+    ID & SOA-002 \\
+    Title & Shopkeeper ignores the player permanently after the Cape of Shrouding has been worn --- quest ``Fortune Seeker'' cannot be handed in \\
+    Build / Version & Build in test (the conversation gives no build number) \\
+    Environment & Level 4, ``Return to Isendar'' --- the shopkeeper in the shop. Quest: ``Fortune Seeker'', received from the shopkeeper on the previous level, ``Trouble in the Evening'' \\
+    Severity & \textbf{High} --- blocks progression: without completing the quest, the level cannot be finished \\
+    Priority & \textbf{High} --- a main-quest blocker on the main path \\
+    Frequency & Consistent: every time the Cape had been worn, in the tester's session \\
+    Reported by & Tester (weekend play session, via conversation) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Bug SOA-002 --- header fields.}
+  \label{tab:soa002}
+\end{table}
+
+\subsection{Steps to reproduce}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.2cm]
+  \item On the previous level, ``Trouble in the Evening'', accept the quest ``Fortune Seeker'' from the shopkeeper.
+  \item Continue to Level 4, ``Return to Isendar''.
+  \item Equip the Cape of Shrouding.
+  \item Approach the shopkeeper without stealth. He does not notice the player at all.
+  \item Unequip the Cape of Shrouding.
+  \item Approach the shopkeeper again. He still ignores the player.
+  \item Attempt to hand in the quest ``Fortune Seeker''. It is impossible, and the level cannot be finished.
+\end{enumerate}
+
+\subsection{Expected result}
+The shopkeeper notices the player when the player is not stealthed.
+After the Cape is removed, interaction returns to normal and the
+quest can be handed in.
+
+\subsection{Actual result}
+Once the Cape of Shrouding has been worn, the shopkeeper ignores the
+player permanently --- even after the Cape is removed. The quest
+``Fortune Seeker'' cannot be handed in, and the level cannot be
+finished.
+
+\subsection{Notes and observations}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Control case:} if the Cape is never worn, the shopkeeper behaves normally. The defect is therefore tied to wearing the Cape, not to the quest or the level itself.
+  \item The tester repeatedly broke line of sight with the shopkeeper to check whether that was the cause. The conversation does not say this changed anything, so no conclusion is drawn from it here --- it is recorded only as a test the reporter already tried.
+  \item The same underlying behaviour was first noticed as a pickpocket exploit: wearing the Cape lets the player pickpocket the shopkeeper without being noticed, even when not stealthed. That observation is part of this bug's trigger, not a separate report.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{How the Two Bugs Relate}
+% ------------------------------------------------------------------
+Both bugs are triggered by the same item, in the same place: the Cape
+of Shrouding, in and around the shop on Level 4. Bug SOA-001 crashes
+the game when the player changes stance rapidly in the shop corner
+while wearing the Cape; Bug SOA-002 leaves the shopkeeper's detection
+permanently switched off once the Cape has been worn. That shared
+trigger suggests a single underlying problem in how the Cape changes
+the player's detection state --- most likely the state is set when the
+Cape is equipped and never properly restored --- but that is a
+hypothesis for the code team, not a fact from the conversation, and it
+is presented as such.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={draw=accent, thick, rounded corners=2pt, align=center, font=\small, minimum width=4.6cm, minimum height=0.75cm},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+    \node[box] (a1) {Wear the Cape of Shrouding};
+    \node[box, below=of a1] (a2) {Back corner of the shop};
+    \node[box, below=of a2] (a3) {Crouch / stand rapidly, $\geq$ 5 times};
+    \node[box, below=of a3, fill=accent!15] (a4) {\textbf{SOA-001: crash} (error QQ909B)};
+    \draw[arrow] (a1) -- (a2);
+    \draw[arrow] (a2) -- (a3);
+    \draw[arrow] (a3) -- (a4);
+    \node[box, right=1.4cm of a1] (b1) {Wear the Cape of Shrouding};
+    \node[box, below=of b1] (b2) {Shopkeeper does not notice player};
+    \node[box, below=of b2] (b3) {Remove the Cape --- still ignored};
+    \node[box, below=of b3, fill=accent!15] (b4) {\textbf{SOA-002: quest blocked}};
+    \draw[arrow] (b1) -- (b2);
+    \draw[arrow] (b2) -- (b3);
+    \draw[arrow] (b3) -- (b4);
+  \end{tikzpicture}
+  \caption{The two trigger chains. Both start with the Cape of Shrouding; one ends in a crash, the other in a blocked quest. Redrawn from the tester's conversation --- no screenshots were supplied with the brief.}
+  \label{fig:chains}
+\end{figure}
+
+For the fix, the two bugs should be treated together: fix the
+detection state the Cape changes, re-test both the crash
+(crouch/stand in the corner, both characters) and the quest hand-in
+(with and without the Cape), and regression-test pickpocketing and
+stealth around the shopkeeper, since the same state is involved.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Two bugs, both reproducible, both from one conversation. SOA-001 is a
+critical crash with a clear, numbered reproduction and a high hit rate
+on both playable characters. SOA-002 is a progression blocker: a
+single item, worn once, permanently breaks the shopkeeper's detection
+and makes Level 4 impossible to finish. The reports above give the
+code team everything the tester knew --- exact steps, expected versus
+actual results, frequencies, and the control case --- and nothing the
+tester did not say. The next step belongs to the code team: reproduce
+both bugs from these steps, fix the Cape's detection state, and confirm
+the fix against the same steps.
+
+\end{document}
