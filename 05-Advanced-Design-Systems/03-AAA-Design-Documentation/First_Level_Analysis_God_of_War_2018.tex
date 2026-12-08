@@ -1,0 +1,296 @@
+% First Level Analysis: God of War (2018) — professional version
+% Module 05 — Advanced Design Systems (GD05)
+% Game-Design-Portfolio, jollyroger001
+%
+% Based on the author's coach-corrected draft "GD05_Design_Document.pages"
+% (GD05 First Level Analysis, Alessandro Paparo, June 2022), rebuilt from
+% scratch in LaTeX and fully improved: uniform English, corrected language,
+% complete structure, a redrawn core-loop diagram, tables for controls and
+% UI, and the author's own screenshots, recovered from the .pages file.
+% Compile on Overleaf with pdfLaTeX.
+% Images are in Assets/ next to this file.
+%
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{GD05 --- First Level Analysis}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries First Level Analysis:\\[0.2cm]
+God of War (2018)\\[0.4cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 05: Advanced Design Systems --- GD05}
+\date{December 2026 --- professional version,\\
+based on the coach-corrected draft (June 2022)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This is a first level analysis of \textit{God of War} (2018): a
+structured reading of the game at its most basic level --- what it is,
+where it is set, how it plays, what its core loop is, which mechanics
+carry it, who the characters are, how the player controls it, and what
+counts as success. It is the foundation for the fuller analysis in
+\textit{Full Game Analysis: God of War (2018)} (ADS 03), which builds on
+this document with a complete systems, combat and progression analysis.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{God of War} (2018)\\
+\textbf{Analysis level:} First level --- overview, gameplay, core loop,
+core mechanics, characters, controls and UI, success criteria\\
+\textbf{Source:} Author's coach-corrected draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{God of War} is the first chapter of the second saga, set in
+Norse mythology. After the Greek saga, the series moves to a new
+mythology, a new world and a new tone --- and the analysis starts there:
+what changes when a series known for scale and rage becomes a story
+about a father and a son?
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+The game is set in a completely different location from the previous
+ones. From Greece, the player faces the cold lands of the North, more
+precisely Midgard. At his side is his young son Atreus, with whom he
+will have to embark on a long journey in order to honour his late
+wife's last wish: to scatter her ashes in Jotunheim, the land of the
+giants.
+
+The introduction already contains the whole game in miniature: a new
+place, a companion who is also a responsibility, and a personal
+objective that gives the journey its meaning.
+
+% ------------------------------------------------------------------
+\section{Gameplay}
+% ------------------------------------------------------------------
+The playstyle is purely action, with RPG components that diversify it
+from its predecessors. Combat is close, heavy and deliberate, and it is
+layered with progression: skills to unlock, armour to equip, weapons
+to upgrade. The game is not an RPG with action elements, nor an action
+game with a few numbers attached --- it is an action game whose RPG
+layer changes how the action feels from one hour to the next.
+
+% ------------------------------------------------------------------
+\section{Core Loop}
+% ------------------------------------------------------------------
+The core loop of the game is a three-step cycle, shown in
+Figure~\ref{fig:loop}. It is deliberately simple: the player defeats
+enemies, earns a reward, and uses it to level up --- and levelling up
+lets the player defeat stronger enemies.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=2.2cm,
+    box/.style={draw=loopborder, thick, fill=loopfill, rounded corners=8pt, minimum width=3.2cm, minimum height=1.2cm, align=center, font=\large\bfseries, text=looptext},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+  ]
+    \node[box] (defeat) {DEFEAT\\ENEMIES};
+    \node[box, below right=1.2cm and 0.8cm of defeat] (reward) {REWARD};
+    \node[box, below left=1.2cm and 0.8cm of reward] (level) {LEVEL UP};
+    \draw[arrow] (defeat) to[bend left=25] (reward);
+    \draw[arrow] (reward) to[bend left=25] (level);
+    \draw[arrow] (level) to[bend left=25] (defeat);
+  \end{tikzpicture}
+  \caption{The core loop, redrawn from the author's original diagram: Defeat Enemies $\rightarrow$ Reward $\rightarrow$ Level Up $\rightarrow$ Defeat Enemies.}
+  \label{fig:loop}
+\end{figure}
+
+Each step is worth spelling out, because the loop only works if every
+step pays off:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Defeat Enemies.} Combat is the main activity. Enemies
+    are not only obstacles; they are the source of everything else.
+  \item \textbf{Reward.} Victory gives Hacksilver, experience, materials
+    and items. The reward is immediate and visible.
+  \item \textbf{Level Up.} Rewards are spent on skills, weapons and
+    armour. Levelling up is not an abstract number --- it changes what
+    the player can do in the next fight.
+\end{itemize}
+The loop is short, so the player feels progress every few minutes, and
+it repeats across the whole journey, so it can carry a full game.
+
+% ------------------------------------------------------------------
+\section{Core Mechanics}
+% ------------------------------------------------------------------
+\subsection{The Leviathan Axe}
+In \textit{God of War}, the axe is used for combat and puzzles. That
+double role is the central mechanic of the game.
+
+The Leviathan Axe can also be thrown. To do this, aim with L2 and press
+R1 to throw the axe in the chosen direction. It returns to Kratos's
+hand, so throwing it is a choice, not a loss: attack from a distance,
+freeze an enemy, or hit something in the environment.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/axe-puzzle-screenshot.png}
+  \caption{Kratos aiming the Leviathan Axe at distant seals in a snowy
+  area: the same throw used in combat, used here to solve an
+  environmental puzzle. Screenshot from the author's draft.}
+  \label{fig:axe}
+\end{figure}
+
+\subsection{Environmental Puzzles}
+There will be many situations in which the player will find themselves
+solving environmental puzzles in which the use of the axe will be
+fundamental, because the obstacles that are hit remotely will activate
+bridges, pulleys and different passages present in the game path.
+
+Just like the other weapons in the game, the Leviathan Axe comes with
+a host of abilities, bonuses and upgrades that can be unlocked and
+equipped to make it better. The player learns one tool and applies it
+in two contexts --- combat and puzzles --- which is why the mechanic
+is easy to learn and hard to exhaust.
+
+% ------------------------------------------------------------------
+\section{Characters}
+% ------------------------------------------------------------------
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.68\textwidth}}
+    \toprule
+    \textbf{Character} & \textbf{Role} \\
+    \midrule
+    Kratos & The player character: a Spartan warrior who fled Greece
+    and took refuge in a village in the northern lands. He is the
+    strength of the game --- in combat, and in the story. \\
+    Atreus & Kratos's son. He accompanies the player for the whole
+    journey. He fights alongside Kratos, translates the world, and
+    is the emotional centre of the story. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The two characters of the journey.}
+  \label{tab:characters}
+\end{table}
+
+In \textit{God of War}, the player embodies Kratos, the Spartan warrior
+who fled Greece and took refuge in a village in the northern lands.
+In \textit{God of War}, the player will be accompanied throughout the
+whole journey by Atreus, the son of Kratos. The relationship between
+them --- a father learning to trust, a son learning to grow --- is
+what turns a journey into a story.
+
+% ------------------------------------------------------------------
+\section{Controls, UI and Constraints}
+% ------------------------------------------------------------------
+In \textit{God of War}, the player can play with a gamepad or a
+keyboard. The inventory for items and weapons is reminiscent of the
+most common RPGs: there is a screen where the player has commands
+available for weapons, armour and various skills to equip. The goals
+achieved are placed within this screen and can be viewed at any time.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{UI element} & \textbf{What it shows / does} \\
+    \midrule
+    Weapons & The Leviathan Axe and other weapons, with upgrades. \\
+    Armour & Armour sets and their stats. \\
+    Skills & Skills to unlock and equip, bought with experience. \\
+    Map & Visited and unlocked areas. \\
+    Goals & Achieved goals, viewable at any time. \\
+    Codex & Information about the world, enemies and characters. \\
+    Resources & Collected materials and currencies. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The inventory screen: one place for weapons, armour, skills, map, goals, codex and resources.}
+  \label{tab:ui}
+\end{table}
+
+Figure~\ref{fig:inventory} shows the armour screen from the author's
+draft. It makes the RPG layer visible at a glance: on the right, the
+character's stats --- Strength, Runic, Defence, Vitality, Luck and
+Cooldown --- with hit points and level; on the left, enchantment
+sockets and equipped items. The numbers in the screenshot are from the
+author's playthrough, not fixed values: what matters for the analysis
+is the structure, not the single numbers.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/inventory-screen.png}
+  \caption{The inventory / armour screen: stats, enchantment sockets
+  and equipped items in one place. Screenshot from the author's draft.}
+  \label{fig:inventory}
+\end{figure}
+
+The main constraint of the controls is intentional: the game is built
+for a gamepad first, with the camera close behind Kratos, so the player
+sees the world at his scale. Keyboard play is possible, but the design
+--- aim with L2, throw with R1, command Atreus --- assumes a controller
+in the player's hands.
+
+% ------------------------------------------------------------------
+\section{Success Criteria and Rewards}
+% ------------------------------------------------------------------
+The challenge level is definitely very high. At the end of the first
+adventure, the player can choose whether to start a new game at a much
+higher difficulty than the previous one. This will bring the player
+much more important and satisfying rewards.
+
+Success in \textit{God of War} is therefore measured on two levels:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Finishing the journey.} Scattering the ashes in
+    Jotunheim --- the story goal, and the first measure of success.
+  \item \textbf{Mastering the systems.} Completing the game at a higher
+    difficulty, with better rewards, in New Game Plus --- the
+    systems goal, and the reason to play again.
+\end{itemize}
+The reward for the second is not only stronger items: it is the proof
+that the player has mastered the combat, the axe and the RPG layer
+that the first playthrough taught them.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+At first level, \textit{God of War} (2018) is easy to describe and hard
+to dismiss: a new mythology, a father and a son, an action game with a
+strong RPG layer, a three-step core loop --- defeat enemies, earn a
+reward, level up --- and one central mechanic, the Leviathan Axe, that
+serves combat and puzzles alike. The coach-corrected draft had all of
+this already; this version keeps its content, fixes its language,
+completes its structure and gives its images and its loop the place
+they deserve. The full systems analysis builds on this foundation in
+\textit{Full Game Analysis: God of War (2018)}.
+
+\end{document}
