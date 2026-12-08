@@ -46,6 +46,7 @@ Transitioning from theory to engine implementation. "Dodge the Hole" is our firs
 
 [View Module →](./04-Game-Development-Systems)
 
+
 ### Module 05: Advanced Design Systems — Status: In Progress
 
 Advanced system analysis of AAA games: stealth, action and design documentation.
@@ -57,6 +58,12 @@ Advanced system analysis of AAA games: stealth, action and design documentation.
 - ⏳ **ADS 05 — Planned — not yet started**
 
 [View Module →](./05-Advanced-Design-Systems)
+
+### Module 07: Endless Runner — Status: In Progress
+
+An Endless Runner built from scratch: a Unity base project, a comparative analysis of three real Endless Runners, and the pitch document for my own game, Marbles Run.
+
+[View Module →](./07-Endless-Runner)
 
 ## Format
 
