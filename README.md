@@ -76,6 +76,11 @@ Soft skills practised through game analysis: an MDA Framework breakdown of a gam
 How game systems work and interact: a game flow diagram of the Codec radio system in Metal Gear Solid (1998), and a report on system interaction — emergent gameplay — in Sekiro, Elden Ring, Rocket League and Death Stranding.
 
 [View Module →](./09-System-Design)
+### Module 10: UX Design — Status: Completed
+
+Screenshot menu flow and menu analysis of Oddworld: Abe's Exoddus (1998).
+
+[View Module →](./10-UX-Design)
 
 
 
