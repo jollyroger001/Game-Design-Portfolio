@@ -55,7 +55,7 @@ Planned — not yet started.
 
 ## Format
 
-Each assignment is a PDF written in LaTeX, with the LaTeX source (.tex) alongside it in the same folder and a README describing the work. All assignments follow the same portfolio template: abstract, table of contents, captioned figures and tables, and a conclusion.
+Each assignment is a PDF written in LaTeX, with the LaTeX source (.tex) alongside it in the same folder and a README describing the work. All assignments follow the same portfolio template: abstract and table of contents throughout, with captioned figures and tables and a conclusion where the assignment has them.
 
 ## Notes / Missing material
 
