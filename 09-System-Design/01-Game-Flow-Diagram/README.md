@@ -49,19 +49,10 @@ One typo in a note of my original diagram ("scegii se salvare ii di
 gioco") was corrected in the TikZ redraw to "scegli se salvare i dati di
 gioco" and is flagged in a footnote in the document.
 
-## Faithful version
-
-The faithful rebuild of my original submission — the diagram alone with
-only a short presenting text — is preserved untouched in this folder as
-`Game_Flow_Diagram_Codec_MGS-faithful.tex` /
-`Game_Flow_Diagram_Codec_MGS-faithful.pdf`.
-
 ## Files
 
 - `Game_Flow_Diagram_Codec_MGS.tex` / `.pdf` — the improved rewrite
   (this document)
-- `Game_Flow_Diagram_Codec_MGS-faithful.tex` / `.pdf` — the faithful
-  version of the original submission
 - `Assets/codec-diagram-original.png` — my original hand-drawn diagram
 
 The assignment brief (`.docx`) is reference only and is NOT part of this
