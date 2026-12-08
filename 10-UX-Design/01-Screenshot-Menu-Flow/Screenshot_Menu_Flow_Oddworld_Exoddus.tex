@@ -1,0 +1,458 @@
+% ==================================================================
+%  Screenshot Menu Flow — Oddworld: Abe's Exoddus (1998)
+%  Module 10 — UX Design (GD10), Assignment 1
+%  Game-Design-Portfolio, jollyroger001
+%
+%  REBUILD (December 2026)
+%  At Alessandro Paparo's request, this document was rebuilt from
+%  scratch from the assignment brief: his original files were too
+%  large to send. It uses ONLY the real menu system of Oddworld:
+%  Abe's Exoddus (Oddworld Inhabitants, 1998, PlayStation), verified
+%  against the original game manual, the Syonyx FAQ/Walkthrough
+%  (v2.0, 2006) and the PlayStation screenshots on MobyGames.
+%  Screenshots are real captures from the game, (c) Oddworld
+%  Inhabitants; sources are given in every caption. No image was
+%  generated or invented.
+%  Template: shared portfolio template (First Level Analysis: God of
+%  War (2018)). Compile with pdfLaTeX (two runs for the table of
+%  contents). Images are in Assets/ next to this file.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: burnt orange, from the fire-lettered title screen ---
+\definecolor{accent}{RGB}{180,85,0}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 10 --- Screenshot Menu Flow}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Screenshot Menu Flow\\[0.2cm]
+\Large Oddworld: Abe's Exoddus (1998)\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 10: UX Design --- GD10, Assignment 1}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document maps the complete menu system of
+\textit{Oddworld: Abe's Exoddus} (Oddworld Inhabitants, 1998) as a
+screenflow: every screen is named and numbered, every button is
+followed to the screen it opens, and the two flow diagrams in
+Section~3 show the whole system at a glance. The front end is a
+small, circular menu built around Abe's face; the in-game pause menu
+is where the game's most important feature lives --- QuikSave, the
+instant save that the first game lacked. The flow is short and
+legible, and that is its strength: a player can reach the game in
+three presses, and can save anywhere in two.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Oddworld: Abe's Exoddus} (Oddworld Inhabitants, 1998, PlayStation)\\
+\textbf{Analysis level:} UX design --- screenshot menu flow\\
+\textbf{Source:} Rebuilt from scratch in \LaTeX{} from the assignment brief (December 2026). The author's original files were too large to send, so this document was rebuilt from the briefs using the real menu system of the game, verified against the original PlayStation manual, the Syonyx FAQ/Walkthrough (v2.0, 2006) and the PlayStation screenshots on MobyGames. Screenshots: \textit{Oddworld: Abe's Exoddus} \copyright{} Oddworld Inhabitants; sources in the captions.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{Abe's Exoddus} is the second \textit{Oddworld} game and a
+``bonus game'' to the first part of the Oddworld Quintology. It runs
+on two PlayStation discs, it has no heads-up display at all, and it
+asks the player to rescue 300 Mudokons while sabotaging the Glukkons'
+SoulStorm Brew operation. Its menu system is deliberately small: a
+title screen, a four-item main menu, one GameSpeak reference section,
+an Options screen, a Load screen, and a pause menu that holds the
+whole save system. This document captures that system screen by
+screen.
+
+The brief asked for a screenflow document built from screenshots of
+each menu screen, with a maximum of about 30 screens, naming every
+screen so the reader always knows where they are, and noting pop-ups,
+confirmation messages and system feedback. The game itself has fewer
+than 30 menu screens, so the flow below covers the system in full:
+14 numbered screens, plus the loading screens and the system messages
+that interrupt play (see Section~5). Where a screen could not be
+captured as a real screenshot, it is drawn in the flow diagram and
+described in the screen table instead of being faked: no image in
+this document was generated or invented.
+
+Conventions used in this document: screen numbers (S1, S2, \ldots)
+are used in the text, the tables and the diagrams, so any screen can
+be found in seconds. Breadcrumbs are written as
+\textit{Main Menu \textgreater{} Begin \textgreater{} Player Select},
+the way the brief suggests. Button prompts are written as they
+appear on screen (\textbf{X} SELECT, \textbf{START}, and so on).
+
+% ------------------------------------------------------------------
+\section{The menu system at a glance}
+% ------------------------------------------------------------------
+Table~\ref{tab:screens} lists every screen in the system. The front
+end (S1--S7) is reached before play; the in-game screens (S8--S14)
+are reached from the pause menu or appear while playing.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{p{0.08\textwidth}p{0.28\textwidth}p{0.52\textwidth}}
+    \toprule
+    \textbf{No.} & \textbf{Screen} & \textbf{What it does / where it leads} \\
+    \midrule
+    S1 & Title screen & Fire-lettered logo; any button continues to the main menu. \\
+    S2 & Main menu & The hub: GameSpeak, Begin, Load, Options. \\
+    S3 & GameSpeak & Speech reference, one page per speaker; Exit returns to S2. \\
+    S4 & Player select & One Player / Two Player (two controllers needed for two-player). \\
+    S5 & Backstory & Recap movie of the first game; watch or skip, then play begins. \\
+    S6 & Load screen & Memory-card saves (up to 15); a line of text describes each save. \\
+    S7 & Options screen & Controller diagram; sound stereo / mono; tutorial videos. \\
+    S8 & Pause menu & START in game: Save to Memory Card, QuikSave, Load, Restart Path. \\
+    S9 & Save to Memory Card & Save / delete a file / switch Memory Card; first free block. \\
+    S10 & Load (from pause) & Same list as S6, plus Load QuikSave with $\square$. \\
+    S11 & Path statistics & Mudokons rescued on the path just finished. \\
+    S12 & Loading screen & Humorous loading card while the next area loads. \\
+    S13 & Disc-change prompt & ``Insert Disc 2'' when the game moves to the second disc. \\
+    S14 & Death / respawn & Not a menu: on death Abe restarts at the QuikSave or checkpoint. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Every screen in the menu system of \textit{Abe's Exoddus} (PlayStation, 1998). Screens S9--S10 are reached only from the pause menu.}
+  \label{tab:screens}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Screenflow diagrams}
+% ------------------------------------------------------------------
+Figure~\ref{fig:flow-front} shows the front end: from the title
+screen to the start of play. Figure~\ref{fig:flow-pause} shows the
+in-game system: the pause menu and everything that can happen while
+playing. Together they are the whole menu system; there is no other
+branch.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.55cm,
+      every node/.style={font=\small, align=center, draw, rounded corners=2pt, minimum width=2.5cm, minimum height=0.65cm},
+      arrow/.style={-{Stealth}, thick},
+      start/.style={fill=orange!25},
+      menu/.style={fill=orange!12},
+      action/.style={fill=gray!12, dashed}
+    ]
+    \node[start] (title) {S1 Title screen};
+    \node[menu, below=of title] (main) {S2 Main menu};
+    \node[menu, below left=of main, xshift=-0.6cm] (gs) {S3 GameSpeak};
+    \node[menu, below=of main] (begin) {S4 Player select};
+    \node[menu, below right=of main, xshift=0.6cm] (load) {S6 Load screen};
+    \node[menu, right=of load] (opt) {S7 Options};
+    \node[action, below=of gs, xshift=-0.4cm] (spk) {Speaker pages:\\Abe, Mudokon, Slig,\\Glukkon, Scrab, Paramite};
+    \node[action, below=of begin] (back) {S5 Backstory};
+    \node[start, below=of back] (game) {IN GAME\\Necrum Mines};
+    \draw[arrow] (title) -- (main);
+    \draw[arrow] (main) -- (gs);
+    \draw[arrow] (main) -- (begin);
+    \draw[arrow] (main) -- (load);
+    \draw[arrow] (main) -- (opt);
+    \draw[arrow] (opt) -- (main);
+    \draw[arrow] (gs) -- (spk);
+    \draw[arrow] (spk) -- (gs);
+    \draw[arrow] (begin) -- (back);
+    \draw[arrow] (back) -- (game);
+    \draw[arrow] (load) -- (game);
+  \end{tikzpicture}
+  \caption{Front-end flow: from the title screen to the start of play. Every branch returns to the main menu except Begin and Load, which start the game.}
+  \label{fig:flow-front}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.55cm,
+      every node/.style={font=\small, align=center, draw, rounded corners=2pt, minimum width=2.5cm, minimum height=0.65cm},
+      arrow/.style={-{Stealth}, thick},
+      start/.style={fill=orange!25},
+      menu/.style={fill=orange!12},
+      action/.style={fill=gray!12, dashed}
+    ]
+    \node[start] (game) {IN GAME};
+    \node[menu, below=of game] (pause) {S8 Pause menu\\(START)};
+    \node[menu, below left=of pause, xshift=-0.7cm] (save) {S9 Save to\\Memory Card};
+    \node[menu, below=of pause] (quick) {QuikSave\\(2nd item)};
+    \node[menu, below right=of pause, xshift=0.7cm] (load) {S10 Load};
+    \node[action, below=of save] (card) {Save / Delete file /\\Switch Memory Card};
+    \node[action, below=of load] (ql) {Load QuikSave\\($\square$)};
+    \node[menu, right=of load] (restart) {Restart Path};
+    \node[action, below=of pause, yshift=-2.6cm] (death) {S14 Death $\rightarrow$ respawn at\\QuikSave / checkpoint};
+    \node[action, right=of death] (disc) {S13 Insert Disc 2};
+    \draw[arrow] (game) -- (pause);
+    \draw[arrow] (pause) -- (save);
+    \draw[arrow] (pause) -- (quick);
+    \draw[arrow] (pause) -- (load);
+    \draw[arrow] (pause) -- (restart);
+    \draw[arrow] (pause.east) -- ++(0.9,0) |- (game.east);
+    \draw[arrow] (save) -- (card);
+    \draw[arrow] (card) -- (pause);
+    \draw[arrow] (quick) -- (game);
+    \draw[arrow] (load) -- (ql);
+    \draw[arrow] (ql) -- (game);
+    \draw[arrow] (restart) -- (game);
+    \draw[arrow] (game) -- (death);
+    \draw[arrow] (death) -- (game);
+    \draw[arrow] (game) -- (disc);
+    \draw[arrow] (disc) -- (game);
+  \end{tikzpicture}
+  \caption{In-game flow: the pause menu and the save system. The arrow from the pause menu back to the game is START (resume). Death is not a menu, but it is part of the flow: it always returns Abe to the last QuikSave or checkpoint.}
+  \label{fig:flow-pause}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{The screens}
+% ------------------------------------------------------------------
+
+\subsection{S1 --- Title screen}
+\textbf{Breadcrumb:} Boot \textgreater{} Title screen. After the Sony
+Computer Entertainment, GT Interactive and Oddworld Inhabitants
+logos, the title appears in burning letters (Figure~\ref{fig:title}).
+There is nothing to choose here: any button continues to the main
+menu. The title does the branding work for the whole game --- fire,
+parchment and the tagline ``Odd to the last drop'' --- before a single
+menu item appears.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/title-screen.jpg}
+  \caption{The title screen of \textit{Oddworld: Abe's Exoddus}: the logo in fire. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:title}
+\end{figure}
+
+\subsection{S2 --- Main menu}
+\textbf{Breadcrumb:} Title screen \textgreater{} Main menu. The main
+menu is the most recognisable screen in the game: a circular stone
+and bronze mechanism set into a wall, with Abe's face looking out
+from the centre hole (Figure~\ref{fig:mainmenu}). Four items are
+arranged around him: \textbf{GAMESPEAK} and \textbf{BEGIN} on the
+upper left, \textbf{LOAD} and \textbf{OPTIONS} on the lower right.
+At the bottom left, \textbf{X SELECT} tells the player how to
+confirm. The selected item is marked by a purple orb. There is no
+QUIT item on PlayStation: the only way out is the four-button soft
+reset (L1 + R1 + START + SELECT), which turns the screen green for
+several seconds. The menu has no music, only a low ambient drone,
+which is part of its atmosphere --- and part of its problem, analysed
+in the companion Menu Analysis document.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/main-menu.jpg}
+  \caption{The main menu: Abe in the circular stone mechanism, with GAMESPEAK and BEGIN on the left, LOAD and OPTIONS on the right, and X SELECT at the bottom left. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:mainmenu}
+\end{figure}
+
+\subsection{S3 --- GameSpeak}
+\textbf{Breadcrumb:} Main menu \textgreater{} GameSpeak. GameSpeak
+is not a game mode but a reference section: a stone slate that shows
+the speech commands for one speaker at a time, while the speaker's
+face demonstrates them in the centre hole. Abe's own page lists his
+commands (Hello, Follow Me, Wait, Fart, Laugh, Chant and more);
+further pages cover the other speakers --- Mudokons, Sligs,
+Glukkons, Scrabs and Paramites. Figure~\ref{fig:gamespeak} shows the
+GlukkonSpeak page, exactly as the manual prints it: hold L1 and press
+$\triangle$ HEY!, $\circ$ DO IT!, $\times$ STAY HERE, $\square$
+COMMERE; hold L2 and press $\triangle$ ALL O'YA, $\circ$ HELP!,
+$\times$ KILL 'EM!, $\square$ LAUGH. EXIT at the bottom returns to
+the main menu. GameSpeak is a menu that teaches a mechanic, and it is
+the only place in the game where every command is listed in one view.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/gamespeak-glukkonspeak.jpg}
+  \caption{The GameSpeak screen, on the GlukkonSpeak page: L1 commands on the left, L2 commands on the right, EXIT at the bottom. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:gamespeak}
+\end{figure}
+
+\subsection{S4--S5 --- Begin, player select and Backstory}
+\textbf{Breadcrumb:} Main menu \textgreater{} Begin \textgreater{}
+Player select \textgreater{} Backstory \textgreater{} In game.
+BEGIN offers the choice of a one- or two-player game; the
+two-player game needs two controllers. Before play starts, the
+player can watch the Backstory movie, a recap of the first game that
+brings a new player up to date on Abe's story. Watching it is
+optional, and skipping it goes straight into the Necrum Mines, where
+Abe and his friends have snuck in to sabotage the boilers. The
+Backstory is the game's only concession to players who never played
+\textit{Abe's Oddysee} --- and it is hidden one step behind BEGIN,
+where a new player may never think to look for it.
+
+\subsection{S6 --- Load screen}
+\textbf{Breadcrumb:} Main menu \textgreater{} Load. The Load screen
+lists the games saved on the Memory Card: up to fifteen saves fit on
+one card. Each entry carries a short line of text at the bottom of
+the screen describing the save location, so the player can tell the
+saves apart. Selecting a save restores the game at the last invisible
+restart location Abe passed before saving --- not necessarily the
+exact spot where he was standing. If no save exists, the list is
+empty and the player must go back and begin a new game.
+
+\subsection{S7 --- Options screen}
+\textbf{Breadcrumb:} Main menu \textgreater{} Options. The Options
+screen shows how the controller is configured --- the full button
+map, reproduced in the manual --- and gives minor control over the
+sound: stereo or mono. The manual's advice is to choose stereo.
+Later reviews also note short tutorial videos inside the Options
+menu, showing how to deal with particular situations. Options is a
+reference screen, not a settings screen in the modern sense: nothing
+here can be remapped, and there is no difficulty setting anywhere in
+the game.
+
+\subsection{S8 --- Pause menu}
+\textbf{Breadcrumb:} In game \textgreater{} Pause menu (START).
+Pressing START during play opens the pause menu, the working centre
+of the whole system. Its items, in order, are: Save to Memory Card,
+QuikSave (the second item from the top), Load, and Restart Path.
+Pressing START again resumes the game. Everything about saving and
+recovering from mistakes lives here, which is why the pause menu ---
+not the main menu --- is the screen the player sees most often.
+
+\subsection{S9 --- Save to Memory Card}
+\textbf{Breadcrumb:} In game \textgreater{} Pause \textgreater{}
+Save to Memory Card. The PlayStation reads the Memory Card for a few
+seconds, then offers three choices: save the game, delete a file, or
+switch Memory Cards. A save always goes into the first open block on
+the card. The manual's advice is blunt and correct: ``Quiksave is
+really fine, but use the Memory Card to save it for all time.'' A
+memory-card save is the only progress that survives switching the
+console off.
+
+\subsection{S10 --- Load from the pause menu, and QuikSave}
+\textbf{Breadcrumb:} In game \textgreater{} Pause \textgreater{}
+Load. The same save list as S6, with one addition: pressing
+$\square$ loads the QuikSave. QuikSave itself is not a screen at
+all --- it is an action in the pause menu, and that is the point.
+It takes no time, it works anywhere except during cinemas or while a
+screen is loading, and it records Abe's exact position, even in
+mid-air. When Abe dies, he reappears exactly where the QuikSave was
+made. The trap is symmetrical: QuikSaving a moment before dying
+creates an endless loop of death and rebirth, and the only way out
+is Restart Path, which restores the current path to its original
+condition.
+
+\subsection{S11--S14 --- Statistics, loading, disc change, death}
+\textbf{Path statistics (S11).} Between paths the game shows the
+statistics of the path just finished --- how many Mudokons were
+guided to safety --- before the next area begins. It is the game's
+only progress report, and the only screen that tells the player how
+the rescue mission is going.
+
+\textbf{Loading screen (S12).} Every load shows a stone-framed card
+with a joke: the best known reads ``NOW LOADING! SO SIT DOWN AN
+SHADDAP!'' over a Slig (Figure~\ref{fig:loading}). Loading screens
+are feedback as entertainment --- the game talks to the player while
+it works, instead of showing a bar.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/loading-screen.jpg}
+  \caption{A loading screen: ``NOW LOADING! SO SIT DOWN AN SHADDAP!'' The joke is the feedback --- there is no progress bar. Screenshot \copyright{} Oddworld Inhabitants (MobyGames, PlayStation screenshots).}
+  \label{fig:loading}
+\end{figure}
+
+\textbf{Disc-change prompt (S13).} The game spans two discs. At the
+changeover the game stops and asks for Disc 2; play resumes where it
+left off. It is the only system message that physically interrupts
+the session.
+
+\textbf{Death and respawn (S14).} There is no ``Game Over'' screen
+and no lives counter: Abe has unlimited lives. On death he restarts
+at the last QuikSave, or at the last invisible checkpoint if no
+QuikSave exists. Checkpoints are never shown on screen, so the
+player only discovers where one was by dying.
+
+% ------------------------------------------------------------------
+\section{System messages, confirmations and feedback}
+% ------------------------------------------------------------------
+The brief asked to note pop-ups, explicit approval messages and
+other system feedback. Table~\ref{tab:messages} collects them. The
+pattern is consistent: the game prefers jokes and short sentences to
+formal dialogs, and it almost never asks ``Are you sure?'' ---
+deleting a save file is the one destructive action, and even there
+the confirmation is a single menu choice rather than a typed
+approval.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{p{0.30\textwidth}p{0.58\textwidth}}
+    \toprule
+    \textbf{Message / feedback} & \textbf{When it appears, and what it does} \\
+    \midrule
+    ``NOW LOADING! SO SIT DOWN AN SHADDAP!'' & On every load; a joke instead of a progress bar. \\
+    Backstory prompt & After Begin: watch the recap movie or skip it. \\
+    Save / Delete file / Switch Memory Card & After choosing Save to Memory Card; the card is read first. \\
+    Load QuikSave ($\square$) & On the Load screen; restores the instant save. \\
+    ``Exit --- No Return'' signs & In game, before a point of no return; warns that a QuikSave may trap the player. \\
+    ``Insert Disc 2'' & At the disc changeover, mid-game. \\
+    Soft reset (L1 + R1 + START + SELECT) & Any time; the screen turns green for several seconds. \\
+    No ``Are you sure?'' dialogs & The game never asks for explicit approval; destructive actions are single menu choices. \\
+    \bottomrule
+  \end{tabular}
+  \caption{System messages and feedback in \textit{Abe's Exoddus}.}
+  \label{tab:messages}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The menu system of \textit{Abe's Exoddus} is small, circular and
+honest about what it is. The front end has four items and no
+settings worth the name; the pause menu has four items and holds the
+whole save system. Its best idea is QuikSave: a save that costs
+nothing, works anywhere, and turns the pause menu into a tool the
+player actually wants to open. Its weakest points are the ones this
+flow makes visible: there is no way to quit from the main menu, the
+Options screen cannot change anything that matters, and the player
+is never told where the invisible checkpoints are. A flow this short
+is easy to learn and easy to criticise --- which is exactly why it
+is a good subject for a menu analysis, carried out in the companion
+document.
+
+% ------------------------------------------------------------------
+\section*{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.2em]
+  \item Oddworld Inhabitants / GT Interactive, \textit{Oddworld: Abe's Exoddus} --- PlayStation manual (USA), 1998. Main menu, GameSpeak, loading and saving.
+  \item Syonyx, \textit{Oddworld: Abe's Exoddus --- FAQ/Walkthrough}, v2.0, March 2006. QuikSave, Restart Path, Load QuikSave.
+  \item MobyGames, \textit{Oddworld: Abe's Exoddus} --- PlayStation screenshots (Title Screen, Main menu, GameSpeak, loading screen), mobygames.com.
+  \item \textit{Oddworld: Abe's Exoddus}, Wikipedia. Release (27 November 1998), QuikSave, no heads-up display.
+  \item GD10 Assignment 1 --- Screenshot Menu Flow (brief, reference only).
+\end{itemize}
+
+\end{document}
