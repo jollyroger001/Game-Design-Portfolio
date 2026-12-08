@@ -51,7 +51,7 @@ Plus one line for Module 10 in the root README's module list:
 
 `- [Module 10: UX Design](10-UX-Design/) — Screenshot menu flow and menu analysis of Oddworld: Abe's Exoddus (1998).`
 
-Nothing from this module has been uploaded to GitHub yet. The repository stays private until I decide to make it public.
+Uploaded to GitHub in `10-UX-Design/` on 8 December 2026. The repository stays private until I decide to make it public.
 
 ---
 
