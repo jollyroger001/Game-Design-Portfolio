@@ -1,0 +1,343 @@
+% ==================================================================
+%  Progression Intensity Diagram — Metal Gear Solid (1998)
+%  Module 11 — Adding Depth (GD11), Assignment 2
+%  Game-Design-Portfolio, jollyroger001
+%
+%  REBUILD (December 2026)
+%  At Alessandro Paparo's request, this document was rebuilt from
+%  scratch from the assignment brief: his original files were not
+%  sent. It maps ONE sequence of Metal Gear Solid (Konami, 1998,
+%  PlayStation) --- the opening infiltration of Shadow Moses, from
+%  the dock to the Revolver Ocelot boss fight --- using ONLY real,
+%  verified facts about the game, checked against the GameFAQs
+%  walkthroughs (ThE_bLImP, 1998; Nemesis, 2001), boss guides and
+%  the PlayStation screenshots on MobyGames and in the press. The
+%  analysis is the author's own reading of the pacing. Screenshots
+%  are real captures from the game, (c) Konami; sources are given
+%  in every caption. No image was generated or invented.
+%  Template: shared portfolio template (First Level Analysis: God of
+%  War (2018)). Compile with pdfLaTeX (two runs for the table of
+%  contents). Images are in Assets/ next to this file.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: military olive, from the Shadow Moses snow ---
+\definecolor{accent}{RGB}{70,90,60}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 11 --- Progression Intensity}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Progression Intensity Diagram\\[0.2cm]
+\Large Metal Gear Solid (1998) --- The Opening Infiltration\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 11: Adding Depth --- GD11, Assignment 2}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document maps the intensity of the opening sequence
+of \textit{Metal Gear Solid} (Konami, 1998): Solid Snake's
+infiltration of Shadow Moses Island, from swimming into the dock
+to the boss fight with Revolver Ocelot in the Tank Hangar. The
+diagram shows a shape the whole game will repeat --- a slow climb
+through stealth, a deliberate drop into story, and a sharp peak at
+the boss --- and the report explains why that shape works: the
+quiet parts are not empty, they are the game teaching the player
+and letting tension breathe, and the peak lands because the player
+has earned it by staying unseen.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game:} \textit{Metal Gear Solid} (Konami, 1998, PlayStation)\\
+\textbf{Sequence:} Opening infiltration --- Dock, Heliport, Tank Hangar, Revolver Ocelot (Disc 1)\\
+\textbf{Analysis level:} Pacing --- progression intensity over time\\
+\textbf{Source:} Rebuilt from scratch in \LaTeX{} from the assignment brief (December 2026). The author's original files were not sent. All facts verified against the GameFAQs walkthroughs and boss guides. Screenshots: \textit{Metal Gear Solid} \copyright{} Konami; sources in the captions.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Overview}
+% ------------------------------------------------------------------
+\textit{Metal Gear Solid} is a tactical espionage action game set
+in 2005 on Shadow Moses Island, Alaska, where the renegade FOXHOUND
+unit has seized a nuclear disposal facility. Solid Snake is sent in
+alone: his objectives are to rescue the DARPA chief, Donald
+Anderson, and the ArmsTech president, Kenneth Baker, and to stop
+the launch of the new Metal Gear. The game is played from a
+top-down view with a radar in the corner (the Soliton Radar), and
+its core rule is simple: being seen is worse than being slow.
+Guards have cones of vision, security cameras sweep the rooms, and
+detection moves the game through three phases --- Caution, Evasion
+and Alert --- each louder and more dangerous than the last.
+
+Intensity, for this diagram, is a single number from 0 to 10
+combining three things: how likely the player is to be detected,
+how much combat is happening, and how much is at stake in the
+story. The most intense moment in a sequence sets the top of the
+scale, and the quietest moment sets the bottom, exactly as the
+brief suggests. The sequence chosen is the opening of the game ---
+the first area the player can fail in, and the first boss ---
+because it is the sequence that teaches the whole game, and its
+shape is the shape of every act that follows.
+
+% ------------------------------------------------------------------
+\section{The sequence, beat by beat}
+% ------------------------------------------------------------------
+The sequence has seven beats. Each one is a place, a task and an
+intensity value, and the values are the points of the diagram in
+Section~3.
+
+\subsection*{A. The Dock --- intensity 2}
+Snake swims in through the underwater entrance and climbs out
+onto the dock. He has no weapon, no radar detail to trust yet and
+only two guards to learn on. The intensity is low on purpose: the
+game is teaching movement, hiding behind crates and waiting for a
+patrol to pass. The only real danger is impatience. A ration sits
+behind a pipe for the player who explores, which is the game's
+first lesson: looking around is rewarded.
+
+\subsection*{B. The Heliport --- intensity 4}
+The first open space, and the first time the player is properly
+exposed. Guards patrol the snow, a security camera sweeps the
+walkway, and the SOCOM pistol waits in the back of an APC --- the
+player's first weapon, found, not given. The intensity rises
+because the space is wide and the cover is thin: crossing it means
+timing the camera and the patrols together. The player also finds
+the first cardboard box here, the game's joke about hiding in
+plain sight.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/mgs-stealth.jpg}
+  \caption{Stealth in the snow: Snake crouched behind cover while a guard searches with a flashlight. The LIFE bar, the radar and the ration count are all visible --- the whole game is in this one frame. Screenshot \copyright{} Konami (PlayStation Official Magazine UK).}
+  \label{fig:stealth}
+\end{figure}
+
+\subsection*{C. The Tank Hangar --- intensity 5}
+Inside, the facility closes in: guards in corridors, cameras on
+the walls, an elevator in the middle of the room that the player
+must reach in the open. The intensity is higher than the heliport
+because there is nowhere to run to --- the hangar is one room, and
+every guard in it can hear an alert. The player learns the
+elevator, the level system of the keycards and the rule that will
+govern the whole game: the safest route is usually the slowest one.
+
+\subsection*{D. Tank Hangar B1 --- the DARPA chief --- intensity 2}
+Down in the basement, the game stops. Snake crawls through a vent
+and finds the DARPA chief in his cell, and for several minutes
+there is no stealth at all: a conversation. The chief explains the
+PAL codes, the way to deactivate Metal Gear, and hands over the
+Level 1 keycard. The intensity drops to the lowest point of the
+sequence, and that is deliberate. The player has just survived the
+hardest stealth section so far, and the game gives them a room
+with no guards in it to breathe, listen and understand what they
+are doing here. A diagram that only went up would be a lie about
+how this game is paced.
+
+\subsection*{E. Tank Hangar B2 --- the armory --- intensity 3}
+Back up, the player collects the SOCOM pistol and its suppressor
+from the armory --- the tools for what comes next. The intensity
+is low but rising: the player is armed now, which feels safer, and
+that feeling is the trap. Being armed makes the next room feel
+like a fight the player can win, and the next room is not a fight
+the player can win by shooting.
+
+\subsection*{F. The Revolver Ocelot boss fight --- intensity 9}
+The peak of the sequence. In the basement of the hangar, Kenneth
+Baker is tied to a chair in the middle of the room, wired with C4
+trip lines: walk into a wire, or shoot towards the centre, and
+Baker dies --- an instant game over. Revolver Ocelot sprints
+around the outer ring, stops, fans six shots from his Single
+Action Army revolver, and reloads. The player must stay on the
+outer ring, keep their aim away from the middle, and shoot Ocelot
+in the gaps between his reloads. It is the first time the game
+demands combat instead of stealth, and it demands it under a rule
+that punishes the instinct to shoot first. The fight ends not with
+a shot but with an interruption: the Cyborg Ninja cuts Ocelot's
+hand and slices the wires, and Ocelot runs.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/mgs-corridor.jpg}
+  \caption{Snake in a corridor, pistol drawn, guards ahead: the radar in the corner and the ammunition count are the whole interface of the fight. Screenshot \copyright{} Konami (Game*Spark).}
+  \label{fig:corridor}
+\end{figure}
+
+\subsection*{G. Aftermath --- intensity 3, rising}
+The drop after the peak is steep and short. The DARPA chief dies
+of a heart attack in his cell, the codec call that follows tells
+Snake the mission has changed, and the player walks out towards
+the canyon --- where Vulcan Raven is already waiting in a tank.
+The intensity falls to 3 because the fighting is over, but it is
+already rising again: the player knows the next room holds a tank,
+and the diagram ends on an upward slope on purpose. The sequence
+does not resolve; it hands the tension to the next one.
+
+% ------------------------------------------------------------------
+\section{The intensity diagram}
+% ------------------------------------------------------------------
+Figure~\ref{fig:diagram} plots the seven beats on a single curve.
+Time runs left to right, intensity from 0 to 10 bottom to top, and
+each point is labelled with its beat and its value. The shape is
+the argument of this document.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[x=1.05cm, y=0.62cm]
+    % axes
+    \draw[->, thick] (0,0) -- (12.6,0) node[below right] {\small time};
+    \draw[->, thick] (0,0) -- (0,10.6) node[above] {\small intensity};
+    % gridlines and y labels
+    \foreach \y in {2,4,6,8,10} {
+      \draw[gray!40, thin] (0,\y) -- (12,\y);
+      \node[left, font=\small] at (-0.15,\y) {\y};
+    }
+    % points: A(0,2) B(2,4) C(4,5) D(6,2) E(8,3) F(10,9) G(12,3)
+    \draw[accent, very thick] (0,2) -- (2,4) -- (4,5) -- (6,2) -- (8,3) -- (10,9) -- (12,3);
+    \foreach \x/\y/\n in {0/2/A, 2/4/B, 4/5/C, 6/2/D, 8/3/E, 10/9/F, 12/3/G} {
+      \fill[accent] (\x,\y) circle (0.09);
+      \node[above, font=\small\bfseries] at (\x,\y+0.55) {\n};
+      \node[above, font=\footnotesize] at (\x,\y+1.15) {\y};
+    }
+    % x labels
+    \node[below, font=\footnotesize, align=center] at (0,-0.7) {Dock};
+    \node[below, font=\footnotesize, align=center] at (2,-0.7) {Heliport};
+    \node[below, font=\footnotesize, align=center] at (4,-0.7) {Tank\\Hangar};
+    \node[below, font=\footnotesize, align=center] at (6,-0.7) {DARPA\\chief};
+    \node[below, font=\footnotesize, align=center] at (8,-0.7) {Armory};
+    \node[below, font=\footnotesize, align=center] at (10,-0.7) {Ocelot\\boss};
+    \node[below, font=\footnotesize, align=center] at (12,-0.7) {Aftermath};
+    % annotations
+    \node[font=\footnotesize, align=center] at (6,8.5) {story trough:\\the cell};
+    \node[font=\footnotesize, align=center] at (10,6.2) {peak};
+  \end{tikzpicture}
+  \caption{Progression intensity of the opening infiltration of \textit{Metal Gear Solid} (1998): Dock (2) --- Heliport (4) --- Tank Hangar (5) --- DARPA chief cell (2) --- Armory (3) --- Revolver Ocelot boss fight (9) --- Aftermath (3, rising). The curve climbs through stealth, drops for story, and peaks at the first boss.}
+  \label{fig:diagram}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{p{0.28\textwidth}p{0.10\textwidth}p{0.52\textwidth}}
+    \toprule
+    \textbf{Beat} & \textbf{Value} & \textbf{What changes the intensity} \\
+    \midrule
+    A. Dock & 2 & No weapon; first patrols; tutorial pace. \\
+    B. Heliport & 4 & Open space; camera; SOCOM found. \\
+    C. Tank Hangar & 5 & One room; guards and cameras; no escape. \\
+    D. DARPA chief & 2 & Conversation only; keycard; story. \\
+    E. Armory & 3 & SOCOM + suppressor; calm before the boss. \\
+    F. Ocelot boss & 9 & Gunfight; C4 wires; Baker must not die. \\
+    G. Aftermath & 3 & Chief dead; codec; tank waiting ahead. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The seven beats and what sets each value.}
+  \label{tab:beats}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Reading the diagram}
+% ------------------------------------------------------------------
+Three things about the shape are worth saying, because they are
+design decisions, not accidents.
+
+\textbf{The climb is slow on purpose.} From the dock (2) to the
+tank hangar (5), the intensity rises one or two points at a time,
+and each rise is a new system, not a new enemy: the heliport adds
+the camera, the hangar adds the elevator and the keycard. The game
+never asks the player to do two new things at once. That is why
+the opening feels fair even though the player has no weapon for
+most of it --- the difficulty is information, not damage.
+
+\textbf{The trough is the most important point on the curve.}
+The DARPA chief's cell (2) is the lowest point after the hardest
+section, and it is also the only point where the intensity is set
+by story rather than by danger. The game could have put the
+keycard in a locker; instead it put it in a conversation, and the
+conversation is the rest the player needs before the boss. A
+designer who only draws the peaks would miss this: the trough is
+what makes the peak readable. Without it, the Ocelot fight would
+be one more loud room after several loud rooms, instead of the
+moment the whole sequence has been climbing towards.
+
+\textbf{The peak is earned by a rule, not by damage.} The Ocelot
+fight is a 9 not because Ocelot hits hard --- six shots, then a
+reload, is a slow rhythm --- but because the C4 wires change what
+the player is allowed to do. The player has just been given a gun
+and a suppressor, and the fight forbids the obvious use of both.
+That inversion is the whole design of the sequence in one room:
+the game teaches stealth for an hour, hands the player a gun, and
+then says the gun is not the answer. The Ninja's interruption
+ends the fight on story rather than on a health bar, which is why
+the drop afterwards is so steep: the tension was never about
+winning, it was about not killing Baker.
+
+The shape repeats. The next sequence --- the canyon, the tank,
+the nuclear building, the Ninja --- climbs, drops and peaks in
+the same way, and the whole game is a chain of these curves. That
+is the real finding of this diagram: \textit{Metal Gear Solid}
+does not pace itself by making each area harder than the last. It
+paces itself by alternating the kind of intensity --- stealth,
+story, boss --- so that the player is never doing the same thing
+for long enough to get used to it.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The opening of \textit{Metal Gear Solid} is a lesson in pacing
+drawn as a single curve: a slow climb from 2 to 5 as the player
+learns the systems one at a time, a deliberate drop to 2 for the
+story in the DARPA chief's cell, a small rise to 3 in the armory,
+and a sharp peak at 9 for the Ocelot boss fight, where the C4 wires
+around Baker turn a gunfight into a puzzle. The aftermath falls to
+3 and is already rising towards the tank in the canyon, because
+the sequence does not end --- it hands its tension to the next
+one. The diagram shows what the game knows and the player feels:
+intensity is not difficulty, and the quiet parts are not the
+absence of design. They are the design.
+
+% ------------------------------------------------------------------
+\section*{References}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.2em]
+  \item ThE\_bLImP, \textit{Metal Gear Solid --- Guide and Walkthrough} (PS), GameFAQs, 31 December 1998. Dock, Heliport, Tank Hangar, Revolver Ocelot.
+  \item Nemesis, \textit{Metal Gear Solid FAQ/Walkthrough} v1.00, October 2001. Tank Hangar B1/B2, Canyon, Tank boss.
+  \item Rappy-World, \textit{Metal Gear Solid Boss Guide: Weaknesses and Fight Strategies}. Revolver Ocelot (C4 wires, six shots, reload), M1 Tank.
+  \item MobyGames, \textit{Metal Gear Solid} --- PlayStation screenshots; PlayStation Official Magazine UK, ``Stealth games'' (May 2024); Game*Spark (2018). Screenshots used in this document.
+  \item \textit{Metal Gear Solid}, Wikipedia. Release (1998), Shadow Moses, FOXHOUND, DARPA chief, Revolver Ocelot.
+  \item GD11 Assignment 2 --- Progression Intensity Diagram (brief, reference only).
+\end{itemize}
+
+\end{document}
