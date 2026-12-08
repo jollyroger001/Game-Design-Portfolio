@@ -95,6 +95,18 @@ Walkthrough document and level blockout of The Sylvan Forest.
 
 [View Module →](./12-Level-Design)
 
+### Module 14: Production Cycle — Status: Completed
+
+User stories for a companion NPC and a Scrum report on changing priorities mid-sprint.
+
+[View Module →](./14-Production-Cycle)
+
+### Module 15: Release Strategies — Status: Completed
+
+Indie launch strategy and project report for The Sylvan Forest.
+
+[View Module →](./15-Release-Strategies)
+
 
 ## Format
 
