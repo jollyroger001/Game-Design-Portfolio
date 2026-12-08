@@ -1,0 +1,325 @@
+% ==================================================================
+%  GD14 Assignment 2 — Changing Priorities
+%  Module 14: Production Cycle — GD14
+%  Built from the assignment brief (December 2026). Ale did not
+%  submit original work for this module: this report was written
+%  from the brief's scenario.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: teal accent for Module 14 (Production Cycle) ---
+\definecolor{accent}{RGB}{0,121,107}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 14 --- Changing Priorities}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Changing Priorities\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 14: Production Cycle --- GD14}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent One week into a two-week sprint, a Scrum team learns that
+the project's priorities have changed: the work it is doing is no
+longer the most important work. This report describes the choices
+the team has, the procedure to follow if it decides to reorganise,
+what the Product Owner, the Scrum Master and the Developers each do,
+the ceremonies the change requires, and how the team proceeds over
+the following weeks. The recommendation is simple: adapt inside the
+sprint when the Sprint Goal still holds, and cancel the sprint only
+when the goal itself has become obsolete.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} Scrum team, mid-sprint priority change (scenario from the brief)\\
+\textbf{Analysis level:} Production --- Scrum process\\
+\textbf{Source:} Built from the assignment brief, December 2026. Ale
+did not submit original work for this module; no original draft
+existed to rebuild from.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{The scenario}
+% ------------------------------------------------------------------
+A Scrum team --- Product Owner, Scrum Master and Developers --- works
+in two-week sprints. It is one week into the current sprint when new
+information arrives: the priorities for the project have changed, and
+the tasks the team has been working on are no longer the most
+important tasks.
+
+This is not an unusual situation. Scrum exists precisely because
+priorities change, and the framework has a defined answer for it. The
+mistake would be to treat the change as either a disaster or a
+non-event: to throw away a week of work in a panic, or to ignore the
+new priorities and deliver work nobody needs any more. The team has
+real choices, and each one has a cost.
+
+Two facts frame everything that follows. First, only the Product
+Owner can cancel a Sprint, and only when the Sprint Goal becomes
+obsolete \cite{scrum}. Second, the Sprint Goal is the team's
+commitment: the Sprint Backlog can change, but the goal is what the
+sprint is \textit{for}. Whether the goal still makes sense after the
+news is therefore the first question the team has to answer.
+
+% ------------------------------------------------------------------
+\section{The team's choices}
+% ------------------------------------------------------------------
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+    \toprule
+    \textbf{Option} & \textbf{Advantages} & \textbf{Disadvantages} \\
+    \midrule
+    A. Finish the sprint unchanged & Focus is kept; no work is
+      thrown away; the sprint ends on time. & The team delivers
+      work that is no longer the priority; stakeholders wait
+      another week. \\
+    B. Cancel the sprint and start a new one & Clean restart on the
+      new priorities; nothing half-done is carried over. & A week of
+      work is lost; morale takes a hit; only valid if the Sprint
+      Goal is obsolete. \\
+    C. Adapt inside the sprint: renegotiate scope with the Product
+      Owner, keep the Sprint Goal & Responds fast while keeping the
+      sprint rhythm; most work is saved. & Needs agreement between
+      the Product Owner and the Developers; risk of overloading the
+      remaining week. \\
+    D. Shorten the sprint: hold the Review and Retrospective early,
+      then start the next sprint & The new priorities start sooner
+      than in option A, with a proper close. & Breaks the regular
+      cadence; the team plans twice in a few days. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four options open to the team, with their trade-offs.}
+  \label{tab:options}
+\end{table}
+
+The right choice depends on one test: \textit{does the Sprint Goal
+still make sense?} If the goal is still valid --- the new priorities
+change \textit{which} tasks matter, not \textit{why} the sprint
+exists --- the team should choose option C and adapt inside the
+sprint. If the goal itself is obsolete --- the sprint was building
+towards something the project no longer needs --- the Product Owner
+should cancel it (option B). Option A is only defensible when the
+new priorities can genuinely wait one more week, and the Product
+Owner says so explicitly. Option D is a fallback when the team wants
+a clean break but the goal is not quite dead.
+
+% ------------------------------------------------------------------
+\section{The reorganisation procedure}
+% ------------------------------------------------------------------
+If the team decides to reorganise, it follows these steps, in order.
+Nothing here is improvised: each step has an owner, and the order
+matters, because the team cannot replan work it has not yet
+understood.
+
+\begin{enumerate}
+  \item \textbf{The Product Owner explains the change.} What has
+    changed, why, and what is now most important. No reordering
+    happens before the team understands the reason.
+  \item \textbf{The Product Owner re-orders the Product Backlog.}
+    The new priorities go to the top; the old priorities move down
+    or out. This is the Product Owner's job alone.
+  \item \textbf{The Scrum Master calls an ad-hoc meeting.} All of
+    the Scrum Team attends, within one working day of the news. The
+    Scrum Master runs it and keeps it short and factual.
+  \item \textbf{The team assesses the impact.} The Developers say
+    what is done, what is half-done, and what the new top items
+    would cost. No decisions yet --- only facts.
+  \item \textbf{The team decides: adapt or cancel.} The Product
+    Owner decides on cancellation; the Developers decide how much
+    work can be taken on. The decision is recorded.
+  \item \textbf{If adapting: renegotiate the Sprint Backlog.} The
+    Developers and the Product Owner agree what leaves the sprint
+    and what enters it, keeping the Sprint Goal intact. The Sprint
+    Backlog is updated the same day.
+  \item \textbf{The Scrum Master communicates the change.} Everyone
+    outside the team who is affected --- stakeholders, other teams
+    --- hears the same message: what changed, what the sprint will
+    now deliver, and when.
+  \item \textbf{The lesson is written down.} The change, its cause
+    and its cost go into the next Retrospective, so the team can ask
+    whether the surprise could have been seen earlier.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+\section{What each role does}
+% ------------------------------------------------------------------
+\subsection{Product Owner}
+The Product Owner owns the priorities, so the Product Owner owns the
+response. They explain the change, re-order the Product Backlog, and
+decide whether the Sprint Goal is still valid --- which is the same
+as deciding whether the sprint lives or is cancelled. During the
+renegotiation they say what matters most and what can wait, and they
+accept that the Developers, not the Product Owner, decide how much
+work fits in the remaining week. They also face the stakeholders: it
+is the Product Owner who tells them what will be late, and why.
+
+\subsection{Scrum Master}
+The Scrum Master owns the process, not the priorities. They call the
+ad-hoc meeting, keep it focused, and make sure the decision is
+actually made instead of drifting. They protect the Developers from
+pressure to simply ``do both'' --- old work plus new work in the same
+week --- and they remove the impediments the change creates, for
+example access to a stakeholder or a decision the team is waiting
+for. They also make sure the change is communicated once, clearly,
+instead of travelling as rumour.
+
+\subsection{Developers}
+The Developers own the honest estimate. They say what is finished,
+what is half-finished and what it would cost to stop, and they say
+how much of the new work fits in the time that is left. They do not
+promise the whole new priority list in one week, and they do not
+quietly drop quality to fit more in. If the sprint is cancelled,
+they help decide what of the half-done work is worth keeping --- a
+finished piece can go into the next sprint; a half-built one usually
+cannot.
+
+% ------------------------------------------------------------------
+\section{Ceremonies: what, who runs them, who attends}
+% ------------------------------------------------------------------
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.19\textwidth}p{0.19\textwidth}p{0.28\textwidth}}
+    \toprule
+    \textbf{Ceremony} & \textbf{Run by} & \textbf{Attends} &
+    \textbf{Purpose here} \\
+    \midrule
+    Ad-hoc priority meeting & Scrum Master & Whole Scrum Team &
+      Understand the change, assess impact, decide adapt or cancel. \\
+    Product Backlog refinement & Product Owner & Developers &
+      Clarify the new top items so they can be estimated. \\
+    Sprint Planning (re-plan) & Scrum Master & Whole Scrum Team &
+      Rebuild the Sprint Backlog for the remaining week. \\
+    Daily Scrum & Developers & Developers (Scrum Master and
+      Product Owner only if needed) & Track the replanned work day
+      by day; surface new blockers fast. \\
+    Sprint Review & Product Owner presents & Whole Scrum Team +
+      stakeholders & Show what the adapted sprint delivered against
+      the new priorities. \\
+    Sprint Retrospective & Scrum Master & Whole Scrum Team &
+      Ask what the change cost and whether it could have been seen
+      earlier. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The ceremonies the change requires.}
+  \label{tab:ceremonies}
+\end{table}
+
+Note that the Daily Scrum does not change its form: it stays a
+15-minute meeting for the Developers to plan the next 24 hours. What
+changes is its content for a few days --- the plan it inspects is the
+new one. Likewise, no new permanent ceremony is created for a
+one-off priority change; a permanent meeting would outlive the
+problem it was made for.
+
+% ------------------------------------------------------------------
+\section{How the team proceeds over the next few weeks}
+% ------------------------------------------------------------------
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={rectangle, rounded corners, draw=accent, thick, fill=accent!10, minimum width=2.4cm, minimum height=1.0cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+    \node[box] (w1) {WEEK 1\\Sprint in\\progress};
+    \node[box, right=of w1] (news) {DAY 5\\New priorities\\arrive};
+    \node[box, right=of news] (replan) {DAY 6\\Ad-hoc meeting\\+ re-plan};
+    \node[box, right=of replan] (w2) {WEEK 2\\Adapted sprint};
+    \node[box, below=of w2] (review) {REVIEW + RETRO\\What the sprint\\delivered};
+    \node[box, left=of review] (next) {NEXT SPRINT\\New priorities\\from the top};
+    \draw[arrow] (w1) -- (news);
+    \draw[arrow] (news) -- (replan);
+    \draw[arrow] (replan) -- (w2);
+    \draw[arrow] (w2) -- (review);
+    \draw[arrow] (review) -- (next);
+  \end{tikzpicture}
+  \caption{Timeline of the change: the news arrives mid-sprint, the
+  team replans within a day, finishes the adapted sprint, and the
+  next sprint starts from the new priorities.}
+  \label{fig:timeline}
+\end{figure}
+
+\textbf{Week 1, day 5 --- the news arrives.} The Product Owner
+explains the change to the team the same day. Nothing is reordered
+before that conversation happens.
+
+\textbf{Week 1, day 6 --- the decision.} The ad-hoc meeting is held,
+the impact is assessed, and the team decides: adapt or cancel. If
+adapting, the Sprint Backlog is renegotiated and updated the same
+day, and the Scrum Master informs the stakeholders.
+
+\textbf{Week 2 --- the adapted sprint.} The team works the replanned
+Sprint Backlog. The Daily Scrum watches the new plan, not the old
+one. Work removed from the sprint returns to the Product Backlog;
+it is not deleted, and it is not done in secret on the side.
+
+\textbf{End of week 2 --- Review and Retrospective.} The Sprint
+Review shows what the adapted sprint delivered against the new
+priorities. The Retrospective records what the change cost in time
+and focus, and whether an earlier signal was missed.
+
+\textbf{The next sprint --- the new normal.} Sprint Planning starts
+from the re-ordered Product Backlog, with the new priorities at the
+top. Within one sprint, the change has been fully absorbed: the team
+is no longer ``recovering'' from it, it is simply working the new
+order of work.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+A change of priorities mid-sprint is not a failure of Scrum; it is
+the situation Scrum was built for. The team does not need a new
+process, it needs the one it has, used properly: the Product Owner
+re-orders the work and decides on the Sprint Goal, the Developers
+give an honest estimate of what fits, the Scrum Master keeps the
+decision short and the communication clear, and the sprint is
+adapted when the goal holds and cancelled only when it does not. The
+cost of the change is one day of replanning and one week of adapted
+work --- far less than the cost of finishing work nobody needs, or
+of throwing a sprint away in a panic.
+
+\begin{thebibliography}{9}
+\bibitem{scrum} Schwaber, K. \& Sutherland, J. (2020).
+\textit{The Scrum Guide: The Definitive Guide to Scrum: The Rules of
+the Game}. Scrum.org.
+\bibitem{rubin} Rubin, K. S. (2012). \textit{Essential Scrum: A
+Practical Guide to the Most Popular Agile Process}.
+Addison-Wesley.
+\end{thebibliography}
+
+\end{document}
