@@ -1,0 +1,836 @@
+% ==================================================================
+%  WALKTHROUGH DOCUMENT — THE SYLVAN FOREST
+%  Module 12: Level Design — GD12, Assignment 1
+%  Game-Design-Portfolio — rebuilt from the author's original
+%  Pages document, using the 20 screenshots he sent on 8 December
+%  2026 (the 40 MB file could not be sent). His words are kept
+%  exactly; only obvious typos were corrected and are flagged in
+%  footnotes. The Abstract and the Conclusion are the only text
+%  added for presentation, and they are flagged as added.
+%  Template: portfolio-template.tex (God of War First Level
+%  Analysis style). Accent: forest green, to match the level.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette: forest green accent for the Sylvan Forest ---
+\definecolor{accent}{RGB}{34,100,60}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 12 --- Walkthrough Document}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Walkthrough Document\\[0.2cm]
+\Large The Sylvan Forest\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 12: Level Design --- GD12, Assignment 1}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This document walks through a single level, \textit{The
+Sylvan Forest}: a fairy-style forest in which the player visits the
+elders of a small village to gain permission to commune with the
+Sacred Tree. The walkthrough follows the player from the forest
+entrance to the final boss fight in the forest clearing, through two
+possible routes --- the Sacred Tree and the Giant Birds, or the
+river and the jumping section --- and ends at the mouth of a huge
+mountain cave. Each area is described with its entrances and exits,
+its theme, its objectives, its enemies and NPCs, its loot, and the
+sequence of gameplay beats the player will experience there.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Level:} \textit{The Sylvan Forest}\\
+\textbf{Design brief:} Trainer's brief, reproduced in Section 1\\
+\textbf{Source:} Author's original Pages document, rebuilt in
+\LaTeX{} from the 20 screenshots he sent on 8 December 2026. His
+words are kept exactly; only obvious typos were corrected, and each
+correction is flagged in a footnote. The Abstract and the Conclusion
+are the only text added for presentation.%
+\footnote{Added for presentation. The original document opens
+directly with the Design Brief and ends with the References.}
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Design Brief}
+% ------------------------------------------------------------------
+This section is the trainer's design brief, reproduced exactly as it
+appears at the start of the author's document. It is the starting
+point of the whole level.
+
+This level is set in an inviting fairy-style forest where players are
+visiting the elders from a small village to gain permission to commune
+with their Sacred Tree. Players should have plenty to explore in the
+forest, finding collectable objects and small buildings, but it should
+generally lead them towards the main village.
+
+Enemies will have followed the hero into the forest and will attack
+the player from the moment they meet the elders.
+
+Defeating the enemies before they harm the villagers will convince
+the elders of your validity and you will unlock the path to the Tree.
+The tree itself is tall and glowing. Petitioning the Sacred Tree will
+grant the player more health and stamina. It will also lead to a
+Gigantic Aviary or Eerie, where friendly giant birds will fly the
+player to their final destination.
+
+If the player doesn't stop the enemies from harming the villagers,
+they will have to find an alternate route to their eventual
+destination --- a large forest clearing where their friends are meant
+to be waiting for them. This alternate route should be a difficult
+jumping section.
+
+The forest clearing instead contains a boss monster that has arrived
+ahead of the hero's friends. The enemy is large and will need a lot
+of space, and the player requires cover points around the clearing to
+avoid an AOE attack move. Smaller enemies will also be present.
+
+Once the hero defeats the boss, their friends arrive, and the player
+walks into a large mountain through a huge cave.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/forest-reference.jpg}
+  \caption{The Sylvan Forest: reference art for the level's
+  fairy-style forest. Image from ArtStation, via Pinterest
+  (www.pinterest.pt --- ArtStation --- www.artstation.com).
+  Reference image, used for educational purposes only.}
+  \label{fig:forest-reference}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Main Area}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/main-area-map.jpg}
+  \caption{Main area map of the whole level: the Forest and the
+  Elder Village in the south-west, the Abandoned Village and the
+  Sacred Tree in the north, the river running north to south, and
+  the Forest Clearing with the Huge Caves Entrance in the east.
+  Map by Alessandro Paparo, made with Inkarnate.}
+  \label{fig:main-area}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Reach the forest clearing where your friends are waiting
+  for you.
+  \item Gain access to the Sacred Tree (secondary).
+\end{itemize}
+
+\subsection{Enemies}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Enemy} & \textbf{Behaviour and weapons} \\
+    \midrule
+    Corrupted Elves & Ranged, melee; they spawn from deep in the
+    trees. Primary weapon (ranged): Bow. Secondary weapon (melee):
+    Knife. \\
+    Corrupted Dwarves & Melee; they spawn directly from the
+    ground. Weapon: Axe. \\
+    Final Boss & AoE Attack. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The enemies of the level.}
+  \label{tab:enemies}
+\end{table}
+
+\subsection{NPCs}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Wild Animals (they run away from characters)
+  \item Village Elders
+  \item Village Guards
+  \item Villagers
+  \item Giant Birds
+  \item Character's friends
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{The Forest}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/forest-map.jpg}
+  \caption{The Forest: top-down map of the first area, with the
+  four numbered loot locations. Map by Alessandro Paparo, made
+  with Inkarnate.}
+  \label{fig:forest-map}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Follow the path and reach the Elder's village.
+  \item Explore the area (secondary).
+  \item Defeat the enemies (secondary).
+\end{itemize}
+
+\subsection{Theme}
+
+Fairy-style forest that leads to a valley surrounded by mountains.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item North/West/South: mountains surrounding the forest.
+  \item East: as the player advances through the forest, a small
+  village appears in the distance. The player can see the village
+  lights, the player can hear the villagers voices and feel the
+  warm atmosphere of the village.
+  \item Time of the day: midday.
+\end{itemize}
+
+Right after the starting cutscene, the player enters the forest. In
+the forest, the player has the freedom to choose the right path to
+follow, they can freely explore the forest searching for loot and
+stuff. Even while exploring the forest, all the different paths
+should lead the player to the Elder's village as it is the main
+objective for now.
+
+\subsection{Gameplay Beats}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Starting cutscene.
+  \item Exploration of the forest.
+  \item Walking through the forest.
+  \item Entering the village leaving the forest behind.
+\end{itemize}
+
+\subsection{Loot}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/forest-loot-map.jpg}
+  \caption{The Forest: detail of the loot locations (1, 3) on the
+  area map. Map by Alessandro Paparo, made with Inkarnate.}
+  \label{fig:forest-loot-map}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.52\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{No.} & \textbf{Loot location} & \textbf{Loot objects} \\
+    \midrule
+    1 & Abandoned wooden barrack & Life potion. \\
+    2 & Assaulted carriage, defended by two Dwarves, and an Elf,
+    placed on the top of the carriage scouting for enemies &
+    Enchanted sword. \\
+    3 & A flat rock (placed higher from the ground), defended by
+    two Elves. (The player can reach the top of the rock through a
+    simple jumping section). The player should not be visible by
+    enemies while jumping up & Armour and gold. \\
+    4 & Abandoned Tavern, defended by one dwarf & Life potion,
+    food and gold. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Loot locations and loot objects in the Forest.}
+  \label{tab:forest-loot}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Village}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/village-map.jpg}
+  \caption{The Village: top-down map of the Elder Village. The red
+  squares are the buildings, the campfire sits in the centre, and
+  the stone path leads from the forest entrance to the Elder's
+  house. Map by Alessandro Paparo, made with Inkarnate.}
+  \label{fig:village-map}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Talk to village Elders.
+  \item Defend the village from corrupted enemies attack.
+  \item Explore the area (secondary).
+\end{itemize}
+
+\subsection{Theme}
+
+Sylvan village is placed at the end of a Fairy-style forest.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item South: surrounded by mountains.
+  \item North: the Sacred Tree is clearly visible, as the path
+  that leads towards it.
+  \item North-West: the village is surrounded by the forest and
+  mountains.
+  \item East: the village borns near a crystalline river.
+  \item Time of the day: early afternoon.
+\end{itemize}
+
+The player enters the village by exiting the forest, after a
+cinematic that describes the village. The village entrance is
+controlled by two guards (they will help the player after).
+
+The buildings are small, made of wood and with thatched roofs. The
+Elder's house is bigger than the villager's, with walls made in stone
+and a thatched roof.
+
+In the centre of the village there's a campfire, where people gather
+around.
+
+In the south, there are little plots of land where villagers can grow
+vegetables and raise animals.
+
+At the east, near the river, there's a little pier where villagers
+can fish, surrounded by a couple of wooden fishing barracks.
+
+North, beyond the village, the path continues towards the Sacred
+Tree.
+
+After the player enters the village, he/she needs to talk to Elders.
+The player needs to convince Elders through a dialogue section. The
+dialogue is interrupted by screaming enemies attacking the village.
+Enemies have followed the player through the forest and surrounded
+the village.
+
+Defeating the enemies before they harm the villagers, will convince
+the Elders of your goodness and will unlock the path to the Sacred
+Tree.
+
+The Sacred Tree is tall and glowing, and will grant the player health
+and stamina buffs. After the Sacred Tree, there's also a Gigantic
+Aviary, where friendly giant birds will fly the player to their final
+destination.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/village-battle-map.jpg}
+  \caption{The Village during the attack: enemy spawn points in
+  the trees on both sides, attack directions towards the centre,
+  the Elder's position on the stone path, and the player's entrance
+  at the south. Map by Alessandro Paparo, made with Inkarnate.}
+  \label{fig:village-battle-map}
+\end{figure}
+
+\subsection{Gameplay Beats}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Exiting the Forest.
+  \item Brief cinematic of the village.
+  \item Cinematic that shows the player reaching the village centre
+  and talking to Elders.
+  \item Dialogue Section with Elders.
+  \item Battle: Battle Goal: avoid that the enemies kill more than
+  5 villagers.%
+  \footnote{Typo corrected: the original reads ``more the 5
+  villagers''.}
+  \item The two guards will join the fight helping the player.
+\end{itemize}
+
+\subsection{Enemy Spawned}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item From Spawn 1: 3 waves (the next wave starts after the
+  player defeat the initial wave) of 2 Elves and 3 Dwarves.
+  \item From Spawn 2: 3 waves (the next wave starts after the
+  player defeat the initial wave):
+  \begin{itemize}[leftmargin=1.5em]
+    \item First wave 2 Dwarves.
+    \item Second wave 2 Elves.
+    \item Third Wave 2 Elves.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Epilogue}
+
+If the goal is reached, there will be a cinematic where Elders and
+villagers thank the player. Then the player can proceed towards the
+Sacred Tree, as the direct road will be open by an Elder. Elders
+inform the player, that right after an abandoned village a little
+further, there's the path that leads to the Sacred Tree.
+
+If the goal is not reached, the Elders will inform the player that
+there's a path that leads to the meeting clear. The path to the Tree
+is locked by a magic spell (blue wall that doesn't allow the player
+to pass through).
+
+After the fight, the player is able to explore the village and its
+surroundings.
+
+\subsection{Loot}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/village-loot-map.jpg}
+  \caption{The Village: detail of the loot locations (1, 2, 3)
+  around the campfire. Map by Alessandro Paparo, made with
+  Inkarnate.}
+  \label{fig:village-loot-map}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.52\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{No.} & \textbf{Loot location} & \textbf{Loot objects} \\
+    \midrule
+    1 & Elders House & Gold, food. \\
+    2 & Wooden barrels, located outside the houses & Life potion. \\
+    3 & Wooden barrack, located near the pier & Gold. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Loot locations and loot objects in the Village.}
+  \label{tab:village-loot}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Abandoned Village}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/abandoned-village-mood.jpg}
+  \caption{The Abandoned Village: reference image for the foggy,
+  obscure and mysterious atmosphere of the area. Reference image,
+  used for educational purposes only.}
+  \label{fig:abandoned-mood}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/abandoned-village-map.jpg}
+  \caption{The Abandoned Village: top-down map. The green swamp
+  sits in the centre, the two stone ruins (1, 2) stand on either
+  side, and the old tent (3) is at the north. Map by Alessandro
+  Paparo, made with Inkarnate.}
+  \label{fig:abandoned-map}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Open the path to the Sacred Tree (if objective in village
+  is completed).
+  \item Defeat the enemies controlling the path to the river (if
+  objective in village is not completed).
+  \item Explore the village (secondary).
+\end{itemize}
+
+\subsection{Theme}
+
+A small abandoned village surrounded by trees, foggy atmosphere.
+The village is built around a smelly swamp (animated swamp, green
+colour, bubbles and sounds).
+
+\subsection{Companion}
+
+If the player has completed the task at the village, an Elder will
+guide the player to the Abandoned Village, where the path for the
+Sacred Tree needs to be opened by magic words.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item North: the Sacred Tree is right after the abandoned
+  village, clearly visible, stands and dominates the valley.
+  \item South: there's the Elder Village.
+  \item East: there's a path that leads in direction of the river.
+  \item West: there's a passage blocked by an high rock wall.
+  \item Time of the day: afternoon.
+  \item Player can see giant birds flying over their head.
+\end{itemize}
+
+After the player leaves the Elder village, a short cinematic will
+introduce them to the new location. The atmosphere is different from
+the Elder's village, is foggy, obscure and mysterious.
+
+From here, the player can reach the Sacred Tree and proceed on the
+path (if they completed the objective in the village), otherwise, the
+player is forced to take the path that leads towards the river.
+
+The player is able to explore the area and the village ruins. In the
+ruins the player can find loot.
+
+In the top-centre of the abandoned village, there's an old tent,
+where inside the player can find a dwarf enchanted helm on a table.
+If the player collects the helm, activates 3 enemy dwarves that spawn
+right outside the tent.
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Objective completed:} The Elder pronounces the
+  magic words to break the spell and let the player advance.
+  \item \textbf{Objective not completed:} The player must defeat
+  the two Elves controlling the path, before proceeding towards
+  the river.
+\end{itemize}
+
+\subsection{Loot}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/abandoned-village-loot-map.jpg}
+  \caption{The Abandoned Village: detail of the loot locations
+  (1, 2, 3) --- the two ruins and the old tent. Map by Alessandro
+  Paparo, made with Inkarnate.}
+  \label{fig:abandoned-loot-map}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.06\textwidth}p{0.52\textwidth}p{0.32\textwidth}}
+    \toprule
+    \textbf{No.} & \textbf{Loot location} & \textbf{Loot objects} \\
+    \midrule
+    1 & Ruin n\textdegree~1 & Food. \\
+    2 & Ruin n\textdegree~2 & Gold. \\
+    3 & Old tent & Dwarf helm. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Loot locations and loot objects in the Abandoned
+  Village.}
+  \label{tab:abandoned-loot}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{The Tree}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/sacred-tree.jpg}
+  \caption{The Sacred Tree: a giant glowing tree at the centre of
+  a hill that dominates the valley. Artwork by Derek Fiechter
+  (derekfiechter.bandcamp.com). Reference image, used for
+  educational purposes only.}
+  \label{fig:sacred-tree}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Take Tree buffs.
+  \item Reach the Gigantic Aviary.
+\end{itemize}
+
+\subsection{Theme}
+
+A giant tree, placed at the centre of a hill that dominates the
+valley.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item North: the Gigantic Aviary, mountains, forest.
+  \item South: the Abandoned Village.
+  \item West: mountains.
+  \item East: forest, river.
+\end{itemize}
+
+A cutscene shows the Sacred Tree. The Tree is lit by fluorescence
+and used bright colours, even birds that are coming in and out from
+the Tree, are fluorescent and have different colours. After the
+Elder opens the gate to the Sacred Tree, the player is able to reach
+the feet of the Tree, where they can obtain the buffs.
+
+Beyond the Tree, following the Giant Birds, the player will find a
+Gigantic Aviary. There, a friendly giant bird will fly the player to
+the final destination.
+
+\subsection{Sequence}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Cutscene that shows the tree.
+  \item The player reaches the tree (buff gain with little
+  cinematic).
+  \item The player follow the birds flying to the nest.
+  \item Cutscene: player jumps on the bird and fly away.
+\end{itemize}
+
+\subsection{Epilogue}
+
+The player will fly, with a giant bird, to the final location.
+
+The player can decide to go back to the abandoned village right
+after taking the buffs from the tree, avoiding the fly. (This can be
+done to avoid gameplay cuts, and let player decides.)
+
+% ------------------------------------------------------------------
+\section{The River}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/river-mood.jpg}
+  \caption{The River: reference photo for the foggy atmosphere
+  that conceals lots of dangers. Reference image, used for
+  educational purposes only.}
+  \label{fig:river-mood}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/river-map.jpg}
+  \caption{The River: top-down map of the crossing. The jumping
+  section (1) is a line of stones across the river; the red marks
+  show the enemy elf spawns (x) and the enemy dwarves (o), and the
+  wooden barrel (HP) waits on the far bank. Map by Alessandro
+  Paparo, made with Inkarnate.}
+  \label{fig:river-map}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Cross the river.
+  \item Reach the clear.
+\end{itemize}
+
+\subsection{Theme}
+
+Foggy atmosphere that conceal lots of dangers.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item North: the river comes from the mountains, the place is
+  surrounded by the forest.
+  \item West: sunset begins. Forest.
+  \item East: the other side of the river. Forest. Jumping section
+  to help the player trespass the river.
+  \item South: the river flows away disappearing through the
+  trees.
+\end{itemize}
+
+If the player doesn't complete the objective in Elder's village,
+they are forced to take this path, in order to reach the clear.
+There are 2 elves controlling the path after the abandoned village,
+that the player must defeat.
+
+The atmosphere here is the same as the abandoned village, where the
+sun is obscured by the fog and the environment is filled with creepy
+sounds and noises.
+
+When the player comes near the river, a cinematic shows 2 dwarves
+cutting the rope bridge.
+
+The player must defeat them, and take the jumping section to cross
+the river. During the jumping section, the game will spawn 2 elves,
+disturbing the player while jumping and forcing them to defeat the
+elves to proceed.
+
+If the player falls in the water, they have to restart from the
+beginning of the section.
+
+Once crossed the river, the player can restore life points by
+looting the wooden barrel after the river. No more enemies appear,
+while the path begins to clear from trees and stuff until the player
+reaches the clear.
+
+\subsection{Sequence}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Cutscene that shows dwarves cutting the bridge.
+  \item The player completes the jumping section.
+  \item The player loot the barrel and proceed on the path.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{The Clear}
+% ------------------------------------------------------------------
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{Assets/clear-mood.jpg}
+  \caption{The Clear: reference photo for the final arena --- an
+  open, flat, rocky field at the foot of the mountains, a lunar
+  landscape. Reference image, used for educational purposes only.}
+  \label{fig:clear-mood}
+\end{figure}
+
+\subsection{Goals}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Defeat the Boss.
+\end{itemize}
+
+\subsection{Theme}
+
+An open field after the forest. Flat, rocky landscape, with some
+rocks that players can use to hide from the Boss attacks. Lunar
+landscape.
+
+\subsection{Notes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item South/East: surrounded by mountains.
+  \item West: forest.
+  \item North: mountains, cave entrance.
+  \item Time of the day: Sunset that lightning the area with red
+  and warm colours.
+\end{itemize}
+
+The clear is in a lower altitude, that means its sides are closed
+and surrounded by rocks. It has only one entrance from West, and
+only one exit on East, that goes into a big cave.
+
+The final section can have two different cutscenes:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{If the player is coming in by birds.} The cutscene
+  shows the Giant Bird leaving the player in the centre of the
+  clear. After the Giant Bird leaves, the player will notice that
+  friends waiting for him in the clear are not there. A massive
+  roar fills the clear, huge steps sound, and earthquakes disrupt
+  the quiet atmosphere. A huge Boss monster emerges from the depth
+  of the cave, while other enemies (elves, dwarves) are joining
+  the battle entering from the West entrance.
+
+  Dwarves will attack directly the player by getting closer, while
+  Elves will stay at distance dealing damage with bow.
+  \item \textbf{If the player is coming from the path,} they
+  immediately recon that there's none inside the clear. In that
+  moment, a massive roar fills the clear, huge steps sound, and
+  earthquakes disrupt the quiet atmosphere. A huge Boss monster
+  emerges from the depth of the cave, while other enemies (elves,
+  dwarves) are joining the battle entering from the West entrance.
+
+  Dwarves will attack directly the player by getting closer, while
+  Elves will stay at distance dealing damage with bow.
+\end{itemize}
+
+The Boss will close the West entrance, causing a rock falling on
+the entrance because of his weight. The final combat area is
+restricted to the clear.
+
+After the battle is over, the friends of the player will arrive to
+the clear, jumping in the clear, they'll explain why they're in
+late. Then the player and friends, all together, enter the cave.
+
+\subsection{Battle: Boss}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{AoE attack:} the monster charges the attack (3
+  seconds), registers the position of the player and then attacks.
+  The player can see the monster charging the attack by a red
+  spot, on the monster's chest, becoming brighter and bigger. The
+  player has 3 seconds to think and prepare to dodge or avoid the
+  attack. The player can jump at the right time to avoid the
+  attack, or they can hide behind rocks.
+  \item \textbf{Charged attack:} after the monster's life reaches
+  the 3/4, the monster will start to perform a charged attack,
+  right after an AoE. The monster casts the aoe, then he starts to
+  accumulate power (5 seconds). The monster registers the player
+  position, then rushes towards the player. The player can avoid
+  the attack by dodging left or right. If there are rocks in the
+  monster's path while rushing, they will break.
+  \item \textbf{Short-range attack:} this is the common attack.
+  The monster bites the player with a short-range attack. The
+  monster needs to have the player in a certain range (2 metres)
+  to perform the attack. The player can avoid this attack by
+  jumping at the right moment or by dodging left or right.
+  \item \textbf{Jumping attack:} this attack is performed if the
+  player is far away from the monster position (20 metres). The
+  monster will jump and land exactly on the player's position.
+  This attack generates a circular shockwave around the monster
+  that damages the player if in range. The player can avoid this
+  attack by moving away from the landing while the monster is in
+  the air.
+  \item \textbf{Weak point:} after every aoe attack, the monster
+  takes 7 seconds to rest. This is the point where the player
+  needs to attack and deal more damage. To do that, the player
+  has to get closer to the monster and attack the red point in the
+  monster's chest, where the skin is thinner.
+  \item If the player is defeated, the battle will restart from the
+  beginning.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Dwarves:} they spawn from the terrain every 2
+  minutes in groups of 3.
+  \item \textbf{Elves:} they spawn on the clear borders, 2 groups
+  (1 left, 1 right) of 2 elves. 4 in total every spawn.
+\end{itemize}
+
+\subsection{Sequence}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item The monster has 3/4 of his life: Charged Attack.
+  \item Half the life: the monster can perform 2 jumping attacks
+  in sequence if the player manages to escape the first.
+  \item 1/4 of his life: the monster performs a jumping attack
+  that destroys random parts of the arena where the player can
+  fall down.
+  \item Cutscene.
+  \item Battle.
+  \item Final cutscene.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{References}
+% ------------------------------------------------------------------
+
+All the maps-images are made by me on Inkarnate.com.
+
+All the images taken online are provided with references and are
+intended to be used only for educational purposes.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\noindent\textit{(Added for presentation: the original document
+ends with the References above.)}
+
+The Sylvan Forest is a level built around a single choice with two
+consequences. Saving the villagers opens the direct road: the Sacred
+Tree, its buffs, and a flight on a giant bird to the final
+destination. Failing to save them forces the long way round: the
+foggy Abandoned Village, the river crossing on jumping stones, and
+the same clearing --- but reached on foot, with the boss already
+waiting. Either way, the level ends in the same place: the boss
+fight in the clear, the arrival of the player's friends, and the walk
+into the mountain cave. The walkthrough shows that both routes are
+fully planned --- areas, entrances and exits, enemies, loot and
+gameplay beats --- and that the boss arena is designed around its
+one clear rule: watch the red spot on the monster's chest, dodge the
+AoE, and strike during the seven seconds of rest.
+
+\end{document}
