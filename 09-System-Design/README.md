@@ -23,9 +23,7 @@ states/inputs/outputs table, and an analysis of what the diagram reveals
 about the design.
 
 Status: ✅ Complete — rewritten from scratch and improved in full at my
-request (8 December 2026), starting from my original diagram. The faithful
-rebuild of the original (3 pages) is preserved in the same folder as
-`Game_Flow_Diagram_Codec_MGS-faithful.tex/.pdf`.
+request (8 December 2026), starting from my original diagram.
 
 ### 02. System Interaction Examples — Sekiro, Elden Ring, Rocket League, Death Stranding
 
@@ -46,16 +44,13 @@ added during the rewrite.
 
 Status: ✅ Complete — the brief asked for 3 examples; I did 4. Rewritten
 from scratch and improved in full at my request (8 December 2026),
-starting from my original document. The faithful rebuild of the original
-(6 pages, my exact words) is preserved in the same folder as
-`System_Interaction_Examples-faithful.tex/.pdf`.
+starting from my original document.
 
 ## Notes / What changed in the improved rewrite (8 December 2026)
 
 - Both documents were rewritten from scratch and improved in full at my
   request, following the same approach as the improved MDA Analysis of
-  Module 08. The faithful rebuilds of my originals are kept in both
-  folders as `*-faithful.tex/.pdf`, so nothing of the originals is lost.
+  Module 08.
 - Assignment 1: added the full accompanying text (introduction to flow
   diagrams, step-by-step reading, states/inputs/outputs table, design
   analysis, conclusion, references), plus a figure of my original
@@ -76,32 +71,28 @@ starting from my original document. The faithful rebuild of the original
 - The two assignment briefs (`.docx`) are reference only and are NOT part
   of this portfolio.
 
-## Upload — files to load on GitHub in `09-System-Design/`
+## Upload — files on GitHub in `09-System-Design/`
 
 1. `09-System-Design/README.md`
 2. `09-System-Design/01-Game-Flow-Diagram/Game_Flow_Diagram_Codec_MGS.tex`
 3. `09-System-Design/01-Game-Flow-Diagram/Game_Flow_Diagram_Codec_MGS.pdf` (6 pages)
-4. `09-System-Design/01-Game-Flow-Diagram/Game_Flow_Diagram_Codec_MGS-faithful.tex`
-5. `09-System-Design/01-Game-Flow-Diagram/Game_Flow_Diagram_Codec_MGS-faithful.pdf` (3 pages)
-6. `09-System-Design/01-Game-Flow-Diagram/README.md`
-7. `09-System-Design/01-Game-Flow-Diagram/Assets/codec-diagram-original.png`
-8. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples.tex`
-9. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples.pdf` (10 pages)
-10. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples-faithful.tex`
-11. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples-faithful.pdf` (6 pages)
-12. `09-System-Design/02-System-Interaction-Examples/README.md`
-13. `09-System-Design/02-System-Interaction-Examples/Assets/sekiro-posture.jpg`
-14. `09-System-Design/02-System-Interaction-Examples/Assets/divine-confetti.png`
-15. `09-System-Design/02-System-Interaction-Examples/Assets/akos-sugar.png`
-16. `09-System-Design/02-System-Interaction-Examples/Assets/elden-ring-mounted.jpg`
-17. `09-System-Design/02-System-Interaction-Examples/Assets/rocket-league-keyart.jpg`
-18. `09-System-Design/02-System-Interaction-Examples/Assets/death-stranding-exoskeleton.jpg`
+4. `09-System-Design/01-Game-Flow-Diagram/README.md`
+5. `09-System-Design/01-Game-Flow-Diagram/Assets/codec-diagram-original.png`
+6. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples.tex`
+7. `09-System-Design/02-System-Interaction-Examples/System_Interaction_Examples.pdf` (10 pages)
+8. `09-System-Design/02-System-Interaction-Examples/README.md`
+9. `09-System-Design/02-System-Interaction-Examples/Assets/sekiro-posture.jpg`
+10. `09-System-Design/02-System-Interaction-Examples/Assets/divine-confetti.png`
+11. `09-System-Design/02-System-Interaction-Examples/Assets/akos-sugar.png`
+12. `09-System-Design/02-System-Interaction-Examples/Assets/elden-ring-mounted.jpg`
+13. `09-System-Design/02-System-Interaction-Examples/Assets/rocket-league-keyart.jpg`
+14. `09-System-Design/02-System-Interaction-Examples/Assets/death-stranding-exoskeleton.jpg`
 
 Plus one line for Module 09 in the root README's module list:
 
 `- [Module 09: System Design](09-System-Design/) — Game flow diagram (Codec, MGS 1998) and system interaction in four games.`
 
-Nothing from this module has been uploaded to GitHub yet. The repository
+Uploaded to GitHub in `09-System-Design/` on 8 December 2026. The repository
 stays private until I decide to make it public.
 
 ---
