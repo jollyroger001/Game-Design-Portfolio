@@ -24,7 +24,7 @@ A comparative analysis of human-machine interfaces (HMI), evaluating the trade-o
 
 ## Format
 
-Each assignment is provided as a LaTeX source file (`.tex`) and a compiled PDF (`.pdf`), typeset to the portfolio template (11pt, abstract, table of contents, captioned figures, conclusion). Images used across the module are collected in the shared [Assets/](./Assets/) folder at the module root.
+Each assignment is provided as a LaTeX source file (`.tex`) and a compiled PDF (`.pdf`), typeset to the portfolio template (11pt, abstract, table of contents, captioned figures and tables and a conclusion where the assignment has them). Images used across the module are collected in the shared [Assets/](./Assets/) folder at the module root.
 
 ## Notes
 
