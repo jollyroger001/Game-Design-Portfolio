@@ -1,0 +1,198 @@
+% ==================================================================
+%  Dodge the Hole — Formal One-Pager (Project Pitch)
+%  Module 04: Game Development Systems — GD04, Assignment 03
+%  Rebuilt from scratch in LaTeX from the author's original draft
+%  (Dodge-the-Hole-Formal-One-Pager.pdf, February 2026) and improved,
+%  following the shared portfolio template.
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the portfolio template) ---
+\definecolor{accent}{RGB}{90,50,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 04 --- Formal One-Pager}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Dodge the Hole\\[0.2cm]
+\Large Project Pitch: Formal One-Pager\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 04: Game Development Systems --- GD04}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textit{Dodge the Hole} is a precision physics-based maze game
+where the player must navigate a sphere through a treacherous
+environment. Unlike traditional marble runs, the environment is
+interactive: holes are not just obstacles; they are functional elements
+that manipulate space and momentum. This one-pager presents the formal
+pitch --- core concept, design pillars, mechanics, target audience and
+platforms --- around the ``Hazard-as-Tool'' philosophy: environmental
+obstacles serving as functional elements for spatial manipulation.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Dodge the Hole} (2026)\\
+\textbf{Analysis level:} Formal pitch --- one-pager\\
+\textbf{Source:} Author's original draft, rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Core Concept}
+% ------------------------------------------------------------------
+\begin{center}
+\large\textit{``Beware of Potholes.''}
+\end{center}
+
+\textit{Dodge the Hole} is a precision physics-based maze game where the
+player must navigate a sphere through a treacherous environment. Unlike
+traditional marble runs, the environment is interactive: holes aren't
+just obstacles; they are functional elements that manipulate space and
+momentum.
+
+The player controls a ball with the objective of reaching the maze's
+exit. The challenge is defined by three distinct environmental hazards,
+detailed in Section~\ref{sec:mechanics}.
+
+% ------------------------------------------------------------------
+\section{Design Pillars}
+% ------------------------------------------------------------------
+Three pillars define the experience:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Pillar} & \textbf{What it means in play} \\
+    \midrule
+    Risk vs.\ Reward & Collecting high-value tokens requires navigating
+      dangerously close to the ``Void Holes.'' \\
+    Environmental Unpredictability & ``Magic Holes'' transform the level
+      from a static maze into a dynamic puzzle through teleportation and
+      bounce mechanics. \\
+    Momentum Mastery & Power-ups that alter size and speed force the
+      player to constantly recalibrate their control scheme. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three design pillars of \textit{Dodge the Hole}.}
+  \label{tab:pillars}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Gameplay \& Mechanics}
+\label{sec:mechanics}
+% ------------------------------------------------------------------
+The challenge is defined by three distinct environmental hazards:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Void Holes:} Classic fail-state obstacles that reset
+    the level upon contact.
+  \item \textbf{Magic Holes (The Twist):} These act as non-linear
+    shortcuts. Contact will either trigger a random teleportation
+    within the maze or provide a kinetic bounce, allowing for rapid
+    traversal.
+  \item \textbf{Dynamic Modifiers:} Collectible power-ups that apply
+    real-time changes to the ball's \textbf{Scale} (to fit through
+    narrow gaps) and \textbf{Max Speed} (to clear long jumps).
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.0cm,
+      box/.style={draw=accent, thick, rounded corners=2mm,
+        minimum width=3.2cm, minimum height=1.0cm, align=center,
+        font=\small},
+      outcome/.style={draw=loopborder, thick, rounded corners=2mm,
+        fill=loopfill, text=looptext, minimum width=3.2cm,
+        minimum height=1.0cm, align=center, font=\small},
+      arrow/.style={-{Stealth[length=2.5mm]}, thick, color=accent}
+    ]
+    \node[box] (ball) {Ball rolls\\through the maze};
+    \node[outcome, below left=of ball] (void) {Void Hole:\\level reset};
+    \node[outcome, below=of ball] (magic) {Magic Hole:\\teleport or bounce};
+    \node[outcome, below right=of ball] (mod) {Power-up:\\scale / max speed};
+    \node[box, below=of magic] (exit) {Reach the exit};
+    \draw[arrow] (ball) -- (void);
+    \draw[arrow] (ball) -- (magic);
+    \draw[arrow] (ball) -- (mod);
+    \draw[arrow] (magic) -- (exit);
+    \draw[arrow] (mod) -- (exit);
+  \end{tikzpicture}
+  \caption{The core loop of \textit{Dodge the Hole}: the ball's journey
+  to the exit is shaped by the three environmental hazards --- Void
+  Holes punish, Magic Holes shortcut, power-ups reshape the ball
+  itself. Diagram redrawn in TikZ from the author's design
+  description; the original draft contained no diagram.}
+  \label{fig:core-loop}
+\end{figure}
+
+The unique selling point is the twist itself: a hazard that helps. The
+Magic Hole makes the maze a puzzle to be solved with the environment,
+not against it, while the Dynamic Modifiers keep the control scheme
+itself in motion --- the ball the player is steering at the end of a
+level is not the ball they started with.
+
+% ------------------------------------------------------------------
+\section{Target Audience \& Platform}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Target:} Fans of skill-based arcade games and physics
+    puzzles. Accessible to all ages (6+) but with a high skill ceiling
+    for speedrunners.
+  \item \textbf{Platform:} Optimized for PC (Keyboard/Controller) and
+    Mobile (Tilt/Touch).
+\end{itemize}
+
+The audience is deliberately broad at the entry point and narrow at the
+top: anyone can roll a ball to an exit, but mastering momentum, Magic
+Hole shortcuts and speed modifiers is a skill worth chasing, which is
+what gives the game its replay value and its speedrunning appeal.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+\textit{Dodge the Hole} takes the most familiar object in puzzle games
+--- the hole you must avoid --- and makes it the centre of the design.
+Risk vs.\ Reward, Environmental Unpredictability and Momentum Mastery
+turn a static maze into a dynamic puzzle where space and momentum are
+resources the player manages, not just obstacles they endure. The pitch
+is aimed at fans of skill-based arcade games and physics puzzles, on PC
+and mobile, and its next step is the working prototype documented in the
+Final Prototype Report.
+
+\end{document}
