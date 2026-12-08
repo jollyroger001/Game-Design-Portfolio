@@ -1,0 +1,201 @@
+% ==================================================================
+%  Project Pitch: DICE'S WAR
+%  Module 03 — Mechanics, Iteration & Prototyping
+%  Rebuilt from scratch in LaTeX from the author's original
+%  February 2026 draft (Pitch-Dices-War-Tactical-Battler.pdf) and the
+%  assignment README. The preview image is the one from the
+%  original pitch (Assets/dices-war-preview.png).
+%  Template: portfolio-template.tex (God of War First Level Analysis).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 03 --- DICE'S WAR Paper Prototype}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Project Pitch: DICE'S WAR\\[0.2cm]
+\Large ``Dice on the assault!'' --- Tactical Dice-Battler\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 03: Mechanics, Iteration \& Prototyping --- GD03}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textbf{DICE'S WAR} is the culmination of the iteration and
+ideation process of Module 03: a paper prototype for a turn-based
+PvE tactical dice-battler, built to solve a classic dice-game
+pitfall --- player frustration caused by pure RNG. Dice outcomes are
+not the end goal but a gateway to strategic resources: every clash
+triggers a card draw, and the Modifier Deck gives the player the
+tools to actively manipulate the match instead of submitting to
+luck.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{DICE'S WAR} --- original paper prototype\\
+\textbf{Analysis level:} Original design --- pitch, core loop and prototype components\\
+\textbf{Source:} Author's original pitch (February 2026), rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Core Concept}
+% ------------------------------------------------------------------
+DICE'S WAR is a high-stakes tactical dice-battler where probability
+management meets card-driven combat. The core loop focuses on
+acquiring and managing modifiers to mitigate RNG and maximize
+strategic agency.
+
+The idea comes directly from the two previous assignments of this
+module. From the Yahtzee iteration it takes the lesson that a dice
+system becomes tactical when its results are tied to a state to
+protect --- Health Points --- and to effects the player chooses.
+From the ideation phase it takes the ``Dodge the Hole'' insight that
+a dice game needs something on the table that the player can manage
+spatially and tactically, not just a roll to endure. DICE'S WAR
+puts those two lessons together: the dice decide the clash, the
+cards decide what the player can do about it.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Assets/dices-war-preview.png}
+  \caption{Conceptual mockup of the clash UI and modifier card selection, from the original pitch document (Assets/dices-war-preview.png, author's own mockup).}
+  \label{fig:preview}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Gameplay Mechanics: The Conflict Loop}
+% ------------------------------------------------------------------
+The game operates on a persistent state of 10 Health Points (HP)
+per player. Every dice clash (3 dice per side) triggers a card draw,
+ensuring constant progression regardless of the roll's outcome.
+
+Unlike traditional clash systems, every outcome --- Victory, Defeat,
+or Tie --- triggers a card draw. This ensures constant progression,
+keeping player engagement high even during ``unlucky'' rolls. Losing
+a clash is never a dead turn: it still feeds the player a resource
+that can change the next one.
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.6cm,
+    every node/.style={align=center, font=\small},
+    box/.style={draw=loopborder, fill=loopfill, text=looptext, rounded corners=3pt, minimum width=2.9cm, minimum height=0.9cm, font=\small\bfseries},
+    state/.style={draw=accent, fill=white, text=accent, rounded corners=3pt, minimum width=2.9cm, minimum height=0.9cm, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2mm]}, thick, color=accent}
+  ]
+  \node[state] (hp) {10 HP per player};
+  \node[box, below=of hp] (clash) {Dice clash\\3 dice per side};
+  \node[box, below=of clash] (draw) {Draw a\\modifier card};
+  \node[box, below=of draw] (play) {Play the modifier\\to change the state};
+  \draw[arrow] (hp) -- (clash);
+  \draw[arrow] (clash) -- (draw);
+  \draw[arrow] (draw) -- (play);
+  \draw[arrow] (play.east) -- ++(1.4,0) |- (clash.east);
+  \node[font=\small\itshape, color=accent] at (5.6,-3.2) {next clash};
+\end{tikzpicture}
+\end{center}
+
+The loop is the answer to the RNG problem the whole module works
+on. The dice still decide each clash, but the player is never left
+with nothing: every clash pays out a card, and the cards are what
+let strategy mitigate luck over the course of the match.
+
+% ------------------------------------------------------------------
+\section{The Modifier Deck}
+% ------------------------------------------------------------------
+Strategic depth is provided by three categories of cards. The deck
+is built on three pillars --- re-rolling, sustaining, and direct
+aggression --- so that every draw offers a different kind of answer
+to a bad roll.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.22\textwidth}p{0.30\textwidth}p{0.38\textwidth}}
+    \toprule
+    \textbf{Category} & \textbf{Effect} & \textbf{Strategic role} \\
+    \midrule
+    REPEAT & RNG mitigation through re-rolling. & Force a re-roll
+    of an unfavourable dice set. \\
+    EXTRA LIFE & Sustainability by granting +1 HP. & Recover health
+    and stay in the match longer. \\
+    DAMAGE & Direct aggression dealing \mbox{-1 HP} to the opponent.
+    & A guaranteed hit that bypasses dice variability. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three categories of the Modifier Deck and what each one lets the player do.}
+  \label{tab:modifier-deck}
+\end{table}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{REPEAT:} RNG mitigation tools used to force
+  re-rolls of unfavourable dice sets. When the dice betray the
+  player, REPEAT is the tool that refuses the result.
+  \item \textbf{EXTRA LIFE:} Sustainability management through HP
+  recovery (+1 HP). It rewards long-term planning: surviving one
+  more clash can be worth more than winning it.
+  \item \textbf{DAMAGE:} Direct aggression that bypasses dice
+  variability for a guaranteed hit (\mbox{-1 HP}). When the dice
+  will not cooperate, DAMAGE lets the player act anyway.
+\end{itemize}
+
+Together with the 10 HP state inherited from the ``Dodge the Hole''
+concept, the deck makes card selection a resource-management
+decision: which answer to keep, which to spend now, and which
+clash is worth answering at all. That choice, repeated every turn,
+is where the tactics of DICE'S WAR live.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+DICE'S WAR is the synthesis of Module 03. The Yahtzee iteration
+showed that dice results become tactical when they are tied to a
+state and to effects; the ideation phase showed that a concept earns
+its place by being feasible, novel, and testable on paper. This
+prototype combines both: a conflict loop in which every outcome ---
+victory, defeat, or tie --- pays out a modifier card, and a deck
+built on re-rolling, sustaining, and direct damage that lets the
+player mitigate luck instead of suffering it.
+
+The pitch is a paper prototype, and it is presented as one: no
+playtest data is claimed here, because none was recorded in the
+original material. What the prototype proves on paper is the core
+design argument of the module --- that strategy can effectively
+mitigate luck, and that a dice game can be a tactical battler.
+
+\end{document}

@@ -1,0 +1,162 @@
+% ==================================================================
+%  System Iteration: Yahtzee
+%  Module 03 — Mechanics, Iteration & Prototyping
+%  Rebuilt from scratch in LaTeX from the author's original
+%  February 2026 draft (Yahtzee-System-Iteration.pdf) and the
+%  assignment README (translated from Italian to English).
+%  Template: portfolio-template.tex (God of War First Level Analysis).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 03 --- Yahtzee System Iteration}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries System Iteration: Yahtzee\\[0.2cm]
+\Large Prototyping New Mechanics for Classical Systems\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 03: Mechanics, Iteration \& Prototyping --- GD03}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This assignment is a system design exercise: the classical
+ruleset of \textit{Yahtzee} is evolved into a tactical dice-battler.
+By introducing a system state (Health Points) and combat modifiers
+tied to the classic dice combinations, an experience based purely on
+luck becomes a challenge of risk management and strategy --- the
+player uses the dice result as a tactical input instead of simply
+submitting to it.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Game / Subject:} \textit{Yahtzee} (classic dice game)\\
+\textbf{Analysis level:} System iteration --- prototyping new mechanics for a classical system\\
+\textbf{Source:} Author's original draft (February 2026), rebuilt from scratch in
+\LaTeX{} and improved; the assignment README was translated from Italian to English.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+The objective of this iteration is to evolve the classical Yahtzee
+system from a purely luck-based experience into a Tactical
+Dice-Battler. By introducing state variables and combat modifiers,
+the scoring system is transformed into a strategic resource.
+
+The base rules are unchanged --- three rolls per turn and the
+standard combinations --- but what a combination \textit{does} is
+completely redefined. The iteration does not add complexity for its
+own sake: every new rule exists to give the player a decision to
+make about the result of the dice, rather than a score to write down.
+
+% ------------------------------------------------------------------
+\section{Core Mechanics \& New Rules}
+% ------------------------------------------------------------------
+In addition to the base rules (3 rolls, standard combinations), the
+following mechanics are introduced to modernize the gameplay loop.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{New mechanic} & \textbf{Rule} \\
+    \midrule
+    System State (HP) & Each player starts with 20 HP. The game
+    concludes when a system's integrity reaches zero. \\
+    Poison Touch & Completing a ``Full House'' applies a debuff to
+    the opponent: \mbox{-2 HP} for 3 turns (damage over time). \\
+    HP Steal & A ``Four of a Kind'' allows the player to drain 4 HP
+    from the opponent to repair their own system (lifesteal). \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three mechanics added to the classical Yahtzee ruleset.}
+  \label{tab:new-mechanics}
+\end{table}
+
+\subsection{System State (Health Points)}
+Each player starts with 20 HP. The game concludes when a system's
+integrity reaches zero. Health Points replace the score sheet as the
+measure of who is winning: the win/lose condition becomes dynamic,
+because a player's state changes on every turn instead of being
+decided only at the final tally.
+
+\subsection{Modifier --- Poison Touch}
+Completing a ``Full House'' applies a debuff to the opponent
+(\mbox{-2 HP} for 3 turns). The classic combination, which in Yahtzee
+is simply worth 25 points, becomes a damage-over-time effect: the
+player who rolls it does not just score, they put pressure on the
+opponent that lasts beyond the current turn.
+
+\subsection{Resource --- HP Steal}
+A ``Four of a Kind'' allows the player to drain 4 HP from the
+opponent to repair their own system. This is the lifesteal of the
+system: a strong roll becomes a way to recover from a bad position,
+so a player who is behind always has a route back into the game.
+
+% ------------------------------------------------------------------
+\section{Target Audience \& Design Intent}
+% ------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Target:} Players aged 11+ interested in competitive
+  tactical risk management.
+  \item \textbf{Intent:} To maximize Player Agency. The player uses
+  dice outcomes as tactical inputs to manipulate the game state
+  rather than simply submitting to luck.
+\end{itemize}
+
+The design intent is the heart of the iteration. In classical
+Yahtzee the player endures the result of the dice; here the result
+is a resource. Choosing when to aim for a Full House to poison the
+opponent, or when to chase a Four of a Kind to steal life back, is
+the strategic layer the new rules add --- and it is what turns a
+luck-based pastime into a tactical duel.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The Yahtzee iteration shows that a classical system does not need
+to be replaced to become tactical: it needs a state to protect and
+consequences attached to its combinations. With 20 HP per player,
+Poison Touch on the Full House and HP Steal on the Four of a Kind,
+the same three rolls produce risk management instead of a score.
+The next step of the module --- ideation and convergence --- takes
+this lesson further, asking which of these ideas deserves to become
+a game of its own.
+
+\end{document}

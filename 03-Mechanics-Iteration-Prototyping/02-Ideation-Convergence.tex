@@ -1,0 +1,160 @@
+% ==================================================================
+%  Ideation & Convergence Report
+%  Module 03 — Mechanics, Iteration & Prototyping
+%  Rebuilt from scratch in LaTeX from the author's original
+%  February 2026 draft (Ideation-Convergence-Report.pdf) and the
+%  assignment README.
+%  Template: portfolio-template.tex (God of War First Level Analysis).
+% ==================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (same as the God of War First Level Analysis) ---
+\definecolor{accent}{RGB}{30,90,140}
+\definecolor{loopfill}{RGB}{255,235,120}
+\definecolor{looptext}{RGB}{40,60,180}
+\definecolor{loopborder}{RGB}{90,160,200}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{MODULE 03 --- Ideation \& Convergence}}
+\fancyhead[R]{\small\textsc{Alessandro Paparo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.5cm}{\color{accent}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+\Huge\bfseries Ideation \& Convergence Report\\[0.2cm]
+\Large From Brainstorming to System Selection\\[0.2cm]
+{\color{accent}\rule{\textwidth}{1.5pt}}}
+\author{Alessandro Paparo\\[0.2cm]
+\small Digital Bros Game Academy (DBGA)\\
+\small Module 03: Mechanics, Iteration \& Prototyping --- GD03}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This report documents the convergence process that followed
+a group brainstorming session: from a set of competing ideas to one
+solid, feasible concept. The brief asked for a turn-based PvE game
+based on a set of dice and power-ups; the team filtered the ideas
+with a technical evaluation matrix and selected ``Dodge the Hole'',
+a concept that pairs traditional dice mechanics with spatial
+management --- and that could be prototyped on paper immediately.
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Subject:} Ideation and concept selection for a turn-based PvE dice game\\
+\textbf{Analysis level:} Convergence --- filtering brainstorming output into a core system\\
+\textbf{Source:} Author's original draft (February 2026), rebuilt from scratch in
+\LaTeX{} and improved.
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------
+\section{Session Overview}
+% ------------------------------------------------------------------
+This report details the convergence process following a group
+brainstorming session based on the brief: ``Turn-based PvE game
+based on a set of dice and power-ups''. The team utilized a
+technical evaluation matrix to filter concepts based on feasibility,
+novelty, and systemic depth.
+
+Brainstorming produces quantity; convergence produces a game. The
+matrix was the tool that turned a wall of ideas into a decision:
+each concept was judged on the same three criteria, so the choice of
+the core system was a comparison, not a preference.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+    \toprule
+    \textbf{Evaluation criterion} & \textbf{What it measures} \\
+    \midrule
+    Feasibility & How easily the concept can be prototyped and
+    built, with the means available. \\
+    Novelty & How far the concept stands out from standard dice
+    games and clones. \\
+    Systemic depth & How much strategic and mechanical depth the
+    core system can support. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three criteria of the technical evaluation matrix used to filter the brainstorming output.}
+  \label{tab:evaluation-matrix}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Selected Concept: ``Dodge the Hole''}
+% ------------------------------------------------------------------
+The concept ``Dodge the Hole'' was selected as the core system for
+the Paper Prototype phase. It stands out for its unique blend of
+traditional dice mechanics and spatial management.
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{High Feasibility:} The system relies on intuitive
+  spatial rules, allowing for rapid physical iteration without
+  complex digital dependencies. A paper prototype can be built and
+  tested immediately.
+  \item \textbf{Novelty:} The ``Hole'' mechanic introduces physical
+  tension and positioning that differentiates the project from
+  standard dice clones. The danger is on the board, not only in
+  the dice.
+  \item \textbf{Decision Logic:} The core loop provides immediate
+  visual feedback, essential for maintaining high player
+  engagement levels. The player sees the risk on the table in
+  front of them.
+\end{itemize}
+
+``Dodge the Hole'' won because it is the concept where the three
+criteria meet: it is easy to prototype, it is different from a
+standard dice game, and its spatial component gives the dice a
+board to matter on. That combination made it the right core system
+to carry into the paper prototype phase.
+
+% ------------------------------------------------------------------
+\section{Critical Evaluation}
+% ------------------------------------------------------------------
+During the convergence phase, several overly complex or high-RNG
+concepts were discarded to prevent ``feature creep''. Focusing on a
+clean, scalable core mechanic allows for better balancing of the
+risk-reward ratio during the prototyping stage.
+
+The decision to discard was as important as the decision to select.
+Ideas that depended on heavy randomness or on too many interacting
+systems would have made the prototype hard to test and harder to
+balance; cutting them early kept the core loop clean and left the
+risk-reward ratio as the one thing to tune.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+The convergence process worked because it was a method, not a vote:
+a clear brief, a shared evaluation matrix built on feasibility,
+novelty and systemic depth, and the discipline to discard ideas
+that would have caused feature creep. ``Dodge the Hole'' emerged
+from that process as the concept worth prototyping --- spatial,
+immediately testable on paper, and different enough from a dice
+clone to be a game of its own. It is the foundation on which the
+module's final prototype, DICE'S WAR, is built.
+
+\end{document}
