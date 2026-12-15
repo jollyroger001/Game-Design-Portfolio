@@ -31,18 +31,12 @@ flourishes — the CV is meant to be read, not admired.
 - **Nothing has been invented**: no jobs, no grades, no
   certificates that were not stated.
 
-## Fields Ale must complete before sending this CV
+## Public version
 
-The following are marked **[to complete]** in the CV itself:
-
-- Email address
-- Phone number
-- Graduation year for the DBGA Online Blended Design Journey
-  (the brief says to include the graduation, assuming he makes it)
-
-Check every line against the real CV before sending it to any
-employer, and remove the note at the bottom of the CV once the
-fields are filled in.
+Contacts are LinkedIn and GitHub only: no phone number and no
+personal email are published in this repository. DBGA Professional
+Certificate, Game Design Journey, May 2021–April 2022 (graduation
+year 2022). English C2 (British Institutes ESOL, March 2026).
 
 ## Upload list (for `19-Career-Prep/`)
 
