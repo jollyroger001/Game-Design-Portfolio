@@ -151,3 +151,10 @@ Each assignment is documented as a PDF written in LaTeX, with the LaTeX source (
 **Candidate:** Alessandro Paparo — **Focus:** Systems Engineering & Design Iteration
 
 Licensed under CC BY-NC 4.0 — see LICENSE.
+
+## Certification
+
+**Digital Bros Game Academy** — Professional Certificate, Game Design Journey (May 2021 – April 2022). Alessandro Paparo.
+
+LinkedIn: [linkedin.com/in/alessandropaparo](https://www.linkedin.com/in/alessandropaparo)
+
