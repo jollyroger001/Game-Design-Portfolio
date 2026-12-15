@@ -9,7 +9,7 @@ All the assignments in this portfolio are my own work, made during my journey at
 
 ## About Me
 
-**Alessandro Paparo** — Aspiring Game Designer, focused on systems, economy balancing, and mechanics design. Currently studying at **Digital Bros Game Academy (DBGA)**.
+**Alessandro Paparo** — Aspiring Game Designer, focused on systems, economy balancing, and mechanics design. Digital Bros Game Academy graduate — Professional Certificate, Game Design Journey (May 2021 – April 2022).
 
 ## Portfolio Goals
 
