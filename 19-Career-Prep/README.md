@@ -20,8 +20,8 @@ Neural Vault) and portfolio link. No graphic flourishes, as the
 brief asks — HR does the first screening.
 
 Status: ✅ Complete — prepared from the brief, December 2026.
-**Ale must fill in and verify the fields marked [to complete]
-(email, phone, graduation year) before sending this CV anywhere.**
+Public version: contacts are LinkedIn and GitHub only (no phone
+number, no personal email); DBGA graduation year 2022.
 
 ### 02. Design Interview Video
 
@@ -50,8 +50,7 @@ under 100 MB) and added to this folder.
   error by the tutor. They are the GD19 Career Prep assignments
   (GD19_Assignment_1_CVUpdate, GD19_Assignment_2_DesignInterviewVideo).
 - The CV contains no invented facts: no jobs, grades or
-  certificates that were not stated. Unknown fields are marked
-  [to complete] and listed in `01-CV-Update/README.md`.
+  certificates that were not stated.
 - The brief asked to keep a copy of the old CV for comparison, but
   no old CV was available, so only the updated CV is included.
 - No video has been recorded or invented: a video can only be
@@ -75,8 +74,7 @@ Plus one line for Module 19 in the root README's module list:
 
 `- [Module 19: Career Prep](19-Career-Prep/) — Updated CV for a Junior Game Designer role and preparation for a 3-minute design interview video.`
 
-Nothing from this module has been uploaded to GitHub yet. The
-repository stays private until I decide to make it public.
+This module is part of the public Game-Design-Portfolio.
 
 ---
 
