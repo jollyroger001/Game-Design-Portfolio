@@ -2,159 +2,139 @@
 
 > A curated collection of design analysis, system deconstructions, and original prototypes — developed during my journey at Digital Bros Game Academy (DBGA).
 
-All the assignments in this portfolio are my own work, made during my journey at Digital Bros Game Academy and redone from scratch by my own hand.
-
-<!-- TODO: add a preview image. Save it as assets/portfolio-preview.png and uncomment the line below. -->
-<!-- ![Portfolio preview](assets/portfolio-preview.png) -->
+These assignments are my Digital Bros Game Academy coursework, rewritten and reorganised by me for this portfolio. Where a project was developed with a team, that is indicated in its module; third-party games, names and assets remain the property of their respective owners.
 
 ## About Me
 
-**Alessandro Paparo** — Aspiring Game Designer, focused on systems, economy balancing, and mechanics design. Digital Bros Game Academy graduate — Professional Certificate, Game Design Journey (May 2021 – April 2022).
+**Alessandro Paparo** — AI Automation & Process Analyst and Game Systems Designer, focused on systems, economy balancing, and mechanics design. Digital Bros Game Academy graduate — Professional Certificate, Game Design Journey (May 2021 – April 2022).
 
-## Portfolio Goals
+### Goals
 
-- Document my growth from fundamental design theory to practical Unity prototyping.
-- Showcase analytical thinking through game deconstructions and case studies.
-- Build a personal design library of systems, loops, and mechanics.
-- Maintain clean, structured documentation for future reference.
+- Analyse, decompose, and document gameplay systems.
+- Design mechanics that support core player experiences.
+- Connect narrative, UX, and systems into a coherent design direction.
 
 ## Project Index
 
-### Module 01: Design Fundamentals — Status: Completed
+This index lists 18 of the 19 numbered DBGA modules; Module 06 is not included in this repository.
 
-Foundational design thinking: system analysis, core principles (Dieter Rams), and UX/ergonomics case studies.
+### Module 01 — Design Fundamentals
 
-[View Module →](./01-Design-Fundamentals)
+Game design fundamentals, core loops, and what makes a game a game.
 
-### Module 02: Systems & Experience Design — Status: Completed
+[View Module →](./01-Design-Fundamentals/)
 
-Deconstructs game systems at the atomic level: Slay the Spire, experience design across multiple games, Sekiro's deflect mechanics, and Bartle player psychology.
+### Module 02 — Systems Analysis & Design
 
-[View Module →](./02-Systems-Analysis-Design)
+Deconstructing existing games into their constituent systems.
 
-### Module 03: Prototyping & Iteration — Status: Completed
+[View Module →](./02-Systems-Analysis-Design/)
 
-Applies theory through iteration: Yahtzee system analysis, ideation convergence, and the original paper prototype DICE'S WAR.
+### Module 03 — Mechanics, Iteration & Prototyping
 
-[View Module →](./03-Mechanics-Iteration-Prototyping)
+Mechanics design, iteration, and rapid prototyping.
 
-### Module 04: Unity Prototyping — Dodge the Hole — Status: In Progress
+[View Module →](./03-Mechanics-Iteration-Prototyping/)
 
-Transitioning from theory to engine implementation. "Dodge the Hole" is our first Unity-based prototype, focusing on core mechanics and level design.
+### Module 04 — Game Development & Systems
 
-> **Work in progress:** the concept, the formal one-pager and the final report are here, and the Unity base project is now in the repository ([02-Unity-Base-Project/dodge-the-hole-unity.zip](./04-Game-Development-Systems/02-Unity-Base-Project/dodge-the-hole-unity.zip)). The pitch video is still missing, and there are no gameplay screenshots yet — they will be added when ready.
+Unity development and gameplay systems implementation.
 
-[View Module →](./04-Game-Development-Systems)
+[View Module →](./04-Game-Development-Systems/)
 
+### Module 05 — Advanced Design & Systems
 
-### Module 05: Advanced Design Systems — Status: In Progress
+Advanced systems design and balancing.
 
-Advanced system analysis of AAA games: stealth, action and design documentation.
+[View Module →](./05-Advanced-Design-Systems/)
 
-- ✅ **ADS 01 — Stealth Design Analysis (Metal Gear Solid / Tenchu): Complete**
-- ✅ **ADS 02 — Action Systems Analysis (Sekiro): Complete**
-- ✅ **ADS 03 — AAA Design Documentation (God of War 2018): Complete**
-- ✅ **ADS 04 — Design Document Blockout (Resident Evil 2): Complete**
-- ⏳ **ADS 05 — Planned — not yet started**
+### Module 07 — Endless Runner
 
-[View Module →](./05-Advanced-Design-Systems)
+An endless runner prototype: core loop, difficulty curve, and player feedback.
 
-### Module 07: Endless Runner — Status: In Progress
+[View Module →](./07-Endless-Runner/)
 
-An Endless Runner built from scratch: a Unity base project, a comparative analysis of three real Endless Runners, and the pitch document for my own game, Marbles Run.
+### Module 08 — Soft Skills
 
-[View Module →](./07-Endless-Runner)
+Communication, teamwork, and professional skills for game development.
 
-### Module 08: Soft Skills — Status: In Progress
+[View Module →](./08-Soft-Skills/)
 
-Soft skills practised through game analysis: an MDA Framework breakdown of a game I know well, and a short video analysis of one core mechanic, presented with confident and concise speech.
+### Module 09 — System Design
 
-[View Module →](./08-Soft-Skills)
+System design documentation and economy balancing.
 
-### Module 09: System Design — Status: Completed
+[View Module →](./09-System-Design/)
 
-How game systems work and interact: a game flow diagram of the Codec radio system in Metal Gear Solid (1998), and a report on system interaction — emergent gameplay — in Sekiro, Elden Ring, Rocket League and Death Stranding.
+### Module 10 — UX Design
 
-[View Module →](./09-System-Design)
-### Module 10: UX Design — Status: Completed
+User experience design, usability, and player onboarding.
 
-Screenshot menu flow and menu analysis of Oddworld: Abe's Exoddus (1998).
+[View Module →](./10-UX-Design/)
 
-[View Module →](./10-UX-Design)
+### Module 11 — Adding Depth
 
-### Module 11: Adding Depth — Status: Completed
+Adding depth to mechanics without adding unnecessary complexity.
 
-Depth vs. breadth in Guild Wars 2 (2012) and a progression intensity diagram of Metal Gear Solid (1998).
+[View Module →](./11-Adding-Depth/)
 
-[View Module →](./11-Adding-Depth)
+### Module 12 — Level Design
 
+Level design principles, flow, pacing, and encounter design.
 
-### Module 12: Level Design — Status: Completed
+[View Module →](./12-Level-Design/)
 
-Walkthrough document and level blockout of The Sylvan Forest.
+### Module 13 — Level Design
 
-[View Module →](./12-Level-Design)
+Advanced level design and spatial composition.
 
-### Module 13: Level Design — Status: Completed
+[View Module →](./13-Level-Design/)
 
-Worldbuilding research on the Fishing Barrack and the Elder's House, and the branching ink narrative of the Elder's Test in the Sylvan Forest.
+### Module 14 — Production Cycle
 
-[View Module →](./13-Level-Design)
+Production planning, milestones, and team management.
 
-### Module 14: Production Cycle — Status: Completed
+[View Module →](./14-Production-Cycle/)
 
-User stories for a companion NPC and a Scrum report on changing priorities mid-sprint.
+### Module 15 — Release Strategies
 
-[View Module →](./14-Production-Cycle)
+Release planning, platforms, and go-to-market strategies.
 
-### Module 15: Release Strategies — Status: Completed
+[View Module →](./15-Release-Strategies/)
 
-Indie launch strategy and project report for The Sylvan Forest.
+### Module 16 — Unreal Blueprints
 
-[View Module →](./15-Release-Strategies)
+Unreal Engine Blueprint visual scripting.
 
-### Module 16: Unreal Blueprints — Status: Completed
+[View Module →](./16-Unreal-Blueprints/)
 
-Simple indoor level and Blueprint systems in Unreal Engine 4.27 (door, fire damage, health bar).
+### Module 17 — Specialist Platforms
 
-[View Module →](./16-Unreal-Blueprints)
+Designing for specialist platforms and input methods.
 
-### Module 17: Specialist Platforms — Status: Completed
+[View Module →](./17-Specialist-Platforms/)
 
-Promo experience pitch: Scoop Rush, a three-minute browser game for Icy Bros.
+### Module 18 — Testing
 
-[View Module →](./17-Specialist-Platforms)
+Playtesting, QA, and iteration based on feedback.
 
-### Module 18: Testing — Status: Completed
+[View Module →](./18-Testing/)
 
-Bug reports for Sisters of Abadon: a shop-corner crash and a blocked main quest.
+### Module 19 — Career Prep
 
-[View Module →](./18-Testing)
+Career preparation, portfolio, and curriculum vitae. The CV in this module contains no phone number or email address.
 
-### Module 19: Career Prep — Status: In Progress
-
-Updated CV for a Junior Game Designer role and preparation for a 3-minute design interview video.
-
-[View Module →](./19-Career-Prep)
+[View Module →](./19-Career-Prep/)
 
 ## Format
 
-Each assignment is documented as a PDF written in LaTeX, with the LaTeX source (.tex) alongside it in the same folder, and a short README describing the work. All assignments follow the same portfolio template: abstract and table of contents throughout, with captioned figures and tables and a conclusion where the assignment has them.
+Assignments are documented in LaTeX, with compiled PDFs where available, organised by module.
+
+## License
+
+My own documentation in this repository is available under the Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0), as stated in `LICENSE`. Third-party games, names, images and assets discussed or shown in the modules are not covered by that license and remain the property of their respective owners.
 
 ## Contact
 
 - **LinkedIn:** [linkedin.com/in/alessandropaparo](https://www.linkedin.com/in/alessandropaparo)
 - **GitHub:** [github.com/jollyroger001](https://github.com/jollyroger001)
-
----
-
-**Candidate:** Alessandro Paparo — **Focus:** Systems Engineering & Design Iteration
-
-Licensed under CC BY-NC 4.0 — see LICENSE.
-
-## Certification
-
-**Digital Bros Game Academy** — Professional Certificate, Game Design Journey (May 2021 – April 2022). Alessandro Paparo.
-
-LinkedIn: [linkedin.com/in/alessandropaparo](https://www.linkedin.com/in/alessandropaparo)
-
