@@ -1,6 +1,6 @@
 # Module 07: Endless Runner
 
-In this module I built an Endless Runner from scratch: a base project in Unity, a comparative analysis of three real Endless Runners, and the pitch document for my own game, Marbles Run.
+In this module I built an Endless Runner from scratch: a base project in Unity, a comparative analysis of three real Endless Runners, and the pitch document for my own game, Marbles Run. It also hosts the rewritten case study of Pirates Paradise, an earlier hyper-casual team project from the DBGA course (October 2021).
 
 ## Assignments
 
@@ -27,6 +27,14 @@ Status: ✅ Complete
 The pitch for my own Endless Runner: Marbles Run, "Run over and over". Plot, gameplay and target audience in my own words, plus key features and draft additions to the base project. 3 pages.
 
 Status: ✅ Complete
+
+### 04. Team Hyper-Casual Project — Pirates Paradise
+
+[Team Hyper-Casual Project](./04-Team-Hyper-Casual-Pirates-Paradise/)
+
+A rewritten case study of Pirates Paradise (working title Treasure Seeker), a hyper-casual pirate endless runner designed with a team of DBGA students (Group 5, October 2021): free lateral movement, chill tropical atmosphere, gold-funded ship upgrades, plus the team's production risk analysis in summary form. Original documents and third-party images are not reproduced, and the other team members are credited collectively.
+
+Status: ✅ Complete — case study only; original pitch documents kept private.
 
 ## Notes / Missing material
 

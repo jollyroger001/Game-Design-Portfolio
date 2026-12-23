@@ -50,7 +50,7 @@ Advanced systems design and balancing.
 
 ### Module 07 — Endless Runner
 
-An endless runner prototype: core loop, difficulty curve, and player feedback.
+An endless runner prototype: core loop, difficulty curve, and player feedback. Includes Pirates Paradise, a hyper-casual team project case study (DBGA, October 2021).
 
 [View Module →](./07-Endless-Runner/)
 
